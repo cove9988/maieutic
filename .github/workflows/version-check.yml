@@ -14,6 +14,8 @@ jobs:
       - name: Checkout the pull request with full history
         uses: actions/checkout@v4
         with:
+          # Generated history records real commits, not GitHub's temporary merge commit.
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
       - name: Fetch the base branch
