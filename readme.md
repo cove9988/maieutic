@@ -14,4 +14,4 @@ To read offline, clone or download the repository and open either HTML edition i
 
 The texts in this repository, including the English and Chinese editions, the glossary, and both PDFs, are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (Creative Commons Attribution-ShareAlike 4.0 International). The full legal text is in [LICENSE](./LICENSE).
 
-The HTML also includes page styles and a short glossary filter. That markup is part of the texts and is covered by the same license.
+The HTML also includes page styles, a short glossary filter, and the homepage drawings. That work is covered by the same license. Public-domain portraits on the homepage are listed in [CREDITS.md](./CREDITS.md).
