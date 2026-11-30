@@ -4,6 +4,19 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.8] — 2026-11-30 — Language menu at the top right / 语言菜单移至右上角
+
+Group the language dropdown and theme control at the top right of both homepages.
+
+中英文首页的语言下拉菜单与日夜切换按钮在右上角并排显示。
+
+- Right-align the header controls and anchor the language menu to its right edge.
+  页头控件靠右排列，下拉菜单沿右侧展开。
+
+### On main
+
+_No commit on main is newer than the previous version yet._
+
 ## [0.1.7] — 2026-11-30 — Chinese license and credits / 中文许可与署名页面
 
 Chinese footer links now open localized license and credits pages.
