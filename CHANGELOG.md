@@ -21,7 +21,7 @@ The root opens in the browser’s language. Chinese and English each have a home
 
 ### On main
 
-_No commit on main is newer than the previous version yet._
+- 2026-11-30 [`489d8fb`](https://github.com/cove9988/maieutic/commit/489d8fb586ad0881745a4532687564d02a79632d) Give Chinese and English each a homepage.
 
 ## [0.1.2] — 2026-11-30 — Version history / 版本沿革 ([#6](https://github.com/cove9988/maieutic/pull/6))
 
