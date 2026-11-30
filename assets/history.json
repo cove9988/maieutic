@@ -1,8 +1,30 @@
 {
   "repository": "https://github.com/cove9988/maieutic",
   "repositoryPublic": true,
-  "current": "0.1.11",
+  "current": "0.1.12",
   "versions": [
+    {
+      "version": "0.1.12",
+      "date": "2026-11-30",
+      "name": {
+        "en": "Open scripture from the title",
+        "zh": "点击书名进入经文"
+      },
+      "summary": {
+        "en": "Homepage titles link directly to the matching scripture edition.",
+        "zh": "点击首页书名即可进入对应语言的经文。"
+      },
+      "changes": [
+        {
+          "en": "Make both hero titles accessible links while preserving their typography.",
+          "zh": "中英文首页标题均可点击，并保留原有字体与排版。"
+        }
+      ],
+      "through": "1f6e265554bd577575c6d8dd6ecb699230dec57f",
+      "pr": null,
+      "commits": [],
+      "prCommits": []
+    },
     {
       "version": "0.1.11",
       "date": "2026-11-30",
@@ -20,7 +42,7 @@
           "zh": "移除中英文首页时间线介绍段落的窄宽度限制。"
         }
       ],
-      "through": "6460fd997d8d33bf366860beb90cd74a8bb1f3f5",
+      "through": "1f6e265554bd577575c6d8dd6ecb699230dec57f",
       "pr": null,
       "commits": [
         {

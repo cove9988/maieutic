@@ -472,3 +472,6 @@ a.social-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px
 .site-top .theme-toggle { width: 36px; height: 36px; }
 
 .marks > .note { max-width: none; }
+
+.title-link { color: inherit; text-decoration: none; }
+.title-link:hover { color: var(--brass); }
