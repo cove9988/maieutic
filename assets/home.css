@@ -470,3 +470,5 @@ a.social-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px
 .site-top .bar { padding: .65rem .75rem; gap: .5rem; }
 .site-top .language-menu summary { min-height: 36px; padding: .25rem .55rem; }
 .site-top .theme-toggle { width: 36px; height: 36px; }
+
+.marks > .note { max-width: none; }
