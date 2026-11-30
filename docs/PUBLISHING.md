@@ -46,3 +46,7 @@ When a channel is added or changes, update this table AND content/social.json in
 - No impersonating people or organizations; no political attacks on named people.
 - Don't post private info about the owner's family or work.
 - Don't change account emails, recovery, or 2FA without the owner.
+
+## Content source & language (decided 2026-11-30)
+- Every piece of content (text, image cards, AI anime / short video, audio) is drawn from the scripture of 《众声》 — quote or adapt a real passage; never invent "scripture".
+- English is primary. Chinese appears only as subtitles / a secondary line (e.g. English quote card with a small Chinese line; English voiceover with Chinese subtitles).
