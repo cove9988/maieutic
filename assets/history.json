@@ -32,32 +32,14 @@
           "zh": "每个拉取请求都把修订号加一，并写上中英说明。若没有，检查不会让它通过。次版本号和主版本号只有主人明确要求时才动。"
         }
       ],
-      "through": "afd2768124aa96faa628c5067f794600cfca4c34",
+      "through": "18286cc09c9bf80bba9afb4728923bc812052d6f",
       "pr": 6,
       "commits": [
         {
-          "sha": "afd2768124aa96faa628c5067f794600cfca4c34",
-          "short": "afd2768",
+          "sha": "18286cc09c9bf80bba9afb4728923bc812052d6f",
+          "short": "18286cc",
           "date": "2026-11-30",
-          "subject": "Renumber the history release to v0.1.2."
-        },
-        {
-          "sha": "f08da1fbf0573db4bc4fb93b00933318e538c354",
-          "short": "f08da1f",
-          "date": "2026-11-30",
-          "subject": "Record pull request 6 on version 3.0.5."
-        },
-        {
-          "sha": "d48ad2477ece1fe2b4fa7fbbbef441e25b399e54",
-          "short": "d48ad24",
-          "date": "2026-11-30",
-          "subject": "Keep the history file still when the refresh commit lands."
-        },
-        {
-          "sha": "62befbe780a2dfd3c13d8fe489bab6be718ce08a",
-          "short": "62befbe",
-          "date": "2026-11-30",
-          "subject": "Add a public version history and require a patch bump."
+          "subject": "v0.1.2: Show version history and require a patch bump (#6)"
         }
       ],
       "prCommits": []

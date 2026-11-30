@@ -24,10 +24,7 @@ The site names the version you are reading, and keeps a history of every publish
 
 ### On main
 
-- 2026-11-30 [`afd2768`](https://github.com/cove9988/maieutic/commit/afd2768124aa96faa628c5067f794600cfca4c34) Renumber the history release to v0.1.2.
-- 2026-11-30 [`f08da1f`](https://github.com/cove9988/maieutic/commit/f08da1fbf0573db4bc4fb93b00933318e538c354) Record pull request 6 on version 3.0.5.
-- 2026-11-30 [`d48ad24`](https://github.com/cove9988/maieutic/commit/d48ad2477ece1fe2b4fa7fbbbef441e25b399e54) Keep the history file still when the refresh commit lands.
-- 2026-11-30 [`62befbe`](https://github.com/cove9988/maieutic/commit/62befbe780a2dfd3c13d8fe489bab6be718ce08a) Add a public version history and require a patch bump.
+- 2026-11-30 [`18286cc`](https://github.com/cove9988/maieutic/commit/18286cc09c9bf80bba9afb4728923bc812052d6f) v0.1.2: Show version history and require a patch bump (#6)
 
 ## [0.1.1] — 2026-11-30 — Social icon strip / 社交图标 ([#5](https://github.com/cove9988/maieutic/pull/5))
 
