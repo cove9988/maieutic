@@ -24,9 +24,16 @@
           "zh": "生成时验证所有目标章节，并说明时间线链接是主题延伸阅读。"
         }
       ],
-      "through": "da64712f17d3a5a58002f2c0cdb98a8a8a19dd88",
+      "through": "0daae63e3d011d1d80f1e1f9a2ab38768ca952e5",
       "pr": null,
-      "commits": [],
+      "commits": [
+        {
+          "sha": "0daae63e3d011d1d80f1e1f9a2ab38768ca952e5",
+          "short": "0daae63",
+          "date": "2026-11-30",
+          "subject": "v0.1.5: Link homepage timeline and drawings to scripture"
+        }
+      ],
       "prCommits": []
     },
     {

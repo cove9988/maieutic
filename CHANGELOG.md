@@ -18,7 +18,7 @@ Every timeline entry and illustration now leads to related scripture in the read
 
 ### On main
 
-_No commit on main is newer than the previous version yet._
+- 2026-11-30 [`0daae63`](https://github.com/cove9988/maieutic/commit/0daae63e3d011d1d80f1e1f9a2ab38768ca952e5) v0.1.5: Link homepage timeline and drawings to scripture
 
 ## [0.1.4] — 2026-11-30 — Restore the reading homepages / 恢复中英文阅读首页
 
