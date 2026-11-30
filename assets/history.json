@@ -32,9 +32,15 @@
           "zh": "每个拉取请求都把修订号加一，并写上中英说明。若没有，检查不会让它通过。次版本号和主版本号只有主人明确要求时才动。"
         }
       ],
-      "through": "f08da1fbf0573db4bc4fb93b00933318e538c354",
+      "through": "afd2768124aa96faa628c5067f794600cfca4c34",
       "pr": 6,
       "commits": [
+        {
+          "sha": "afd2768124aa96faa628c5067f794600cfca4c34",
+          "short": "afd2768",
+          "date": "2026-11-30",
+          "subject": "Renumber the history release to v0.1.2."
+        },
         {
           "sha": "f08da1fbf0573db4bc4fb93b00933318e538c354",
           "short": "f08da1f",
