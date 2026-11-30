@@ -20,14 +20,14 @@
           "zh": "页头控件靠右排列，下拉菜单沿右侧展开。"
         }
       ],
-      "through": "017ed266f32f76b19c7bb3725e7126c1b3a711d6",
+      "through": "e10b02d387486d328e47339e13a20c6834b3dfb6",
       "pr": null,
       "commits": [
         {
-          "sha": "017ed266f32f76b19c7bb3725e7126c1b3a711d6",
-          "short": "017ed26",
+          "sha": "e10b02d387486d328e47339e13a20c6834b3dfb6",
+          "short": "e10b02d",
           "date": "2026-11-30",
-          "subject": "v0.1.8: Move language menu to the top right"
+          "subject": "v0.1.8: Move language menu to the top right (#14)"
         }
       ],
       "prCommits": []
