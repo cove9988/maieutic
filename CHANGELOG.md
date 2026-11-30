@@ -15,7 +15,7 @@ Add reading progress, collapsible volume contents, chapter-to-chapter navigation
 
 ### On main
 
-_No commit on main is newer than the previous version yet._
+- 2026-12-01 [`266b7fc`](https://github.com/cove9988/maieutic/commit/266b7fce6fdd0924d03c6657afcdbed9fd0ac6f0) v0.1.14: Enhance scripture reader navigation for English and Chinese
 
 ## [0.1.13] — 2026-11-30 — Complete English glossary / 完整英文术语表
 
