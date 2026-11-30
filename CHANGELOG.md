@@ -18,7 +18,8 @@ A single row of monochrome social icons sits under the site name on every homepa
 
 ### On main
 
-_No commit on main is newer than the previous version yet._
+- 2026-11-30 [`479f6e9`](https://github.com/cove9988/maieutic/commit/479f6e956d9bd639c90d00fee430ab4ec284a8d1) Record the scripture-only, English-first publishing rule.
+- 2026-11-30 [`ee9e108`](https://github.com/cove9988/maieutic/commit/ee9e10844b0a612bab93898f16e7247e4f70aa4d) Add a social icon row and a publishing playbook.
 
 ## [0.1.13] — 2026-11-30 — Complete English glossary / 完整英文术语表
 
