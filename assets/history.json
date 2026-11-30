@@ -20,14 +20,14 @@
           "zh": "中英文经文、术语表、PDF、版本历史入口分别配上对应图标，保留链接与可读名称。"
         }
       ],
-      "through": "3b87f317bf350954ac43cb29a68ce46e0c43a596",
+      "through": "7bd7bc47bd9aeb00891b0feed82ac2d3c509b87b",
       "pr": null,
       "commits": [
         {
-          "sha": "3b87f317bf350954ac43cb29a68ce46e0c43a596",
-          "short": "3b87f31",
+          "sha": "7bd7bc47bd9aeb00891b0feed82ac2d3c509b87b",
+          "short": "7bd7bc4",
           "date": "2026-11-30",
-          "subject": "v0.1.6: Pair reading links with icons and text"
+          "subject": "v0.1.6: Add icons beside reading navigation labels (#11)"
         }
       ],
       "prCommits": []
