@@ -458,3 +458,8 @@ a.social-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px
 .reading-links svg { flex: none; width: 1.1em; height: 1.1em; }
 
 .language-menu .langs { inset-inline-end: 0; }
+
+.reading-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; width: 100%; margin-top: 1.5rem; }
+.reading-toolbar .reading-links { margin-top: 0; }
+.reading-toolbar .spread-actions { margin-top: 0; margin-inline-start: auto; justify-content: flex-end; max-width: 100%; }
+.reading-toolbar .share-status, .reading-toolbar .share-fallback { flex-basis: 100%; text-align: end; }

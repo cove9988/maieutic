@@ -1,8 +1,30 @@
 {
   "repository": "https://github.com/cove9988/maieutic",
   "repositoryPublic": true,
-  "current": "0.1.8",
+  "current": "0.1.9",
   "versions": [
+    {
+      "version": "0.1.9",
+      "date": "2026-11-30",
+      "name": {
+        "en": "Sharing beside reading links",
+        "zh": "分享按钮与阅读入口同行"
+      },
+      "summary": {
+        "en": "Move sharing and copy controls to the right of the reading navigation.",
+        "zh": "将分享与复制按钮移至阅读导航同一行的右侧。"
+      },
+      "changes": [
+        {
+          "en": "Align both controls to the right in English and Chinese, with wrapping on narrow screens.",
+          "zh": "中英文页面的两个按钮均靠右排列，窄屏可自动换行。"
+        }
+      ],
+      "through": "e09d3ebd70869b4ae37627d2fbc06d742ffac418",
+      "pr": null,
+      "commits": [],
+      "prCommits": []
+    },
     {
       "version": "0.1.8",
       "date": "2026-11-30",
@@ -20,7 +42,7 @@
           "zh": "页头控件靠右排列，下拉菜单沿右侧展开。"
         }
       ],
-      "through": "e10b02d387486d328e47339e13a20c6834b3dfb6",
+      "through": "e09d3ebd70869b4ae37627d2fbc06d742ffac418",
       "pr": null,
       "commits": [
         {
