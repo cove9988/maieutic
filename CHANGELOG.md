@@ -4,7 +4,7 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
-## [3.0.5] — 2026-11-30 — Version history / 版本沿革
+## [3.0.5] — 2026-11-30 — Version history / 版本沿革 ([#6](https://github.com/cove9988/maieutic/pull/6))
 
 The site names the version you are reading, and keeps a history of every published version.
 
