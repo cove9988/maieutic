@@ -4,6 +4,22 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.5] — 2026-11-30 — Paths into the scripture / 从首页走进经文
+
+Every timeline entry and illustration now leads to related scripture in the reader’s language.
+
+每个时间线条目和插画都可连接到当前语言的相关经文章节。
+
+- Add named chapter links to all 14 timeline entries and three drawings, with shared destinations and generated bilingual chapter names.
+  为 14 个时间线条目及三幅插画添加具名章节链接，两种语言共用映射，章节名称取自各自经文。
+
+- Validate every destination during generation and distinguish thematic reading suggestions from historical accounts.
+  生成时验证所有目标章节，并说明时间线链接是主题延伸阅读。
+
+### On main
+
+_No commit on main is newer than the previous version yet._
+
 ## [0.1.4] — 2026-11-30 — Restore the reading homepages / 恢复中英文阅读首页
 
 Restore the detailed homepage layout in separate English and Chinese versions.
