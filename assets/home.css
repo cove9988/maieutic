@@ -395,14 +395,6 @@ a:hover { color: var(--brass); }
   .timeline p { max-width: 46rem; }
 }
 
-@media (min-width: 1680px) {
-  .timeline {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 3.5rem;
-  }
-}
-
 @media (max-width: 640px) {
   .hero { padding-top: 4rem; }
   .hero h1 { max-width: none; }
