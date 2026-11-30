@@ -1,4 +1,4 @@
-/* Message content lives in content/banner-messages.json. No automatic rotation. */
+/* Message content lives in content/banner-messages.json. Automatic rotation pauses during interaction. */
 (function () {
   var script = document.currentScript;
   var configUrl = new URL('../content/banner-messages.json', script.src);
@@ -6,11 +6,11 @@
   var words = zh ? {
     label: '公告', star: '☆ 在 GitHub 上加星 ↗', copy: '复制网站链接',
     copied: '链接已复制，可以分享了。', fallback: '请选中并复制此链接。',
-    previous: '上一条公告', next: '下一条公告', dismiss: '关闭公告'
+    previous: '上一条公告', next: '下一条公告', dismiss: '关闭公告', pause: '暂停轮播', resume: '继续轮播'
   } : {
     label: 'Announcements', star: '☆ Star on GitHub ↗', copy: 'Copy website link',
     copied: 'Website link copied — ready to share.', fallback: 'Select and copy this link.',
-    previous: 'Previous announcement', next: 'Next announcement', dismiss: 'Dismiss announcements'
+    previous: 'Previous announcement', next: 'Next announcement', dismiss: 'Dismiss announcements', pause: 'Pause rotation', resume: 'Resume rotation'
   };
   function safeUrl(value) {
     var url = new URL(value);
@@ -38,8 +38,24 @@
     var bar = document.createElement('section');
     bar.className = 'announcement'; bar.setAttribute('aria-label', words.label);
     var message = document.createElement('p');
-    message.className = 'announcement-message'; message.setAttribute('aria-live', 'polite');
+    message.className = 'announcement-message'; message.setAttribute('aria-live', 'off');
     var index = 0;
+    var timer, paused = false, hovering = false, focused = false, removed = false;
+    var seconds = Number(config.rotationSeconds);
+    var interval = Number.isFinite(seconds) && seconds >= 5 ? seconds * 1000 : 5000;
+    function schedule() {
+      clearTimeout(timer);
+      var stopped = paused || hovering || focused || document.hidden || removed;
+      message.setAttribute('aria-live', stopped ? 'polite' : 'off');
+      if (stopped || messages.length < 2) return;
+      timer = setTimeout(function () { index = (index + 1) % messages.length; render(); schedule(); }, interval);
+    }
+    function visibilityChanged() { schedule(); }
+    bar.addEventListener('mouseenter', function () { hovering = true; schedule(); });
+    bar.addEventListener('mouseleave', function () { hovering = false; schedule(); });
+    bar.addEventListener('focusin', function () { focused = true; schedule(); });
+    bar.addEventListener('focusout', function (event) { focused = bar.contains(event.relatedTarget); schedule(); });
+    document.addEventListener('visibilitychange', visibilityChanged);
     var counter = document.createElement('span'); counter.className = 'announcement-count';
     function render() {
       message.textContent = (zh && messages[index].zh) || messages[index].en;
@@ -58,11 +74,21 @@
     }));
     var controls = document.createElement('div'); controls.className = 'announcement-controls';
     if (messages.length > 1) {
-      controls.append(button('‹', words.previous, function () { index = (index - 1 + messages.length) % messages.length; render(); }), counter,
-        button('›', words.next, function () { index = (index + 1) % messages.length; render(); }));
+      controls.append(button('‹', words.previous, function () { index = (index - 1 + messages.length) % messages.length; render(); schedule(); }), counter,
+        button('›', words.next, function () { index = (index + 1) % messages.length; render(); schedule(); }));
+    }
+    if (messages.length > 1) {
+      var pause = button(words.pause, null, function () {
+        paused = !paused;
+        pause.textContent = paused ? words.resume : words.pause;
+        schedule();
+      });
+      controls.append(pause);
     }
     controls.append(button('×', words.dismiss, function () {
       try { localStorage.setItem(storageKey, revision); } catch (e) {}
+      removed = true; clearTimeout(timer);
+      document.removeEventListener('visibilitychange', visibilityChanged);
       bar.remove();
       var next = document.querySelector('.skip');
       if (next) next.focus();
@@ -70,5 +96,6 @@
     render(); bar.append(message, actions, controls, status, fallback);
     var skip = document.querySelector('.skip');
     if (skip) skip.after(bar); else document.body.prepend(bar);
+    schedule();
   }).catch(function () { /* Reading stays available if the message file cannot load. */ });
 })();
