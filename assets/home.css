@@ -429,30 +429,26 @@ a:hover { color: var(--brass); }
 .share-fallback { margin-top: .6rem; font-size: .85rem; }
 .share-fallback input { max-width: 100%; padding: .5rem; font: inherit; }
 
-/* Community destinations are distinct from page-sharing actions. */
-.community { padding-bottom: 2rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
-.community h2 { color: var(--ink); font-size: 1.4rem; margin: 0 0 .5rem; }
-.community-links { display: flex; flex-wrap: wrap; gap: .8rem; list-style: none; padding: 0; margin: 1.2rem 0 0; }
-.community-item { display: grid; grid-template-columns: 24px auto; align-items: center; gap: .2rem .6rem; min-height: 64px; padding: .65rem .9rem; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
-.community-item svg { width: 24px; height: 24px; grid-row: span 2; }
-.community-item small { grid-column: 2; font-size: .75rem; color: var(--ink-soft); }
-/* Pending icons stay neutral; confirmed links opt into platform colors. */
-.community-item--whatsapp { --channel-color: #16883e; }
-.community-item--instagram { --channel-color: #c13584; }
-.community-item--x { --channel-color: var(--ink); }
-.community-item--youtube { --channel-color: #d90000; }
-.community-item--discord { --channel-color: #5865f2; }
-a.community-item[href]:not([aria-disabled="true"]) svg { color: var(--channel-color, var(--ink)); }
-.community-item[aria-disabled="true"] { cursor: default; }
-.community-item[aria-disabled="true"] svg { color: #777; }
-[data-theme="night"] .community-item[aria-disabled="true"] svg { color: #999; }
-[data-theme="night"] .community-item--whatsapp { --channel-color: #25d366; }
-[data-theme="night"] .community-item--instagram { --channel-color: #f472b6; }
-[data-theme="night"] .community-item--youtube { --channel-color: #ff5252; }
-[data-theme="night"] .community-item--discord { --channel-color: #929bff; }
-a.community-item:hover { background: var(--hover); }
-a.community-item:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-@media (max-width: 640px) {
-  .community-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .community-item { height: 100%; box-sizing: border-box; padding: .6rem; }
-}
+/* Compact icon strip, matching MoonPole's communication channels. */
+.follow-strip { padding: 24px 0; margin-bottom: 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.social-links { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+.social-link { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 36px; color: var(--ink); }
+.social-icon { display: block; width: 22px; height: 22px; background: currentColor; mask: var(--social-icon) center / contain no-repeat; -webkit-mask: var(--social-icon) center / contain no-repeat; }
+.social-link--whatsapp { color: #16883e; }
+.social-link--instagram { color: #c13584; }
+.social-link--youtube { color: #f03; }
+.social-link--discord { color: #5865f2; }
+.social-link[aria-disabled="true"] { color: #637181; opacity: .65; cursor: default; }
+a.social-link:hover { opacity: .75; }
+a.social-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+.social-link--github { --social-icon: url("social/github.svg"); }
+.social-link--whatsapp { --social-icon: url("social/whatsapp.svg"); }
+.social-link--x { --social-icon: url("social/x.svg"); }
+.social-link--instagram { --social-icon: url("social/instagram.svg"); }
+.social-link--youtube { --social-icon: url("social/youtube.svg"); }
+.social-link--discord { --social-icon: url("social/discord.svg"); }
+.social-link--facebook { --social-icon: url("social/facebook.svg"); }
+.social-link--tiktok { --social-icon: url("social/tiktok.svg"); }
+.social-link--xiaohongshu { --social-icon: url("social/xiaohongshu.svg"); }
+.social-link--wechat { --social-icon: url("social/wechat.svg"); }
+.social-link--reddit { --social-icon: url("social/reddit.svg"); }

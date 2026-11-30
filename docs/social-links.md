@@ -1,9 +1,11 @@
 # Community links
 
-The homepage follows MoonPole's compact social row, using Maieutic's existing colors and typography. GitHub is live. WhatsApp, Instagram, X, YouTube, and Discord are explicitly marked **Coming soon**, with no guessed handles or inactive links.
+The homepage uses MoonPole’s compact icon-only communication strip. GitHub is first, at the far left, and links to the Maieutic repository. WhatsApp, X, Instagram, YouTube, Discord, Facebook, TikTok, Xiaohongshu, WeChat, and Reddit remain grey and non-clickable until official accounts are supplied. Accessible names and hover titles identify each icon and its pending status.
 
-To activate a channel in `index.html`, replace its `.community-item` span with an anchor using the confirmed official HTTPS URL, remove `aria-disabled`, add `target="_blank" rel="noopener noreferrer"`, and replace “Coming soon” with “Follow ↗” or “Join ↗”. Update the introduction once channels are live. Keep the platform name visible and the icon decorative. Preserve the `community-item--<platform>` class: the icon automatically uses its platform color when the element becomes a link and `aria-disabled` is removed. Pending icons are explicitly grey in both themes; X remains monochrome when active, consistent with its branding.
+To activate a channel in `index.html`, replace its outer `.social-link` span with an anchor containing the confirmed HTTPS URL. Remove `role="img"` and `aria-disabled`, set `target="_blank" rel="noopener noreferrer"`, and update its aria-label/title. Preserve the platform class and inner decorative icon: removing the disabled state restores the platform color (X remains monochrome). Add a brand color in `assets/home.css` for newly activated channels if needed.
 
-WhatsApp's **Share on WhatsApp** action near the title shares the website; it is not a community invitation. The footer slot is reserved for an official group, channel, or contact link. Instagram's future link goes to the project profile, not a fabricated share endpoint.
+The separate Share on WhatsApp button shares the page; it does not represent an official community account. No guessed account URLs, trackers, or external widget scripts are used.
 
-The native Share button appears only when supported. Copy link falls back to a selectable URL if clipboard access fails. No social widgets, tracking scripts, account creation, or automatic messages are included.
+## Icon sources
+
+GitHub and WhatsApp SVGs: Simple Icons (CC0), retrieved from the published simple-icons package via jsDelivr. Other SVGs reuse the existing MoonPole communication-strip assets. Assets are served locally; CSS masks apply active/pending colors without changing the logo shapes.
