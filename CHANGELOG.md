@@ -4,6 +4,19 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.11] — 2026-11-30 — Full-width timeline introduction / 时间线说明使用完整宽度
+
+Match the introduction width to the timeline below it.
+
+时间线介绍文字与下方时间线保持同宽。
+
+- Remove the narrow paragraph cap from the timeline introduction on both homepages.
+  移除中英文首页时间线介绍段落的窄宽度限制。
+
+### On main
+
+- 2026-11-30 [`b151cc2`](https://github.com/cove9988/maieutic/commit/b151cc26a8144a7165a1dc07c33a5516368d5668) v0.1.11: Widen timeline introduction to match its section
+
 ## [0.1.10] — 2026-11-30 — One announcement and language row / 公告与语言菜单合为一行
 
 Place language and theme controls at the right of the announcement banner.
