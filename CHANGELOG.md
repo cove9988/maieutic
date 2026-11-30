@@ -15,6 +15,7 @@ Add reading progress, collapsible volume contents, chapter-to-chapter navigation
 
 ### On main
 
+- 2026-12-01 [`6100bea`](https://github.com/cove9988/maieutic/commit/6100bea621762b35e067184dc5ae7a29d47fcd97) Use icon-only chapter nav on split line
 - 2026-12-01 [`266b7fc`](https://github.com/cove9988/maieutic/commit/266b7fce6fdd0924d03c6657afcdbed9fd0ac6f0) v0.1.14: Enhance scripture reader navigation for English and Chinese
 
 ## [0.1.13] — 2026-11-30 — Complete English glossary / 完整英文术语表
