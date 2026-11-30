@@ -1,0 +1,95 @@
+{
+  "repository": "https://github.com/cove9988/maieutic",
+  "repositoryPublic": true,
+  "intro": {
+    "en": [
+      "This page lists every published version of the site. The scripture itself is the third draft. Site numbers start at 0.1.0, when the first numbered release shipped.",
+      "Numbers are MAJOR.MINOR.PATCH. Every pull request raises the patch number by one. The minor and major numbers move only when the owner asks. The notes are written in versions.json. The commits under each version are read from git."
+    ],
+    "zh": [
+      "这一页列出网站已经发布的每一版。经文本身是第三稿。网站编号从 0.1.0 起，那是第一个编了号的发布。",
+      "编号是主版本.次版本.修订号。每个拉取请求把修订号加一。次版本号和主版本号只有主人明确要求时才动。说明写在 versions.json。每一版下面的提交从 git 读出。"
+    ]
+  },
+  "versions": [
+    {
+      "version": "0.1.2",
+      "date": "2026-11-30",
+      "pr": 6,
+      "name": {
+        "en": "Version history",
+        "zh": "版本沿革"
+      },
+      "summary": {
+        "en": "The site names the version you are reading, and keeps a history of every published version. This is the next patch after 0.1.1.",
+        "zh": "网站写明你正在读的是哪一版，并记下已经发布的每一版。这是 0.1.1 之后的下一个修订。"
+      },
+      "changes": [
+        {
+          "en": "A version history page, in English and Chinese, linked from the homepage and from the reading pages. The sharing strip and the announcements stay.",
+          "zh": "新增中英双语的版本沿革页。首页和阅读页都能进去。分享条和公告都还在。"
+        },
+        {
+          "en": "The current version number is in the footer and in the page’s version meta.",
+          "zh": "当前版本号写在页脚，也写在页面的版本标记里。"
+        },
+        {
+          "en": "Each version has a short account of what changed, then the commits that made it.",
+          "zh": "每一版先写改了什么，再列出构成它的提交。"
+        },
+        {
+          "en": "Every pull request bumps the patch number and records notes in both languages. The check fails the pull request otherwise. Minor and major move only when the owner asks.",
+          "zh": "每个拉取请求都把修订号加一，并写上中英说明。若没有，检查不会让它通过。次版本号和主版本号只有主人明确要求时才动。"
+        }
+      ]
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-30",
+      "through": "a6d1cb19338702b4d769d56cdcabcff91f790040",
+      "pr": 5,
+      "name": {
+        "en": "Social icon strip",
+        "zh": "社交图标"
+      },
+      "summary": {
+        "en": "A compact row of social icons, and announcements that rotate. Pull request #5.",
+        "zh": "一排紧凑的社交图标，以及轮播的公告。拉取请求 #5。"
+      },
+      "changes": [
+        {
+          "en": "The homepage footer carries the social icons. Icons without an official link stay grey.",
+          "zh": "首页页脚放着社交图标。还没有正式链接的图标保持灰色。"
+        },
+        {
+          "en": "Announcements for starring and sharing rotate. The words live in a content file.",
+          "zh": "加星和分享的公告会轮播。文案写在一份内容文件里。"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "through": "c810973574ada9c300e7918fd382feb582e6dd0b",
+      "pr": 4,
+      "name": {
+        "en": "Sharing",
+        "zh": "分享"
+      },
+      "summary": {
+        "en": "Public version numbers start here, at 0.1.0. Pull request #4 adds sharing. The commits below also include the third draft, the license and the dawn site, the language switch, and the Chinese title 众声.",
+        "zh": "公开的版本号从这里的 0.1.0 开始。拉取请求 #4 加上了分享。下面的提交里还有第三稿、许可与黎明色的网站、语言切换，以及中文书名众声。"
+      },
+      "changes": [
+        {
+          "en": "The homepage can be starred and shared. Community links that are not ready yet stay pending.",
+          "zh": "首页可以加星、可以分享。还没准备好的社区链接先留着。"
+        },
+        {
+          "en": "VERSION becomes the current number. Before this, the third draft, pull request #1, #2, and #3 were published without a site version.",
+          "zh": "VERSION 成为当前的编号。在这之前，第三稿和拉取请求 #1、#2、#3 已经发布，但没有网站版本号。"
+        }
+      ]
+    }
+  ]
+}

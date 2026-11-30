@@ -4,7 +4,7 @@
 
 Every PR must declare a project version in `x.y.z` format, including documentation-only PRs.
 
-- `VERSION` is the source of truth. Start at `0.1.0` in PR #4.
+- `VERSION` is the current number. `versions.json` is the history, and its newest entry must equal `VERSION`. Start at `0.1.0` in PR #4.
 - Every new PR increments only the patch (`z`), including features, fixes, maintenance, and documentation. Change minor (`y`) or major (`x`) only when explicitly requested by the user.
 - Assign one version per PR; follow-up commits keep the same version unless the user explicitly requests a version change.
 - Before merge, reconcile with the latest main branch so different PRs do not release the same version.

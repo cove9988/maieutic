@@ -1,0 +1,52 @@
+name: Version history
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: version-history
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Configure the tagger
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Tag vX.Y.Z for each published version
+        run: |
+          tags=$(node scripts/tag-versions.mjs)
+          if [ -n "$tags" ]; then
+            git push origin $tags
+          fi
+
+      - name: Rebuild the history page from versions.json and git
+        run: node scripts/build-history.mjs
+
+      - name: Commit the tree log when a new commit landed
+        run: |
+          if git diff --quiet -- CHANGELOG.md history.html assets/history.json VERSION index.html maieutic.html maieutic_zh.html glossary.html credits.html; then
+            echo "Version history is already current."
+            exit 0
+          fi
+          git add -- CHANGELOG.md history.html assets/history.json VERSION index.html maieutic.html maieutic_zh.html glossary.html credits.html
+          git commit -m "Refresh version history [skip ci]"
+          git push
