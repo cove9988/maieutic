@@ -453,3 +453,6 @@ a.social-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px
 
 .timeline-image-link { display: block; position: relative; z-index: 1; width: fit-content; }
 .timeline-image-link:hover { outline: 1px solid var(--brass); outline-offset: 3px; }
+
+.reading-links a { display: inline-flex; align-items: center; gap: .35rem; }
+.reading-links svg { flex: none; width: 1.1em; height: 1.1em; }
