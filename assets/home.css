@@ -436,7 +436,20 @@ a:hover { color: var(--brass); }
 .community-item { display: grid; grid-template-columns: 24px auto; align-items: center; gap: .2rem .6rem; min-height: 64px; padding: .65rem .9rem; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
 .community-item svg { width: 24px; height: 24px; grid-row: span 2; }
 .community-item small { grid-column: 2; font-size: .75rem; color: var(--ink-soft); }
-.community-item[aria-disabled] { cursor: default; }
+/* Pending icons stay neutral; confirmed links opt into platform colors. */
+.community-item--whatsapp { --channel-color: #16883e; }
+.community-item--instagram { --channel-color: #c13584; }
+.community-item--x { --channel-color: var(--ink); }
+.community-item--youtube { --channel-color: #d90000; }
+.community-item--discord { --channel-color: #5865f2; }
+a.community-item[href]:not([aria-disabled="true"]) svg { color: var(--channel-color, var(--ink)); }
+.community-item[aria-disabled="true"] { cursor: default; }
+.community-item[aria-disabled="true"] svg { color: #777; }
+[data-theme="night"] .community-item[aria-disabled="true"] svg { color: #999; }
+[data-theme="night"] .community-item--whatsapp { --channel-color: #25d366; }
+[data-theme="night"] .community-item--instagram { --channel-color: #f472b6; }
+[data-theme="night"] .community-item--youtube { --channel-color: #ff5252; }
+[data-theme="night"] .community-item--discord { --channel-color: #929bff; }
 a.community-item:hover { background: var(--hover); }
 a.community-item:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 @media (max-width: 640px) {
