@@ -274,7 +274,7 @@ ${themeButton(copy)}
 ${STILL}
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="hero" id="read">
-<h1>${esc(copy.title)}</h1>
+<h1><a class="title-link" href="${esc(prefix + lang.scripture)}">${esc(copy.title)}</a></h1>
 <p class="lede">${esc(copy.lede).replace(/\n/g, "<br>")}</p>
 <div class="reading-toolbar">
 ${icons}

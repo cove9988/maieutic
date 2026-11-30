@@ -4,6 +4,19 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.12] — 2026-11-30 — Open scripture from the title / 点击书名进入经文
+
+Homepage titles link directly to the matching scripture edition.
+
+点击首页书名即可进入对应语言的经文。
+
+- Make both hero titles accessible links while preserving their typography.
+  中英文首页标题均可点击，并保留原有字体与排版。
+
+### On main
+
+- 2026-11-30 [`2429b24`](https://github.com/cove9988/maieutic/commit/2429b242aaa8ccdc8dcadfe4f0a7f33503df7515) v0.1.12: Link homepage titles to scripture
+
 ## [0.1.11] — 2026-11-30 — Full-width timeline introduction / 时间线说明使用完整宽度
 
 Match the introduction width to the timeline below it.
