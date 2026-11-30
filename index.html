@@ -6,7 +6,13 @@
 <title>Maieutic · The Scripture of Many Voices</title>
 <link rel="stylesheet" href="assets/home.css">
 <script>
-  if (location.hash) location.replace("maieutic.html" + location.search + location.hash);
+  document.addEventListener("DOMContentLoaded", function () {
+    var hash = location.hash;
+    if (/^#(?:front-note|preface(?:-v\d+)?|outline(?:-\d+)?|volume-\d+(?:-chapter-\d+(?:-v\d+)?)?|appendix)$/.test(hash)
+        && !document.getElementById(hash.slice(1))) {
+      location.replace("maieutic.html" + location.search + hash);
+    }
+  });
   document.documentElement.classList.add("js");
 </script>
 </head>
