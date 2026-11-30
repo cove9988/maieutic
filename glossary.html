@@ -4,18 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>众声经 术语表 · Glossary of The Scripture of Many Voices</title>
+<script>
+(function () {
+  var t = "day";
+  try {
+    var s = localStorage.getItem("maieutic-theme");
+    t = (s === "night" || s === "day") ? s : (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
 <link rel="stylesheet" href="assets/read.css">
 </head>
 <body class="glossary">
 <a class="skip" href="#filter">跳到检索</a>
 <div class="mast">
 <a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 22 L12 10 L18 18 L28 6"/><circle cx="12" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="28" cy="6" r="1.4" fill="currentColor" stroke="none"/></g></svg>Maieutic</a>
+<div class="mast-end">
 <nav aria-label="Editions">
 <a href="maieutic.html" hreflang="en">English</a>
 <a href="maieutic_zh.html" lang="zh-CN">中文</a>
 <a href="glossary.html" aria-current="page">Glossary</a>
 </nav>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15 3.2a8.2 8.2 0 1 0 6.4 12.6A6.6 6.6 0 0 1 15 3.2z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1 5.4 18.6"/></svg></button>
 </div>
+</div>
+<nav class="sidetoc" aria-label="目录 Contents" data-label="目录"></nav>
+
 <main>
 <header>
 <h1>《众声经》术语表<small>Glossary of <cite>The Scripture of Many Voices</cite></small></h1>
@@ -593,6 +608,7 @@
 </section>
 <footer>本术语表的释义依据《众声经》经文整理；如有出入，以<a href="maieutic_zh.html">经文</a>为准。<br><span lang="en">Definitions summarize the scripture; where they differ, the scripture prevails.</span></footer>
 </main>
+<script src="assets/chrome.js"></script>
 <script>
   const box = document.getElementById('filter');
   box.addEventListener('input', () => {
