@@ -35,10 +35,12 @@ export function loadLanguages() {
     const copyPath = path.join(root, "content/home", lang.id + ".json");
     if (!fs.existsSync(copyPath)) throw new Error("missing content/home/" + lang.id + ".json");
     lang.copy = JSON.parse(fs.readFileSync(copyPath, "utf8"));
-    for (const key of ["title", "lede", "skip", "navLabel", "langsLabel", "themeDay", "themeNight", "home", "scripture", "glossary", "pdf", "history", "credits", "license", "share", "copyLink", "copyPrompt", "marksLabel", "drawingsLabel"]) {
+    for (const key of ["title", "lede", "skip", "navLabel", "langsLabel", "themeDay", "themeNight", "home", "scripture", "glossary", "pdf", "history", "credits", "license", "share", "copyLink", "copyPrompt", "marksLabel", "drawingsLabel", "marksNote", "drawingsNote"]) {
       if (typeof lang.copy[key] !== "string" || !lang.copy[key].trim()) throw new Error(lang.id + " copy needs " + key);
     }
     if (!Array.isArray(lang.copy.marks) || lang.copy.marks.length === 0) throw new Error(lang.id + " copy needs marks");
+    if (lang.copy.marks.some((mark) => !mark.description)) throw new Error(lang.id + " needs timeline descriptions");
+    if (!Array.isArray(lang.copy.drawingCaptions) || lang.copy.drawingCaptions.length !== 3) throw new Error(lang.id + " needs three captions");
     if (!Array.isArray(lang.copy.drawings) || lang.copy.drawings.length !== 3) throw new Error(lang.id + " copy needs three drawing labels");
   });
   if (!data.languages.some((lang) => lang.id === data.fallback)) {
@@ -81,7 +83,8 @@ export function langSwitcher(languages, currentId, here) {
   }).join("");
   const label = languages.find((lang) => lang.id === currentId);
   const aria = label ? label.copy.langsLabel : "Language";
-  return '<nav class="langs" aria-label="' + esc(aria) + '">' + links + "</nav>";
+  if (here !== "home") return '<nav class="langs" aria-label="' + esc(aria) + '">' + links + "</nav>";
+  return '<details class="language-menu"><summary>' + esc(label ? label.label : aria) + '</summary><nav class="langs" aria-label="' + esc(aria) + '">' + links + "</nav></details>";
 }
 
 export function alternateLinks(languages, here) {
@@ -172,9 +175,9 @@ function marksHtml(copy, prefix) {
     const visual = mark.plate
       ? '<img class="plate" src="' + esc(prefix + mark.plate) + '" width="480" height="480" alt="' + name + '">'
       : '<span class="glyph" role="img" aria-label="' + name + '" title="' + name + '"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-' + esc(mark.glyph) + '"/></svg></span>';
-    return "<li>" + visual + '<span class="when">' + when + "</span></li>";
+    return '<li><div class="when">' + when + "</div>" + visual + "<div><h3>" + name + "</h3><p>" + esc(mark.description) + "</p></div></li>";
   }).join("\n");
-  return '<section class="marks" aria-labelledby="marks-title"><h2 id="marks-title" class="visually-hidden">' + esc(copy.marksLabel) + '</h2><ol>' + items + "</ol></section>";
+  return '<section class="marks" aria-labelledby="marks-title"><h2 id="marks-title">' + esc(copy.marksLabel) + '</h2><p class="note">' + esc(copy.marksNote) + '</p><ol class="timeline">' + items + "</ol></section>";
 }
 
 function drawingsHtml(copy) {
@@ -182,9 +185,9 @@ function drawingsHtml(copy) {
   const figures = raw.split("<figure>").slice(1);
   const body = figures.map((figure, index) => {
     const svg = figure.slice(0, figure.indexOf("</svg>") + 6).replace('aria-hidden="true"', 'role="img" aria-label="' + esc(copy.drawings[index]) + '"');
-    return "<figure>" + svg + "</figure>";
+    return "<figure>" + svg + "<figcaption><strong>" + esc(copy.drawings[index]) + "</strong>" + esc(copy.drawingCaptions[index]) + "</figcaption></figure>";
   }).join("\n");
-  return '<section class="drawings" aria-labelledby="drawings-title"><h2 id="drawings-title" class="visually-hidden">' + esc(copy.drawingsLabel) + '</h2><div class="gallery">' + body + "</div></section>";
+  return '<section class="drawings" aria-labelledby="drawings-title"><h2 id="drawings-title">' + esc(copy.drawingsLabel) + '</h2><p class="note">' + esc(copy.drawingsNote) + '</p><div class="gallery">' + body + "</div></section>";
 }
 
 function socialStrip() {
@@ -218,12 +221,9 @@ function homePage(lang, languages, version) {
   const prefix = "../";
   copy._scripture = lang.scripture;
   const sprites = fs.readFileSync(path.join(root, "templates/sprites.svg"), "utf8");
-  const icons = '<nav class="icons" aria-label="' + esc(copy.navLabel) + '">'
-    + iconAnchor(prefix + lang.scripture, copy.scripture, ICONS.book)
-    + iconAnchor(prefix + lang.glossary, copy.glossary, ICONS.list)
-    + iconAnchor(prefix + lang.pdf, copy.pdf, ICONS.page)
-    + iconAnchor("history.html", copy.history, ICONS.history)
-    + "</nav>";
+  const icons = '<nav class="reading-links" aria-label="' + esc(copy.navLabel) + '">'
+    + [[prefix + lang.scripture, copy.scripture], [prefix + lang.glossary, copy.glossary], [prefix + lang.pdf, copy.pdf], ["history.html", copy.history]]
+      .map(([href, label]) => '<a href="' + esc(href) + '">' + esc(label) + '</a>').join("") + '</nav>';
   return `<!-- Generated from languages.json and content/home/${lang.id}.json. Do not edit by hand. -->
 <!doctype html>
 <html lang="${esc(lang.htmlLang)}" dir="${esc(lang.dir)}">

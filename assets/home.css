@@ -104,7 +104,7 @@ a:hover { color: var(--brass); }
 .skip:focus { transform: none; }
 
 .bar {
-  position: absolute;
+  position: relative;
   z-index: 3;
   inset-inline: 0;
   top: 0;
@@ -244,54 +244,82 @@ html[lang|="zh"] .lede {
 
 main { padding: 2.2rem clamp(1.15rem, 5vw, 3rem) 1rem; }
 
-.marks ol {
+.marks { padding: 1rem 0 3.5rem; }
+.timeline {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 1.15rem 1rem;
-  margin: 0;
+  margin: 1.5rem 0 0;
   padding: 0;
 }
-.marks li {
-  width: 4.6rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .35rem;
+.timeline li {
+  display: grid;
+  grid-template-columns: 7.2rem 4.75rem minmax(0, 1fr);
+  gap: .35rem 1rem;
+  align-items: start;
+  padding: 0 0 1.65rem;
+  position: relative;
 }
-.when {
-  font-family: var(--sans);
-  font-size: .68rem;
-  letter-spacing: .03em;
-  color: var(--brass);
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: calc(7.2rem + 1rem + 2.375rem);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+.timeline .when {
   font-variant-numeric: tabular-nums;
+  font-family: var(--sans);
+  font-size: .92rem;
+  color: var(--brass);
+  padding-top: .35rem;
 }
 .plate, .glyph {
-  width: 4.4rem;
-  height: 4.4rem;
+  width: 4.75rem;
+  height: 4.75rem;
+  position: relative;
+  z-index: 1;
   background: var(--plate);
 }
-.plate { object-fit: cover; display: block; border-radius: 2px; }
+.plate {
+  object-fit: cover;
+  border-radius: 2px;
+}
 .glyph {
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 2px;
-  background: var(--paper-2);
   color: var(--ink);
+  background: var(--paper-2);
 }
-.glyph svg { width: 2.15rem; height: 2.15rem; }
+.glyph svg { width: 2.35rem; height: 2.35rem; }
+.timeline h3 { margin: .15rem 0 .2rem; font-size: 1.18rem; font-weight: 500; line-height: 1.3; }
+.timeline p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
 
-.drawings { padding-top: 2.4rem; }
-.gallery {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 2rem;
-  align-items: flex-end;
+.drawings {
+  padding: 1rem 0 4rem;
+  border-top: 1px solid var(--line);
 }
-.gallery figure { margin: 0; width: min(9.5rem, 28vw); }
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.4rem;
+}
+.gallery figure {
+  margin: 0;
+  padding: 1.25rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(196, 165, 116, 0.18), transparent 60%),
+    var(--paper-2);
+  border: 1px solid var(--line);
+}
 .gallery svg { width: 100%; height: auto; display: block; color: var(--ink); }
+.gallery figcaption { margin-top: auto; padding-top: .9rem; color: var(--ink-soft); }
+.gallery strong { display: block; color: var(--ink); font-weight: 500; margin-bottom: .15rem; }
 
 .foot {
   display: flex;
@@ -357,9 +385,10 @@ main { padding: 2.2rem clamp(1.15rem, 5vw, 3rem) 1rem; }
 
 @media (max-width: 640px) {
   h1 { max-width: 14ch; }
-  .marks li, .plate, .glyph { width: 4.1rem; }
-  .plate, .glyph { height: 4.1rem; }
-  .gallery figure { width: 7.2rem; }
+  .timeline li { grid-template-columns: 4.25rem minmax(0, 1fr); gap: .55rem .75rem; }
+  .timeline .when { grid-column: 1 / -1; padding-top: 0; }
+  .timeline li::before { left: 2.1rem; top: 1.7rem; }
+  .plate, .glyph { width: 4.25rem; height: 4.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -406,3 +435,14 @@ a.social-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px
 .social-link--xiaohongshu { --social-icon: url("social/xiaohongshu.svg"); }
 .social-link--wechat { --social-icon: url("social/wechat.svg"); }
 .social-link--reddit { --social-icon: url("social/reddit.svg"); }
+
+/* Restored reading labels and illustrated sections, shared by both languages. */
+.reading-links { display: flex; flex-wrap: wrap; gap: .4rem 1.35rem; margin-top: 1.5rem; }
+.reading-links a { font-size: 1.2rem; padding: .35rem 0; text-decoration: underline; text-decoration-color: var(--brass); }
+.marks h2, .drawings h2 { margin: 0 0 .4rem; font-weight: 500; font-size: clamp(2rem, 4vw, 2.8rem); }
+.note { margin: 0 0 1.6rem; max-width: 36rem; color: var(--ink-soft); }
+.timeline p { max-width: 46rem; }
+.language-menu { position: relative; font-family: var(--sans); }
+.language-menu summary { cursor: pointer; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 6px; }
+.language-menu .langs { position: absolute; z-index: 5; top: 100%; min-width: 9rem; padding: .5rem .75rem; background: var(--paper-2); border: 1px solid var(--line); border-radius: 6px; flex-direction: column; }
+@media (min-width: 800px) { .gallery { grid-template-columns: 1.1fr .9fr .9fr; align-items: stretch; } }

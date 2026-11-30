@@ -20,7 +20,8 @@
   function button(text, label, handler) {
     var el = document.createElement('button');
     el.type = 'button'; el.textContent = text;
-    if (label) el.setAttribute('aria-label', label);
+    if (label === words.copy) { el.textContent = ''; el.className = 'announcement-copy'; var face = document.createElement('span'); face.className = 'copy-icon'; face.setAttribute('aria-hidden', 'true'); el.append(face); }
+    if (label) { el.setAttribute('aria-label', label); el.title = label; }
     el.addEventListener('click', handler);
     return el;
   }
@@ -68,7 +69,7 @@
     var fallback = document.createElement('input');
     fallback.type = 'url'; fallback.value = website; fallback.readOnly = true; fallback.hidden = true;
     fallback.setAttribute('aria-label', words.copy);
-    actions.append(star, button(words.copy, null, async function () {
+    actions.append(star, button('▢', words.copy, async function () {
       try { await navigator.clipboard.writeText(website); status.textContent = words.copied; }
       catch (e) { fallback.hidden = false; fallback.focus(); fallback.select(); status.textContent = words.fallback; }
     }));
@@ -78,9 +79,11 @@
         button('›', words.next, function () { index = (index + 1) % messages.length; render(); schedule(); }));
     }
     if (messages.length > 1) {
-      var pause = button(words.pause, null, function () {
+      var pause = button('Ⅱ', words.pause, function () {
         paused = !paused;
-        pause.textContent = paused ? words.resume : words.pause;
+        pause.textContent = paused ? '▶' : 'Ⅱ';
+        pause.setAttribute('aria-label', paused ? words.resume : words.pause);
+        pause.title = paused ? words.resume : words.pause;
         schedule();
       });
       controls.append(pause);

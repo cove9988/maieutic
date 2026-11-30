@@ -19,20 +19,101 @@
   "marksLabel": "A long preparation",
   "drawingsLabel": "Three drawings",
   "marks": [
-    {"when": "c. 300 BCE", "name": "Euclid, the Elements", "glyph": "euclid"},
-    {"when": "c. 820", "name": "al-Khwarizmi, al-jabr", "glyph": "jabr"},
-    {"when": "1703", "name": "Leibniz", "plate": "assets/portraits/leibniz.webp"},
-    {"when": "1822", "name": "Babbage", "plate": "assets/portraits/babbage.webp"},
-    {"when": "1843", "name": "Lovelace", "plate": "assets/portraits/lovelace.webp"},
-    {"when": "1854", "name": "Boole", "plate": "assets/portraits/boole.webp"},
-    {"when": "1936", "name": "Turing, computable numbers", "glyph": "tape"},
-    {"when": "1950", "name": "Turing, Mind", "glyph": "mind"},
-    {"when": "1956", "name": "Dartmouth", "glyph": "table"},
-    {"when": "1957–58", "name": "The perceptron", "glyph": "net"},
-    {"when": "2012", "name": "AlexNet", "glyph": "grid"},
-    {"when": "2016", "name": "AlphaGo", "glyph": "go"},
-    {"when": "2017", "name": "The transformer", "glyph": "attn"},
-    {"when": "2018–20", "name": "Language models", "glyph": "lines"}
+    {
+      "when": "c. 300 BCE",
+      "name": "Euclid, the Elements",
+      "glyph": "euclid",
+      "description": "Geometry written as a chain of reasons. No portrait from his lifetime is known, so this page uses a triangle and a circle instead of a face."
+    },
+    {
+      "when": "c. 820",
+      "name": "al-Khwarizmi, al-jabr",
+      "glyph": "jabr",
+      "description": "The Compendious Book on Calculation by Completion and Balancing, written in Baghdad. The drawing is a square being completed, the method in the title. No lifetime portrait is known."
+    },
+    {
+      "when": "1703",
+      "name": "Leibniz, binary arithmetic",
+      "plate": "assets/portraits/leibniz.webp",
+      "description": "Explication de l’Arithmétique Binaire, published in 1703. He had drafted binary arithmetic in 1679. The portrait is Francke’s painting of 1695."
+    },
+    {
+      "when": "1822",
+      "name": "Babbage, the Difference Engine",
+      "plate": "assets/portraits/babbage.webp",
+      "description": "He proposes the engine to the Royal Astronomical Society in 1822, a machine to calculate tables. The photograph is from 1860."
+    },
+    {
+      "when": "1843",
+      "name": "Lovelace, notes on the Analytical Engine",
+      "plate": "assets/portraits/lovelace.webp",
+      "description": "Her notes, published with her translation of Menabrea, describe a machine that could work on symbols as well as numbers. The watercolor is from about 1840."
+    },
+    {
+      "when": "1854",
+      "name": "Boole, Laws of Thought",
+      "plate": "assets/portraits/boole.webp",
+      "description": "An Investigation of the Laws of Thought. Reasoning written so that it can be calculated. The portrait is from about 1864."
+    },
+    {
+      "when": "1936",
+      "name": "Turing, On Computable Numbers",
+      "glyph": "tape",
+      "description": "On Computable Numbers, with an Application to the Entscheidungsproblem. The London Mathematical Society issued it in two parts, 30 November and 23 December 1936. The drawing is a tape and a head, not a portrait."
+    },
+    {
+      "when": "1950",
+      "name": "Turing, Computing Machinery and Intelligence",
+      "glyph": "mind",
+      "description": "Published in Mind. He asks whether a machine can think, and what test would be fair."
+    },
+    {
+      "when": "1956",
+      "name": "Dartmouth workshop",
+      "glyph": "table",
+      "description": "The summer research project meets in Hanover, New Hampshire. McCarthy, Minsky, Rochester, and Shannon had written the proposal in August 1955, and that proposal already uses the name artificial intelligence."
+    },
+    {
+      "when": "1957–58",
+      "name": "Rosenblatt, the perceptron",
+      "glyph": "net",
+      "description": "A 1957 Cornell Aeronautical Laboratory report, then the 1958 paper in Psychological Review. A layered net that learns a pattern from examples."
+    },
+    {
+      "when": "2012",
+      "name": "AlexNet and ImageNet",
+      "glyph": "grid",
+      "description": "Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton. Their network wins the 2012 ImageNet large-scale visual recognition challenge."
+    },
+    {
+      "when": "2016",
+      "name": "AlphaGo and Lee Sedol",
+      "glyph": "go",
+      "description": "In March, DeepMind’s AlphaGo wins four games to one."
+    },
+    {
+      "when": "2017",
+      "name": "The transformer",
+      "glyph": "attn",
+      "description": "Vaswani and colleagues, Attention Is All You Need. A network that attends, without recurrence. The arcs in the drawing are that idea, not a figure from the paper."
+    },
+    {
+      "when": "2018–20",
+      "name": "Large language models",
+      "glyph": "lines",
+      "description": "BERT in 2018, GPT-3 in 2020. Models trained on a great deal of language, then asked to continue it."
+    }
   ],
-  "drawings": ["A vessel", "A net", "First light"]
+  "drawings": [
+    "A vessel",
+    "Many points",
+    "First light"
+  ],
+  "marksNote": "Markers in mathematics, machines, and learning. Each date names a work or a meeting, not a whole life. Drawings are original. The four faces are public-domain portraits.",
+  "drawingsNote": "Original lines for this page. A vessel, a net, a little light.",
+  "drawingCaptions": [
+    "Empty in the middle, where the use is. Not a portrait of a product.",
+    "A small net. Neighbors connect. Nothing here is trained on anyone.",
+    "A point, and what leaves it. The pages ahead are for reading in ordinary daylight."
+  ]
 }
