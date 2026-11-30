@@ -24,6 +24,7 @@ The site names the version you are reading, and keeps a history of every publish
 
 ### On main
 
+- 2026-11-30 [`b2ad40d`](https://github.com/cove9988/maieutic/commit/b2ad40dcd4f8cd148b3df54ceee5e656a48e1741) Record pull request 6 on version 3.0.5.
 - 2026-11-30 [`e3cc481`](https://github.com/cove9988/maieutic/commit/e3cc48126ec4677eb28f8ecd07903b7a5fd1bc10) Keep the history file still when the refresh commit lands.
 - 2026-11-30 [`f5d7425`](https://github.com/cove9988/maieutic/commit/f5d742571024e66c061b43628e9fe4e7457ed685) Add a public version history and require a patch bump.
 
