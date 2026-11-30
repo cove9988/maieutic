@@ -21,7 +21,8 @@ The root opens in the browser’s language. Chinese and English each have a home
 
 ### On main
 
-- 2026-11-30 [`489d8fb`](https://github.com/cove9988/maieutic/commit/489d8fb586ad0881745a4532687564d02a79632d) Give Chinese and English each a homepage.
+- 2026-11-30 [`6cf2abe`](https://github.com/cove9988/maieutic/commit/6cf2abe6d7e87281db197bfad4963bbbe89e6d2f) Let a release tag stay on the merge commit.
+- 2026-11-30 [`f61384c`](https://github.com/cove9988/maieutic/commit/f61384c6707c713e68609aec5828f15bce828bd0) v0.1.3: Give Chinese and English each a homepage (#7)
 
 ## [0.1.2] — 2026-11-30 — Version history / 版本沿革 ([#6](https://github.com/cove9988/maieutic/pull/6))
 
