@@ -263,10 +263,13 @@ ${themeHead(copy, prefix + lang.scripture)}
 </head>
 <body>
 <a class="skip" href="#read">${esc(copy.skip)}</a>
+<div class="site-top">
+<div class="announcement-slot" data-announcement-slot></div>
 <header class="bar">
 ${langSwitcher(languages, lang.id, "home")}
 ${themeButton(copy)}
 </header>
+</div>
 <div class="sky">
 ${STILL}
 <canvas id="field" aria-hidden="true"></canvas>

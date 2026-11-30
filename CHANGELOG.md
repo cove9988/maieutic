@@ -4,6 +4,19 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.10] — 2026-11-30 — One announcement and language row / 公告与语言菜单合为一行
+
+Place language and theme controls at the right of the announcement banner.
+
+语言菜单和日夜按钮位于公告栏右侧，共用一行。
+
+- Use a shared homepage header row; language controls remain available when announcements are dismissed or unavailable.
+  首页使用共用顶栏；公告关闭或不可用时，语言和日夜按钮仍可使用。
+
+### On main
+
+- 2026-11-30 [`012c276`](https://github.com/cove9988/maieutic/commit/012c2760db11eaedd326458348b526a444761d67) v0.1.10: Place language controls beside the announcement banner
+
 ## [0.1.9] — 2026-11-30 — Sharing beside reading links / 分享按钮与阅读入口同行
 
 Move sharing and copy controls to the right of the reading navigation.

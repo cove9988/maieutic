@@ -98,7 +98,10 @@
     }));
     render(); bar.append(message, actions, controls, status, fallback);
     var skip = document.querySelector('.skip');
-    if (skip) skip.after(bar); else document.body.prepend(bar);
+    var slot = document.querySelector('[data-announcement-slot]');
+    if (slot) slot.append(bar);
+    else if (skip) skip.after(bar);
+    else document.body.prepend(bar);
     schedule();
   }).catch(function () { /* Reading stays available if the message file cannot load. */ });
 })();

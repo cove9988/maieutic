@@ -1,8 +1,37 @@
 {
   "repository": "https://github.com/cove9988/maieutic",
   "repositoryPublic": true,
-  "current": "0.1.9",
+  "current": "0.1.10",
   "versions": [
+    {
+      "version": "0.1.10",
+      "date": "2026-11-30",
+      "name": {
+        "en": "One announcement and language row",
+        "zh": "公告与语言菜单合为一行"
+      },
+      "summary": {
+        "en": "Place language and theme controls at the right of the announcement banner.",
+        "zh": "语言菜单和日夜按钮位于公告栏右侧，共用一行。"
+      },
+      "changes": [
+        {
+          "en": "Use a shared homepage header row; language controls remain available when announcements are dismissed or unavailable.",
+          "zh": "首页使用共用顶栏；公告关闭或不可用时，语言和日夜按钮仍可使用。"
+        }
+      ],
+      "through": "012c2760db11eaedd326458348b526a444761d67",
+      "pr": null,
+      "commits": [
+        {
+          "sha": "012c2760db11eaedd326458348b526a444761d67",
+          "short": "012c276",
+          "date": "2026-11-30",
+          "subject": "v0.1.10: Place language controls beside the announcement banner"
+        }
+      ],
+      "prCommits": []
+    },
     {
       "version": "0.1.9",
       "date": "2026-11-30",
@@ -20,7 +49,7 @@
           "zh": "中英文页面的两个按钮均靠右排列，窄屏可自动换行。"
         }
       ],
-      "through": "8823d64551916d8ca0cb562a1b24aa5da388dce1",
+      "through": "0e6524c7d40d9d41ebea7658200f0be5bb1549fc",
       "pr": null,
       "commits": [
         {
