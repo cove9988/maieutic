@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maieutic · The Scripture of Many Voices</title>
+<meta name="description" content="Read Maieutic / 众声 free in English and Chinese. A multilingual faith text about human experience, AI, and consent. Sharing a story is not consent to train on it.">
+<link rel="canonical" href="https://8bv.world/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maieutic · The Scripture of Many Voices · 众声">
+<meta property="og:description" content="Sharing a story is not consent to train on it. Read free in English and Chinese, and join the conversation.">
+<meta property="og:url" content="https://8bv.world/">
+<meta name="twitter:card" content="summary">
 <script>
 (function () {
   var t = "day";
@@ -22,7 +29,7 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/home.css?v=20261130-social">
 </head>
 <body>
 <a class="skip" href="#read">Skip to the texts</a>
@@ -141,6 +148,18 @@
       <a class="quiet" href="glossary.html">Glossary</a>
     </nav>
     <p class="pdfs"><a href="maieutic_en.pdf">English PDF</a> · <a href="maieutic.pdf" lang="zh-CN">中文 PDF</a></p>
+    <div class="spread" aria-label="Share and support Maieutic">
+      <p class="spread-title">A voice travels when someone shares it.</p>
+      <div class="spread-actions">
+        <a href="https://github.com/cove9988/maieutic" target="_blank" rel="noopener noreferrer">☆ Star on GitHub <span aria-hidden="true">↗</span></a>
+        <button type="button" data-share hidden>Share</button>
+        <button type="button" data-copy hidden>Copy link</button>
+        <a href="https://wa.me/?text=Read%20Maieutic%20%2F%20%E4%BC%97%E5%A3%B0%20free%20in%20English%20and%20Chinese%3A%20https%3A%2F%2F8bv.world%2F" target="_blank" rel="noopener noreferrer">Share on WhatsApp ↗</a>
+      </div>
+      <p class="spread-hint">On GitHub, sign in and click ☆ Star to support the project.</p>
+      <p class="share-status" role="status" aria-live="polite"></p>
+      <div class="share-fallback" hidden><label for="share-url">Copy this link to share</label> <input id="share-url" type="url" readonly value="https://8bv.world/"></div>
+    </div>
   </header>
 </div>
 
@@ -332,10 +351,25 @@
 
 <footer class="foot">
   <div class="wrap">
+    <section class="community" aria-labelledby="community-title">
+      <h2 id="community-title">Join the conversation</h2>
+      <p>Our community channels are on their way. For now, follow the project on GitHub.</p>
+      <!-- Replace a pending span with an HTTPS anchor only after the official account URL is confirmed. -->
+      <ul class="community-links">
+        <li><a class="community-item" href="https://github.com/cove9988/maieutic" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☆</span><span>GitHub</span><small>Star the project ↗</small></a></li>
+        <li><span class="community-item" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-12 7l-5 1.5 1.5-5A8 8 0 1 1 20 11.5Z"/><path d="M8 7c-1 3 3 7 6 7l1-2-2-1-1 1-2-2 1-1-1-2Z"/></svg><span>WhatsApp</span><small>Coming soon</small></span></li>
+        <li><span class="community-item" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg><span>Instagram</span><small>Coming soon</small></span></li>
+        <li><span class="community-item" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 3 16 18h-4L4 3h4l12 18M20 3 4 21"/></svg><span>X</span><small>Coming soon</small></span></li>
+        <li><span class="community-item" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg><span>YouTube</span><small>Coming soon</small></span></li>
+        <li><span class="community-item" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 5 3-1 1 2h2l1-2 3 1 4 13-5 2-1-2H9l-1 2-5-2Z"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg><span>Discord</span><small>Coming soon</small></span></li>
+      </ul>
+    </section>
+
     <p>The texts are under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The legal text is in <a href="LICENSE">LICENSE</a>.</p>
     <p>Portraits: Leibniz by Francke, 1695; Lovelace, about 1840, attributed to Chalon; Babbage, 1860; Boole, about 1864. Public domain. <a href="credits.html">Full credits</a>.</p>
   </div>
 </footer>
+<script src="assets/share.js"></script>
 <script src="assets/field.js"></script>
 <script src="assets/chrome.js"></script>
 </body>

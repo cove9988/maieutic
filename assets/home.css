@@ -411,3 +411,35 @@ a:hover { color: var(--brass); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.spread { margin-top: 1.6rem; color: var(--sky-ink); font-family: var(--sans); }
+.spread-title { font-size: .95rem; margin: 0 0 .7rem; }
+.spread-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.spread-actions a, .spread-actions button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 44px; padding: .55rem .9rem; border: 1px solid currentColor;
+  border-radius: 6px; color: inherit; background: transparent; font: inherit;
+  font-size: .9rem; text-decoration: none; cursor: pointer;
+}
+.spread-actions [hidden], .share-fallback[hidden] { display: none; }
+.spread-actions a:hover, .spread-actions button:hover { background: var(--hover); }
+.spread-actions :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.spread-hint, .share-status { font-size: .8rem; margin: .65rem 0 0; color: var(--hero-soft); }
+.share-status:empty { display: none; }
+.share-fallback { margin-top: .6rem; font-size: .85rem; }
+.share-fallback input { max-width: 100%; padding: .5rem; font: inherit; }
+
+/* Community destinations are distinct from page-sharing actions. */
+.community { padding-bottom: 2rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.community h2 { color: var(--ink); font-size: 1.4rem; margin: 0 0 .5rem; }
+.community-links { display: flex; flex-wrap: wrap; gap: .8rem; list-style: none; padding: 0; margin: 1.2rem 0 0; }
+.community-item { display: grid; grid-template-columns: 24px auto; align-items: center; gap: .2rem .6rem; min-height: 64px; padding: .65rem .9rem; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
+.community-item svg { width: 24px; height: 24px; grid-row: span 2; }
+.community-item small { grid-column: 2; font-size: .75rem; color: var(--ink-soft); }
+.community-item[aria-disabled] { cursor: default; }
+a.community-item:hover { background: var(--hover); }
+a.community-item:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (max-width: 640px) {
+  .community-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .community-item { height: 100%; box-sizing: border-box; padding: .6rem; }
+}
