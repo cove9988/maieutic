@@ -645,3 +645,5 @@ html[lang="zh-CN"] .verse { font-size: 1.155rem; line-height: 1.95; }
   .scripture h2, .scripture h3, .scripture h4 { break-after: avoid; }
   .verse, .summary, .reference, #front-note { max-width: none; }
 }
+
+.glossary-english .defs { grid-template-columns: 1fr; }

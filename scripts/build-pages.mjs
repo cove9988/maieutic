@@ -5,6 +5,7 @@
  */
 
 import fs from "node:fs";
+import { buildEnglishGlossary } from "./build-glossary.mjs";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -362,7 +363,7 @@ export function historyChrome(lang, languages, version) {
 
 export function buildHomes(version) {
   const data = loadLanguages();
-  const files = {};
+  const files = { "en/glossary.html": buildEnglishGlossary(version) };
   data.languages.forEach((lang) => {
     files[lang.id + "/index.html"] = homePage(lang, data.languages, version);
   });

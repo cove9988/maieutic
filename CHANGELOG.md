@@ -4,6 +4,19 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.13] — 2026-11-30 — Complete English glossary / 完整英文术语表
+
+Provide an English glossary with all 78 terms and English scripture references.
+
+提供完整的 78 词条英文术语表，并链接英文经文。
+
+- Generate English categories, index, related terms and citations from the existing glossary and scripture; route English navigation to this edition.
+  从现有术语表与经文生成英文分类、索引、关联词与出处，英文导航直达英文版。
+
+### On main
+
+- 2026-11-30 [`feac1a0`](https://github.com/cove9988/maieutic/commit/feac1a04790c9887b088d4206a677f1379becd99) Complete English glossary (v0.1.13)
+
 ## [0.1.12] — 2026-11-30 — Open scripture from the title / 点击书名进入经文
 
 Homepage titles link directly to the matching scripture edition.
