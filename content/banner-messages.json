@@ -1,0 +1,24 @@
+{
+  "revision": "2026-11-30-1",
+  "enabled": true,
+  "githubUrl": "https://github.com/cove9988/maieutic",
+  "websiteUrl": "https://8bv.world/",
+  "messages": [
+    {
+      "id": "github-star",
+      "en": "Help more readers discover Maieutic.",
+      "zh": "让更多读者发现《众声》。"
+    },
+    {
+      "id": "spread-the-word",
+      "en": "A voice travels when someone shares it. Copy the website link and pass it on.",
+      "zh": "声音因分享而传远。复制网站链接，把《众声》分享给朋友。"
+    },
+    {
+      "id": "read-together",
+      "en": "Free to read in English and Chinese. Invite someone to read with you.",
+      "zh": "中英文版本均可免费阅读。邀请朋友一起读《众声》。"
+    }
+  ],
+  "rotationSeconds": 5
+}
