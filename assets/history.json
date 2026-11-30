@@ -1,8 +1,47 @@
 {
   "repository": "https://github.com/cove9988/maieutic",
   "repositoryPublic": true,
-  "current": "0.1.3",
+  "current": "0.1.4",
   "versions": [
+    {
+      "version": "0.1.4",
+      "date": "2026-11-30",
+      "name": {
+        "en": "Restore the reading homepages",
+        "zh": "恢复中英文阅读首页"
+      },
+      "summary": {
+        "en": "Restore the detailed homepage layout in separate English and Chinese versions.",
+        "zh": "在恢复旧版详细布局的基础上，分别提供英文和中文首页。"
+      },
+      "changes": [
+        {
+          "en": "Restore text reading links, the full timeline and large captioned drawings in both languages.",
+          "zh": "恢复文字阅读入口、完整时间线和带说明的大幅插画，并补齐两种语言。"
+        },
+        {
+          "en": "Use a language dropdown and compact pause, play and copy icons in the five-second announcement banner.",
+          "zh": "语言改用下拉切换；五秒轮播公告使用暂停、播放和复制图标。"
+        }
+      ],
+      "through": "5e7c8001586906083c64e95a5cd9c2ba823a171c",
+      "pr": null,
+      "commits": [
+        {
+          "sha": "5e7c8001586906083c64e95a5cd9c2ba823a171c",
+          "short": "5e7c800",
+          "date": "2026-11-30",
+          "subject": "Check version history against the actual PR head"
+        },
+        {
+          "sha": "71b3ed291c2c39a91b132547ed5f7ce6033d35f8",
+          "short": "71b3ed2",
+          "date": "2026-11-30",
+          "subject": "v0.1.4: Restore detailed English and Chinese homepages"
+        }
+      ],
+      "prCommits": []
+    },
     {
       "version": "0.1.3",
       "date": "2026-11-30",
@@ -28,7 +67,7 @@
           "zh": "每种语言有自己的版本沿革页，图标栏相同。"
         }
       ],
-      "through": "6cf2abe6d7e87281db197bfad4963bbbe89e6d2f",
+      "through": "ceb00608b2e358f9f0f94d06cb62b882e2682c49",
       "pr": null,
       "commits": [
         {

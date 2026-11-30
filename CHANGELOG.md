@@ -4,6 +4,23 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.4] — 2026-11-30 — Restore the reading homepages / 恢复中英文阅读首页
+
+Restore the detailed homepage layout in separate English and Chinese versions.
+
+在恢复旧版详细布局的基础上，分别提供英文和中文首页。
+
+- Restore text reading links, the full timeline and large captioned drawings in both languages.
+  恢复文字阅读入口、完整时间线和带说明的大幅插画，并补齐两种语言。
+
+- Use a language dropdown and compact pause, play and copy icons in the five-second announcement banner.
+  语言改用下拉切换；五秒轮播公告使用暂停、播放和复制图标。
+
+### On main
+
+- 2026-11-30 [`5e7c800`](https://github.com/cove9988/maieutic/commit/5e7c8001586906083c64e95a5cd9c2ba823a171c) Check version history against the actual PR head
+- 2026-11-30 [`71b3ed2`](https://github.com/cove9988/maieutic/commit/71b3ed291c2c39a91b132547ed5f7ce6033d35f8) v0.1.4: Restore detailed English and Chinese homepages
+
 ## [0.1.3] — 2026-11-30 — Two homepages / 中英两个首页
 
 The root opens in the browser’s language. Chinese and English each have a homepage of their own. This is the next patch after 0.1.2.
