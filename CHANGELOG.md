@@ -15,7 +15,7 @@ Pair each homepage reading link with a small icon while keeping its text label.
 
 ### On main
 
-_No commit on main is newer than the previous version yet._
+- 2026-11-30 [`3b87f31`](https://github.com/cove9988/maieutic/commit/3b87f317bf350954ac43cb29a68ce46e0c43a596) v0.1.6: Pair reading links with icons and text
 
 ## [0.1.5] — 2026-11-30 — Paths into the scripture / 从首页走进经文
 
