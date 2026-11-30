@@ -20,14 +20,14 @@
           "zh": "中英文首页标题均可点击，并保留原有字体与排版。"
         }
       ],
-      "through": "2429b242aaa8ccdc8dcadfe4f0a7f33503df7515",
+      "through": "c97de3583596cd1c90fde7cf09c938a9beffc34c",
       "pr": null,
       "commits": [
         {
-          "sha": "2429b242aaa8ccdc8dcadfe4f0a7f33503df7515",
-          "short": "2429b24",
+          "sha": "c97de3583596cd1c90fde7cf09c938a9beffc34c",
+          "short": "c97de35",
           "date": "2026-11-30",
-          "subject": "v0.1.12: Link homepage titles to scripture"
+          "subject": "v0.1.12: Link homepage titles to scripture (#18)"
         }
       ],
       "prCommits": []

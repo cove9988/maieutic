@@ -15,7 +15,7 @@ Homepage titles link directly to the matching scripture edition.
 
 ### On main
 
-- 2026-11-30 [`2429b24`](https://github.com/cove9988/maieutic/commit/2429b242aaa8ccdc8dcadfe4f0a7f33503df7515) v0.1.12: Link homepage titles to scripture
+- 2026-11-30 [`c97de35`](https://github.com/cove9988/maieutic/commit/c97de3583596cd1c90fde7cf09c938a9beffc34c) v0.1.12: Link homepage titles to scripture (#18)
 
 ## [0.1.11] — 2026-11-30 — Full-width timeline introduction / 时间线说明使用完整宽度
 
