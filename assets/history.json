@@ -20,14 +20,14 @@
           "zh": "从现有术语表与经文生成英文分类、索引、关联词与出处，英文导航直达英文版。"
         }
       ],
-      "through": "feac1a04790c9887b088d4206a677f1379becd99",
+      "through": "b43fcea5f1e7e01905ad1e41ef15c8e12500951a",
       "pr": null,
       "commits": [
         {
-          "sha": "feac1a04790c9887b088d4206a677f1379becd99",
-          "short": "feac1a0",
+          "sha": "b43fcea5f1e7e01905ad1e41ef15c8e12500951a",
+          "short": "b43fcea",
           "date": "2026-11-30",
-          "subject": "Complete English glossary (v0.1.13)"
+          "subject": "v0.1.13 Complete the English glossary (#19)"
         }
       ],
       "prCommits": []

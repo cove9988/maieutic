@@ -15,7 +15,7 @@ Provide an English glossary with all 78 terms and English scripture references.
 
 ### On main
 
-- 2026-11-30 [`feac1a0`](https://github.com/cove9988/maieutic/commit/feac1a04790c9887b088d4206a677f1379becd99) Complete English glossary (v0.1.13)
+- 2026-11-30 [`b43fcea`](https://github.com/cove9988/maieutic/commit/b43fcea5f1e7e01905ad1e41ef15c8e12500951a) v0.1.13 Complete the English glossary (#19)
 
 ## [0.1.12] — 2026-11-30 — Open scripture from the title / 点击书名进入经文
 
