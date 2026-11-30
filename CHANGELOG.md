@@ -18,6 +18,7 @@ Restore the detailed homepage layout in separate English and Chinese versions.
 
 ### On main
 
+- 2026-11-30 [`5e7c800`](https://github.com/cove9988/maieutic/commit/5e7c8001586906083c64e95a5cd9c2ba823a171c) Check version history against the actual PR head
 - 2026-11-30 [`71b3ed2`](https://github.com/cove9988/maieutic/commit/71b3ed291c2c39a91b132547ed5f7ce6033d35f8) v0.1.4: Restore detailed English and Chinese homepages
 
 ## [0.1.3] — 2026-11-30 — Two homepages / 中英两个首页
