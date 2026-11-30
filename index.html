@@ -13,7 +13,13 @@
   } catch (e) {}
   document.documentElement.setAttribute("data-theme", t);
   document.documentElement.classList.add("js");
-  if (location.hash) location.replace("maieutic.html" + location.search + location.hash);
+  document.addEventListener("DOMContentLoaded", function () {
+    var hash = location.hash;
+    if (/^#(?:front-note|preface(?:-v\d+)?|outline(?:-\d+)?|volume-\d+(?:-chapter-\d+(?:-v\d+)?)?|appendix)$/.test(hash)
+        && !document.getElementById(hash.slice(1))) {
+      location.replace("maieutic.html" + location.search + hash);
+    }
+  });
 })();
 </script>
 <link rel="stylesheet" href="assets/home.css">
