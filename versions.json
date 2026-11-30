@@ -13,6 +13,28 @@
   },
   "versions": [
     {
+      "version": "0.1.7",
+      "date": "2026-11-30",
+      "name": {
+        "en": "Chinese license and credits",
+        "zh": "中文许可与署名页面"
+      },
+      "summary": {
+        "en": "Chinese footer links now open localized license and credits pages.",
+        "zh": "中文页脚的许可和署名入口现在打开对应中文页面。"
+      },
+      "changes": [
+        {
+          "en": "Translate the credits and preserve all portrait source links; provide links to the official Simplified Chinese license text and summary.",
+          "zh": "翻译素材署名并保留全部肖像来源链接；提供官方简体中文许可全文与摘要。"
+        },
+        {
+          "en": "Keep English destinations and synchronize the new pages with the release version.",
+          "zh": "保留英文入口，新页面版本号随发布同步。"
+        }
+      ]
+    },
+    {
       "version": "0.1.6",
       "date": "2026-11-30",
       "name": {
@@ -28,7 +50,8 @@
           "en": "Add matching book, glossary, document and history icons to both English and Chinese navigation; links and accessible names remain unchanged.",
           "zh": "中英文经文、术语表、PDF、版本历史入口分别配上对应图标，保留链接与可读名称。"
         }
-      ]
+      ],
+      "through": "0725f7f7c718b31c5dc0fef6a0dbad13d3f46d2a"
     },
     {
       "version": "0.1.5",
