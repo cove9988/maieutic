@@ -4,6 +4,22 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.14] — 2026-11-30 — Social icons under the name / 站名下的社交图标
+
+A single row of monochrome social icons sits under the site name on every homepage.
+
+每种语言的首页，站名下面都有一排单色社交图标。
+
+- Link X, YouTube, Instagram, Threads, Medium, Reddit, and Discord from content/social.json. The icons have no visible labels, follow day and night, and open in a new tab.
+  从 content/social.json 链接到 X、YouTube、Instagram、Threads、Medium、Reddit 和 Discord。图标没有可见文字，随昼夜变色，并在新标签页打开。
+
+- Add a media publishing playbook at docs/PUBLISHING.md, and an empty post log at docs/publishing-log.md. English leads, Chinese is a subtitle or a second line, and every post comes from a real passage.
+  增加媒体发布手册 docs/PUBLISHING.md，以及空白发布记录 docs/publishing-log.md。英文为主，中文只作副标题或第二行，内容都来自经文原文。
+
+### On main
+
+_No commit on main is newer than the previous version yet._
+
 ## [0.1.13] — 2026-11-30 — Complete English glossary / 完整英文术语表
 
 Provide an English glossary with all 78 terms and English scripture references.

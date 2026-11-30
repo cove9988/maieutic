@@ -1,8 +1,34 @@
 {
   "repository": "https://github.com/cove9988/maieutic",
   "repositoryPublic": true,
-  "current": "0.1.13",
+  "current": "0.1.14",
   "versions": [
+    {
+      "version": "0.1.14",
+      "date": "2026-11-30",
+      "name": {
+        "en": "Social icons under the name",
+        "zh": "站名下的社交图标"
+      },
+      "summary": {
+        "en": "A single row of monochrome social icons sits under the site name on every homepage.",
+        "zh": "每种语言的首页，站名下面都有一排单色社交图标。"
+      },
+      "changes": [
+        {
+          "en": "Link X, YouTube, Instagram, Threads, Medium, Reddit, and Discord from content/social.json. The icons have no visible labels, follow day and night, and open in a new tab.",
+          "zh": "从 content/social.json 链接到 X、YouTube、Instagram、Threads、Medium、Reddit 和 Discord。图标没有可见文字，随昼夜变色，并在新标签页打开。"
+        },
+        {
+          "en": "Add a media publishing playbook at docs/PUBLISHING.md, and an empty post log at docs/publishing-log.md. English leads, Chinese is a subtitle or a second line, and every post comes from a real passage.",
+          "zh": "增加媒体发布手册 docs/PUBLISHING.md，以及空白发布记录 docs/publishing-log.md。英文为主，中文只作副标题或第二行，内容都来自经文原文。"
+        }
+      ],
+      "through": "769ae5e0fbee955311606f6769dbfbfdd20948f8",
+      "pr": null,
+      "commits": [],
+      "prCommits": []
+    },
     {
       "version": "0.1.13",
       "date": "2026-11-30",
@@ -20,7 +46,7 @@
           "zh": "从现有术语表与经文生成英文分类、索引、关联词与出处，英文导航直达英文版。"
         }
       ],
-      "through": "b43fcea5f1e7e01905ad1e41ef15c8e12500951a",
+      "through": "769ae5e0fbee955311606f6769dbfbfdd20948f8",
       "pr": null,
       "commits": [
         {

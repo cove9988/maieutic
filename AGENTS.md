@@ -11,3 +11,8 @@ Every PR must declare a project version in `x.y.z` format, including documentati
 - Keep the homepage `application-version` meta tag and visible footer version synchronized with `VERSION`.
 - Include `vX.Y.Z` in the PR title and identify the version in its description.
 - A PR version does not mean production has been deployed. Report deployment separately.
+- Versioning rules for contributors are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Social and media
+
+Posting, cross-posting, or adding a channel for 众生 / 8bv.world follows [docs/PUBLISHING.md](docs/PUBLISHING.md). Append each post to [docs/publishing-log.md](docs/publishing-log.md). Do not write passwords or secrets into the repo.

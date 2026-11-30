@@ -65,6 +65,8 @@ The homepages are one layout and a file of words per language. Published now: `e
 
 `dir` is set on the `<html>` element. The homepage and the history chrome use logical properties (`padding-inline`, `inset-inline`), so an `rtl` language does not need a new design.
 
+Official accounts are one list, [`content/social.json`](./content/social.json). The homepage generator draws that row under the site name in every language. A new language gets the same icons. Add a channel by adding one object to that file, then run the generator.
+
 The font stack names Latin, Cyrillic (`Noto Serif`, `Liberation Serif`, `Times New Roman`), Chinese (`Songti SC`, `Noto Serif CJK SC`, `Source Han Serif SC`), and Arabic (`Noto Naskh Arabic`). The `lang` attribute lets the browser pick a face it has. No font is downloaded.
 
 ### Add a language

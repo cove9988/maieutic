@@ -240,6 +240,36 @@ function shareControls(copy) {
     + '<div class="share-fallback" hidden><label for="share-url">' + esc(copy.copyPrompt) + '</label> <input id="share-url" type="url" readonly value="https://8bv.world/"></div>';
 }
 
+function homeSocial(lang) {
+  const data = JSON.parse(fs.readFileSync(path.join(root, "content/social.json"), "utf8"));
+  if (!Array.isArray(data.channels) || data.channels.length === 0) {
+    throw new Error("content/social.json needs a channels array");
+  }
+  const labels = data.groupLabel || {};
+  const group = labels[lang.id] || labels.en;
+  if (!group) throw new Error("content/social.json needs groupLabel.en");
+  const seen = new Set();
+  const links = data.channels.map((channel) => {
+    if (!channel || !/^[a-z0-9]+$/.test(channel.id || "")) throw new Error("Each social channel needs a short id");
+    if (seen.has(channel.id)) throw new Error("Duplicate social channel " + channel.id);
+    seen.add(channel.id);
+    if (typeof channel.name !== "string" || !channel.name.trim()) throw new Error(channel.id + " needs a name");
+    let href;
+    try {
+      href = new URL(channel.href);
+    } catch (error) {
+      throw new Error(channel.id + " needs an https URL");
+    }
+    if (href.protocol !== "https:") throw new Error(channel.id + " must use https");
+    if (typeof channel.path !== "string" || !channel.path.trim() || /[<>"']/.test(channel.path)) {
+      throw new Error(channel.id + " needs one SVG path");
+    }
+    const name = esc(channel.name.trim());
+    return '<a href="' + esc(href.href) + '" target="_blank" rel="noopener me" aria-label="' + name + '" title="' + name + '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + esc(channel.path) + '"/></svg></a>';
+  }).join("");
+  return '<nav class="home-social" aria-label="' + esc(group) + '">' + links + "</nav>";
+}
+
 function homePage(lang, languages, version) {
   const copy = lang.copy;
   const prefix = "../";
@@ -276,6 +306,7 @@ ${STILL}
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="hero" id="read">
 <h1><a class="title-link" href="${esc(prefix + lang.scripture)}">${esc(copy.title)}</a></h1>
+${homeSocial(lang)}
 <p class="lede">${esc(copy.lede).replace(/\n/g, "<br>")}</p>
 <div class="reading-toolbar">
 ${icons}
