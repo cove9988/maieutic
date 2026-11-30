@@ -15,7 +15,7 @@ Match the introduction width to the timeline below it.
 
 ### On main
 
-_No commit on main is newer than the previous version yet._
+- 2026-11-30 [`b151cc2`](https://github.com/cove9988/maieutic/commit/b151cc26a8144a7165a1dc07c33a5516368d5668) v0.1.11: Widen timeline introduction to match its section
 
 ## [0.1.10] — 2026-11-30 — One announcement and language row / 公告与语言菜单合为一行
 

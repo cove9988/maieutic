@@ -20,9 +20,16 @@
           "zh": "移除中英文首页时间线介绍段落的窄宽度限制。"
         }
       ],
-      "through": "60087346a722dfe986f2e387db3ece0b0150415b",
+      "through": "b151cc26a8144a7165a1dc07c33a5516368d5668",
       "pr": null,
-      "commits": [],
+      "commits": [
+        {
+          "sha": "b151cc26a8144a7165a1dc07c33a5516368d5668",
+          "short": "b151cc2",
+          "date": "2026-11-30",
+          "subject": "v0.1.11: Widen timeline introduction to match its section"
+        }
+      ],
       "prCommits": []
     },
     {
