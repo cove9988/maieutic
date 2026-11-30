@@ -20,9 +20,16 @@
           "zh": "中英文首页标题均可点击，并保留原有字体与排版。"
         }
       ],
-      "through": "1f6e265554bd577575c6d8dd6ecb699230dec57f",
+      "through": "2429b242aaa8ccdc8dcadfe4f0a7f33503df7515",
       "pr": null,
-      "commits": [],
+      "commits": [
+        {
+          "sha": "2429b242aaa8ccdc8dcadfe4f0a7f33503df7515",
+          "short": "2429b24",
+          "date": "2026-11-30",
+          "subject": "v0.1.12: Link homepage titles to scripture"
+        }
+      ],
       "prCommits": []
     },
     {
