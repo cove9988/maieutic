@@ -11,7 +11,9 @@
       "glossary": "glossary.html",
       "pdf": "maieutic.pdf",
       "history": "zh/history.html",
-      "home": "zh/"
+      "home": "zh/",
+      "licensePage": "zh/license.html",
+      "creditsPage": "zh/credits.html"
     },
     {
       "id": "en",
@@ -23,7 +25,9 @@
       "glossary": "glossary.html",
       "pdf": "maieutic_en.pdf",
       "history": "en/history.html",
-      "home": "en/"
+      "home": "en/",
+      "licensePage": "LICENSE",
+      "creditsPage": "credits.html"
     }
   ]
 }

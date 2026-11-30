@@ -25,7 +25,7 @@ export function loadLanguages() {
   }
   const ids = new Set();
   data.languages.forEach((lang) => {
-    for (const key of ["id", "htmlLang", "hrefLang", "dir", "label", "scripture", "glossary", "pdf", "history", "home"]) {
+    for (const key of ["id", "htmlLang", "hrefLang", "dir", "label", "scripture", "glossary", "pdf", "history", "home", "licensePage", "creditsPage"]) {
       if (!lang[key] || typeof lang[key] !== "string") throw new Error("language " + (lang.id || "?") + " needs " + key);
     }
     if (lang.dir !== "ltr" && lang.dir !== "rtl") throw new Error(lang.id + " dir must be ltr or rtl");
@@ -285,8 +285,8 @@ ${drawingsHtml(copy, reading.drawings)}
 <footer class="foot">
 ${socialStrip()}
 <nav class="icons" aria-label="${esc(copy.navLabel)}">
-${iconAnchor(prefix + "LICENSE", copy.license, ICONS.cc)}
-${iconAnchor(prefix + "credits.html", copy.credits, ICONS.frame)}
+${iconAnchor(prefix + lang.licensePage, copy.license, ICONS.cc)}
+${iconAnchor(prefix + lang.creditsPage, copy.credits, ICONS.frame)}
 </nav>
 <a class="site-version" href="history.html">v${esc(version)}</a>
 </footer>

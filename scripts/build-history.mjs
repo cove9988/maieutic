@@ -33,6 +33,8 @@ const STAMP_FILES = [
   "maieutic_zh.html",
   "glossary.html",
   "credits.html",
+  "zh/credits.html",
+  "zh/license.html",
 ];
 
 const check = process.argv.includes("--check");

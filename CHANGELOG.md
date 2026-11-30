@@ -4,6 +4,22 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.7] — 2026-11-30 — Chinese license and credits / 中文许可与署名页面
+
+Chinese footer links now open localized license and credits pages.
+
+中文页脚的许可和署名入口现在打开对应中文页面。
+
+- Translate the credits and preserve all portrait source links; provide links to the official Simplified Chinese license text and summary.
+  翻译素材署名并保留全部肖像来源链接；提供官方简体中文许可全文与摘要。
+
+- Keep English destinations and synchronize the new pages with the release version.
+  保留英文入口，新页面版本号随发布同步。
+
+### On main
+
+- 2026-11-30 [`cce56d6`](https://github.com/cove9988/maieutic/commit/cce56d622b72e66e375a538b631c33acad8970bb) v0.1.7: Localize Chinese license and credits destinations
+
 ## [0.1.6] — 2026-11-30 — Icons with reading labels / 阅读入口配上图标
 
 Pair each homepage reading link with a small icon while keeping its text label.
