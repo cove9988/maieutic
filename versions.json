@@ -3,17 +3,17 @@
   "repositoryPublic": true,
   "intro": {
     "en": [
-      "This page lists every published version of The Scripture of Many Voices and of the site that presents it. Earlier drafts of the scripture are not in this repository. What is published now is the third draft, so the numbers start at 3.",
-      "Numbers are MAJOR.MINOR.PATCH. Every pull request raises the patch number by one. The minor and major numbers move only when the owner asks. The major number is the draft, and this text is the third draft, so the numbers stay 3.0.z until then. The rules are in CONTRIBUTING.md. The notes are written in versions.json. The commits under each version are read from git."
+      "This page lists every published version of the site. The scripture itself is the third draft. Site numbers start at 0.1.0, when the first numbered release shipped.",
+      "Numbers are MAJOR.MINOR.PATCH. Every pull request raises the patch number by one. The minor and major numbers move only when the owner asks. The notes are written in versions.json. The commits under each version are read from git."
     ],
     "zh": [
-      "这一页列出《众声》和呈现它的网站已经发布的每一版。更早的经文稿不在这个仓库里。现在发布的是第三稿，所以编号从 3 开始。",
-      "编号是主版本.次版本.修订号。每个拉取请求把修订号加一。次版本号和主版本号只有主人明确要求时才动。主版本号是稿次，现在是第三稿，所以在那之前编号停在 3.0.z。规则写在 CONTRIBUTING.md。说明写在 versions.json。每一版下面的提交从 git 读出。"
+      "这一页列出网站已经发布的每一版。经文本身是第三稿。网站编号从 0.1.0 起，那是第一个编了号的发布。",
+      "编号是主版本.次版本.修订号。每个拉取请求把修订号加一。次版本号和主版本号只有主人明确要求时才动。说明写在 versions.json。每一版下面的提交从 git 读出。"
     ]
   },
   "versions": [
     {
-      "version": "3.0.5",
+      "version": "0.1.2",
       "date": "2026-11-30",
       "pr": 6,
       "name": {
@@ -21,209 +21,73 @@
         "zh": "版本沿革"
       },
       "summary": {
-        "en": "The site names the version you are reading, and keeps a history of every published version.",
-        "zh": "网站写明你正在读的是哪一版，并记下已经发布的每一版。"
+        "en": "The site names the version you are reading, and keeps a history of every published version. This is the next patch after 0.1.1.",
+        "zh": "网站写明你正在读的是哪一版，并记下已经发布的每一版。这是 0.1.1 之后的下一个修订。"
       },
       "changes": [
         {
-          "en": "A version history page, in English and Chinese, linked from the homepage and from the reading pages.",
-          "zh": "新增中英双语的版本沿革页。首页和阅读页都能进去。"
+          "en": "A version history page, in English and Chinese, linked from the homepage and from the reading pages. The sharing strip and the announcements stay.",
+          "zh": "新增中英双语的版本沿革页。首页和阅读页都能进去。分享条和公告都还在。"
         },
         {
-          "en": "The current version number is in the footer, and on a wide screen it also sits in the header.",
-          "zh": "当前版本号写在页脚；屏幕够宽时，页眉里也有。"
+          "en": "The current version number is in the footer and in the page’s version meta.",
+          "zh": "当前版本号写在页脚，也写在页面的版本标记里。"
         },
         {
           "en": "Each version has a short account of what changed, then the commits that made it.",
           "zh": "每一版先写改了什么，再列出构成它的提交。"
         },
         {
-          "en": "Every pull request bumps the patch number and records notes in both languages. The check fails the pull request otherwise. Minor and major move only when the owner asks. Merging tags vX.Y.Z and rebuilds this page from git.",
-          "zh": "每个拉取请求都把修订号加一，并写上中英说明。若没有，检查不会让它通过。次版本号和主版本号只有主人明确要求时才动。合并时打上 vX.Y.Z 标签，并按 git 重建这一页。"
-        }
-      ],
-      "prCommits": [
-        {
-          "sha": "e3cc48126ec4677eb28f8ecd07903b7a5fd1bc10",
-          "date": "2026-11-30",
-          "subject": "Keep the history file still when the refresh commit lands."
-        },
-        {
-          "sha": "f5d742571024e66c061b43628e9fe4e7457ed685",
-          "date": "2026-11-30",
-          "subject": "Add a public version history and require a patch bump."
+          "en": "Every pull request bumps the patch number and records notes in both languages. The check fails the pull request otherwise. Minor and major move only when the owner asks.",
+          "zh": "每个拉取请求都把修订号加一，并写上中英说明。若没有，检查不会让它通过。次版本号和主版本号只有主人明确要求时才动。"
         }
       ]
     },
     {
-      "version": "3.0.4",
+      "version": "0.1.1",
       "date": "2026-11-30",
-      "through": "21b87c96c70fcd75ed615751b3061554f1628a46",
-      "pr": 3,
+      "through": "a6d1cb19338702b4d769d56cdcabcff91f790040",
+      "pr": 5,
       "name": {
-        "en": "The Chinese title is 众声",
-        "zh": "中文书名为众声"
+        "en": "Social icon strip",
+        "zh": "社交图标"
       },
       "summary": {
-        "en": "The Chinese title of the book changes from 众声经 to 众声. The English title is unchanged. Pull request #3 was merged.",
-        "zh": "中文书名由「众声经」改为「众声」。英文书名不变。拉取请求 #3 已合并。"
+        "en": "A compact row of social icons, and announcements that rotate. Pull request #5.",
+        "zh": "一排紧凑的社交图标，以及轮播的公告。拉取请求 #5。"
       },
       "changes": [
         {
-          "en": "The title string changes in the page titles, the headings, and the glossary headword. Volume names such as 众声书, ordinary uses of 众声, and the verse text stay as they are.",
-          "zh": "改的是页面标题、大标题和术语表的词头。卷名如「众声书」、经文里本来的「众声」，以及经文正文，都保持原样。"
+          "en": "The homepage footer carries the social icons. Icons without an official link stay grey.",
+          "zh": "首页页脚放着社交图标。还没有正式链接的图标保持灰色。"
         },
         {
-          "en": "On the pull request the title was first changed to 众生, then corrected to 众声 before the merge. 众生 was not published as a version.",
-          "zh": "这个拉取请求里曾先改成「众生」，合并前改正为「众声」。「众生」没有作为一版发布。"
-        },
-        {
-          "en": "The printed Chinese PDF still shows 众声经. It was not part of this version.",
-          "zh": "中文 PDF 印本仍作「众声经」，不在这一版之内。"
-        }
-      ],
-      "prCommits": [
-        {
-          "sha": "02b36e8017ab33dd16a3179c8ff01b906c4e2149",
-          "date": "2026-11-30",
-          "subject": "Use 众声 as the Chinese book title."
-        },
-        {
-          "sha": "2a828a1ee32fa52a597335175424f508fbb58da5",
-          "date": "2026-11-30",
-          "subject": "Rename the Chinese book title from 众声经 to 众生."
+          "en": "Announcements for starring and sharing rotate. The words live in a content file.",
+          "zh": "加星和分享的公告会轮播。文案写在一份内容文件里。"
         }
       ]
     },
     {
-      "version": "3.0.3",
+      "version": "0.1.0",
       "date": "2026-11-30",
-      "through": "f61ba8ad9a50f2608d6b71a847d12ae068aa822d",
-      "pr": 2,
+      "through": "c810973574ada9c300e7918fd382feb582e6dd0b",
+      "pr": 4,
       "name": {
-        "en": "The same passage",
-        "zh": "还停在同一处"
+        "en": "Sharing",
+        "zh": "分享"
       },
       "summary": {
-        "en": "Switching between the English and Chinese editions keeps the passage you were reading. Pull request #2 was merged. The scripture wording is unchanged.",
-        "zh": "在英文和中文之间切换时，仍停在正在读的那一节。拉取请求 #2 已合并。经文措辞没有改。"
+        "en": "Public version numbers start here, at 0.1.0. Pull request #4 adds sharing. The commits below also include the third draft, the license and the dawn site, the language switch, and the Chinese title 众声.",
+        "zh": "公开的版本号从这里的 0.1.0 开始。拉取请求 #4 加上了分享。下面的提交里还有第三稿、许可与黎明色的网站、语言切换，以及中文书名众声。"
       },
       "changes": [
         {
-          "en": "The language link keeps the section and verse anchor, including after you have scrolled.",
-          "zh": "语言链接带着章节和经节的锚点，向下滚动之后也一样。"
+          "en": "The homepage can be starred and shared. Community links that are not ready yet stay pending.",
+          "zh": "首页可以加星、可以分享。还没准备好的社区链接先留着。"
         },
         {
-          "en": "A verse anchor on the homepage still opens the English edition. An anchor that belongs to the homepage, such as #read, stays on the homepage.",
-          "zh": "首页上的经文锚点仍打开英文版。属于首页自己的锚点，例如 #read，留在首页。"
-        }
-      ],
-      "prCommits": [
-        {
-          "sha": "359789a7e98748268373b31936d25feea5e07fa8",
-          "date": "2026-11-30",
-          "subject": "Resolve PR #2 against main and preserve the anchored passage across themes"
-        },
-        {
-          "sha": "ada8ac1eeeb9bc63f77bcaa5032323f3d297972b",
-          "date": "2026-11-30",
-          "subject": "Keep reading position across editions and homepage anchors"
-        }
-      ]
-    },
-    {
-      "version": "3.0.2",
-      "date": "2026-11-30",
-      "through": "e0efebf8c3b305fab6d9a70422c9e4307b0d4cb9",
-      "pr": 1,
-      "name": {
-        "en": "License and the dawn site",
-        "zh": "许可，与黎明色的网站"
-      },
-      "summary": {
-        "en": "The third draft is licensed and given a public reading site. Pull request #1 was merged. The scripture wording, verse numbers, and anchors are unchanged.",
-        "zh": "第三稿加上许可，并有了一个公开的阅读站。拉取请求 #1 已合并。经文措辞、节号和锚点都没有改。"
-      },
-      "changes": [
-        {
-          "en": "The texts are under CC BY-SA 4.0. The legal text is in LICENSE. Page styles, the glossary filter, and the homepage drawings are under the same license.",
-          "zh": "文本以 CC BY-SA 4.0 授权。法律文本在 LICENSE。页面样式、术语表的筛选，以及首页的画，同在这一许可之下。"
-        },
-        {
-          "en": "The site is a set of files at the repository root, with no build. .nojekyll tells GitHub Pages to publish them as they are. The repository has no CNAME.",
-          "zh": "网站就是仓库根目录里的文件，不必构建。.nojekyll 让 GitHub Pages 按原样发布。仓库里没有 CNAME。"
-        },
-        {
-          "en": "The homepage and the reading pages share a dawn palette: a generative field, a dated timeline, warm paper, and a day and night toggle that follows the system and then remembers.",
-          "zh": "首页和阅读页共用黎明的颜色：一块自己画出的星野、一条编年、暖色的纸，以及先跟随系统、再记住选择的昼夜切换。"
-        },
-        {
-          "en": "Wide screens gain a contents rail. Verse lines stay a readable width. The four portraits are credited.",
-          "zh": "宽屏多了一条目录。经文的行宽仍适合阅读。四幅画像另有署名。"
-        }
-      ],
-      "prCommits": [
-        {
-          "sha": "fe0203dabcdd6a8fdafcfbb3bc71ff159870adbf",
-          "date": "2026-11-30",
-          "subject": "Refactor footer links to point to the new credits page and remove unused media query in home.css"
-        },
-        {
-          "sha": "1609326cd6e10a1da640514d14ae2a14136fb0bf",
-          "date": "2026-11-30",
-          "subject": "Widen the desktop layout and add a day and night theme."
-        },
-        {
-          "sha": "6b026b93747a5e53445dcc5350811b46ff76edc8",
-          "date": "2026-11-30",
-          "subject": "Redesign the homepage and the reading pages."
-        },
-        {
-          "sha": "7fcff755afb14a99ab59a2a2b247a6468d93c189",
-          "date": "2026-11-30",
-          "subject": "Add a CC BY-SA 4.0 license and a GitHub Pages entry."
-        }
-      ]
-    },
-    {
-      "version": "3.0.1",
-      "date": "2026-11-30",
-      "through": "bfb52811402e91b8c745bb1b297e8571af6c6c3b",
-      "name": {
-        "en": "The front note",
-        "zh": "卷首说明"
-      },
-      "summary": {
-        "en": "A patch the same day as the third draft. The front note names Paulg. No verse is added or removed.",
-        "zh": "第三稿当天的一个修订。卷首说明写上 Paulg。没有增删经节。"
-      },
-      "changes": [
-        {
-          "en": "The front note in both editions, and the plain reading page, names Paulg. The glossary’s citations of that note follow it.",
-          "zh": "两版卷首说明和那个朴素的阅读页都写上 Paulg。术语表里引用这段说明的地方跟着改。"
-        },
-        {
-          "en": "The same commit adds the English PDF, replaces the Chinese PDF file, and describes the work in the readme.",
-          "zh": "同一次提交加入英文 PDF，换过中文 PDF 文件，并在 readme 里写上这本书是什么。"
-        }
-      ]
-    },
-    {
-      "version": "3.0.0",
-      "date": "2026-11-30",
-      "through": "9504e806781010e03962d0e1b8d826bed1f7ca50",
-      "name": {
-        "en": "Third draft",
-        "zh": "第三稿"
-      },
-      "summary": {
-        "en": "The third draft enters this repository. Earlier drafts are not stored here. The outline says this draft expands the hymns, the proverbs, and the book of the coming, and adds chapters.",
-        "zh": "第三稿进入这个仓库。更早的稿不在这里。纲目写明，这一稿加厚颂歌、箴言和降临书，并增补了篇章。"
-      },
-      "changes": [
-        {
-          "en": "The first commit brings the English and Chinese editions, one set of verse anchors, the glossary, the Chinese PDF, and a plain reading page.",
-          "zh": "第一次提交带来英文和中文两版、同一套经文锚点、术语表、中文 PDF，以及一个朴素的阅读页。"
+          "en": "VERSION becomes the current number. Before this, the third draft, pull request #1, #2, and #3 were published without a site version.",
+          "zh": "VERSION 成为当前的编号。在这之前，第三稿和拉取请求 #1、#2、#3 已经发布，但没有网站版本号。"
         }
       ]
     }

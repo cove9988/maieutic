@@ -8,16 +8,16 @@ Every pull request carries the next semantic version and a changelog entry in bo
 
 Versions are `MAJOR.MINOR.PATCH`.
 
-**Bump the patch number by one.** If `VERSION` says `3.0.4`, the pull request is `3.0.5`. Do this for scripture corrections and for site work: a typo, a new page, a layout change, a reading fix, a title string. The size of the diff does not choose the number. The patch number does.
+**Bump the patch number by one.** If `VERSION` says `0.1.1`, the pull request is `0.1.2`. Do this for scripture corrections and for site work: a typo, a new page, a layout change, a reading fix, a title string. The size of the diff does not choose the number. The patch number does.
 
 **Do not bump minor or major unless the owner explicitly asks you to.** A request in the pull request, or your own judgment that the change “feels like” a feature or a new draft, is not that ask. Wait for the owner to say minor or major.
 
 When the owner does ask:
 
-- **Minor** — they asked for a minor release. The patch goes to 0 and the minor number goes up by one: `3.0.5` becomes `3.1.0`. Use this only for that request. It is the bump for a body of new scripture that keeps every existing verse anchor, or for a site change the owner wants named as its own minor line.
-- **Major** — they asked for a new draft, or for a change that breaks existing verse anchors. `3.0.5` becomes `4.0.0`. The third draft is major 3. A fourth draft is `4.0.0`. The major number is the draft. Do not spend it on the site.
+- **Minor** — they asked for a minor release. The patch goes to 0 and the minor number goes up by one: `0.1.2` becomes `0.2.0`. Use this only for that request.
+- **Major** — they asked for a major release. `0.1.2` becomes `1.0.0`.
 
-This repository starts at `3.0.0` because the text already published here is the third draft. Earlier drafts are not in the repository. The pulls after that draft are patches: `3.0.1` through `3.0.4`, and the version history itself is `3.0.5`. None of those was a minor, because the owner did not ask for one.
+Site numbers start at `0.1.0`. The scripture is the third draft; that is not the site version. `0.1.0` and `0.1.1` are already on main. This history is `0.1.2`.
 
 ### How the check tells a patch from anything else
 
@@ -58,16 +58,16 @@ A commit whose subject starts with `Refresh version history` is the action’s o
 
 版本写成「主版本.次版本.修订号」。
 
-**修订号加一。** `VERSION` 若是 `3.0.4`，这个拉取请求就是 `3.0.5`。经文的改正、网站上的工作，都这样：错字、新的一页、版式、阅读上的修正、书名用字。diff 有多大，不决定编号。决定编号的是修订号。
+**修订号加一。** `VERSION` 若是 `0.1.1`，这个拉取请求就是 `0.1.2`。经文的改正、网站上的工作，都这样：错字、新的一页、版式、阅读上的修正、书名用字。diff 有多大，不决定编号。决定编号的是修订号。
 
 **主人没有明确要求时，不要动次版本号或主版本号。** 你在请求里觉得这像一项功能、或像新的一稿，都不算主人的要求。等主人说出次版本或主版本。
 
 主人说了的时候：
 
-- **次版本** — 主人要求发一个次版本。修订号归零，次版本号加一：`3.0.5` 成为 `3.1.0`。只在这个要求下使用。它用于增补经文而旧锚点都还指向原来的那一节，或用于主人要点名的一条网站次版本线。
-- **主版本** — 主人要求新的一稿，或这次改动会让已有的经节锚点失效。`3.0.5` 成为 `4.0.0`。第三稿的主版本号是 3。第四稿是 `4.0.0`。主版本号是稿次。不要把它花在网站上。
+- **次版本** — 主人要求发一个次版本。修订号归零，次版本号加一：`0.1.2` 成为 `0.2.0`。只在这个要求下使用。
+- **主版本** — 主人要求一个主版本。`0.1.2` 成为 `1.0.0`。
 
-这个仓库从 `3.0.0` 起，因为这里已经发表的是第三稿。更早的稿不在仓库里。这一稿之后的拉取都是修订：`3.0.1` 到 `3.0.4`，版本沿革这一页自己是 `3.0.5`。它们都不是次版本，因为主人没有这样要求。
+网站编号从 `0.1.0` 起。经文是第三稿，那不是网站版本号。`0.1.0` 和 `0.1.1` 已经在 main 上。这一页是 `0.1.2`。
 
 ### 检查怎样分辨修订和其他
 

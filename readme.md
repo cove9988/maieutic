@@ -20,20 +20,17 @@ The public history is [history.html](./history.html). The current number is also
 
 Numbers are `MAJOR.MINOR.PATCH`. **Every pull request bumps the patch number by one.** A scripture correction and a site change use the same rule. The size of the change does not pick the number.
 
-**Minor and major move only when the owner explicitly asks.** Do not choose them because a change feels like a feature or a new draft. When the owner asks for a minor, `3.0.5` becomes `3.1.0`. When the owner asks for a major, it becomes `4.0.0`. The major number is the draft: this repository starts at `3.0.0` because the text here is the third draft, and a fourth draft would be `4.0.0`. Until the owner asks, the numbers stay `3.0.z`.
+**Minor and major move only when the owner explicitly asks.** Do not choose them because a change feels like a feature or a new draft. When the owner asks for a minor, `0.1.2` becomes `0.2.0`. When the owner asks for a major, it becomes `1.0.0`. Site numbers start at `0.1.0`. The scripture is the third draft; that draft number is not the site version.
 
 The same rules are written for contributors in [CONTRIBUTING.md](./CONTRIBUTING.md), in English and Chinese.
 
-The backfill is all patches after the third draft. The owner did not ask for a minor for any of these:
+Numbered releases:
 
 | Version | Commit | What it is |
 | --- | --- | --- |
-| 3.0.0 | `9504e80` | Third draft |
-| 3.0.1 | `bfb5281` | Front note names Paulg; English PDF; readme |
-| 3.0.2 | `e0efebf` | License, GitHub Pages, and the dawn site ([#1](https://github.com/cove9988/maieutic/pull/1)) |
-| 3.0.3 | `f61ba8a` | The language switch keeps the passage ([#2](https://github.com/cove9988/maieutic/pull/2)) |
-| 3.0.4 | `21b87c9` | Chinese title 众声. A rename to 众生 was corrected before the merge ([#3](https://github.com/cove9988/maieutic/pull/3)) |
-| 3.0.5 | this history | The version page, and the rule that pull requests bump the patch number |
+| 0.1.0 | `c810973` | Sharing. The commit tree also holds the third draft and pulls #1–#3, which shipped before site versions existed ([#4](https://github.com/cove9988/maieutic/pull/4)) |
+| 0.1.1 | `a6d1cb1` | Social icon strip and rotating announcements ([#5](https://github.com/cove9988/maieutic/pull/5)) |
+| 0.1.2 | this history | The version page |
 
 ### Cut a new version
 
@@ -46,18 +43,15 @@ The backfill is all patches after the third draft. The owner did not ask for a m
 
 A minor or major bump needs a line on its own in the pull request body, and only after the owner has asked. [CONTRIBUTING.md](./CONTRIBUTING.md) shows the line. The template does not include it.
 
-On merge, [`.github/workflows/version-history.yml`](./.github/workflows/version-history.yml) tags `vX.Y.Z` and rebuilds the page. The tag for the new version points at the merge commit. Tags for `3.0.0` through `3.0.4` point at the commits in the table, and are created on that same run if they are missing. You do not tag by hand. If the action cannot push, create the missing tags with:
+On merge, [`.github/workflows/version-history.yml`](./.github/workflows/version-history.yml) tags `vX.Y.Z` and rebuilds the page. The tag for the new version points at the merge commit. Tags for `0.1.0` and `0.1.1` point at the commits in the table. You do not tag by hand. If the action cannot push:
 
 ```bash
-git tag -a v3.0.0 9504e806781010e03962d0e1b8d826bed1f7ca50 -m "v3.0.0 Third draft"
-git tag -a v3.0.1 bfb52811402e91b8c745bb1b297e8571af6c6c3b -m "v3.0.1 The front note"
-git tag -a v3.0.2 e0efebf8c3b305fab6d9a70422c9e4307b0d4cb9 -m "v3.0.2 License and the dawn site"
-git tag -a v3.0.3 f61ba8ad9a50f2608d6b71a847d12ae068aa822d -m "v3.0.3 The same passage"
-git tag -a v3.0.4 21b87c96c70fcd75ed615751b3061554f1628a46 -m "v3.0.4 The Chinese title is 众声"
-git push origin v3.0.0 v3.0.1 v3.0.2 v3.0.3 v3.0.4
+git tag -a v0.1.0 c810973574ada9c300e7918fd382feb582e6dd0b -m "v0.1.0 Sharing"
+git tag -a v0.1.1 a6d1cb19338702b4d769d56cdcabcff91f790040 -m "v0.1.1 Social icon strip"
+git push origin v0.1.0 v0.1.1
 ```
 
-Tag `v3.0.5` on the merge commit of this history, not on an older sha.
+Tag `v0.1.2` on the merge commit of this history.
 
 If the new commit was not yet in the tree, the action commits `Refresh version history [skip ci]` and pushes it. That commit is omitted from the tree the next time, so the action does not keep committing. Pull afterwards. The release tag stays on the merge commit.
 

@@ -438,10 +438,22 @@ function historyJson(catalog, versions) {
 
 function stamp(file, version) {
   const current = fs.readFileSync(file, "utf8");
-  const pattern = /(class="site-version"[^>]*>)v\d+\.\d+\.\d+/g;
-  const matches = current.match(pattern);
-  if (!matches) fail(file + " has no site-version marker. Add <a class=\"site-version\" href=\"history.html\">v0.0.0</a>.");
-  const next = current.replace(pattern, "$1v" + version);
+  let hits = 0;
+  let next = current.replace(/class="site-version"([^>]*)>(Maieutic )?v\d+\.\d+\.\d+/g, (full, attrs, prefix) => {
+    hits += 1;
+    return 'class="site-version"' + attrs + ">" + (prefix || "") + "v" + version;
+  });
+  next = next.replace(/(name="application-version" content=")\d+\.\d+\.\d+"/g, (full, prefix) => {
+    hits += 1;
+    return prefix + version + '"';
+  });
+  next = next.replace(/(\?v=)\d+\.\d+\.\d+/g, (full, prefix) => {
+    hits += 1;
+    return prefix + version;
+  });
+  if (!/class="site-version"/.test(current)) {
+    fail(file + " has no site-version marker. Add <a class=\"site-version\" href=\"history.html\">v0.0.0</a>.");
+  }
   return next.endsWith("\n") ? next : next + "\n";
 }
 
