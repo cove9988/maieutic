@@ -13,6 +13,24 @@
   },
   "versions": [
     {
+      "version": "0.1.13",
+      "date": "2026-11-30",
+      "name": {
+        "en": "Complete English glossary",
+        "zh": "完整英文术语表"
+      },
+      "summary": {
+        "en": "Provide an English glossary with all 78 terms and English scripture references.",
+        "zh": "提供完整的 78 词条英文术语表，并链接英文经文。"
+      },
+      "changes": [
+        {
+          "en": "Generate English categories, index, related terms and citations from the existing glossary and scripture; route English navigation to this edition.",
+          "zh": "从现有术语表与经文生成英文分类、索引、关联词与出处，英文导航直达英文版。"
+        }
+      ]
+    },
+    {
       "version": "0.1.12",
       "date": "2026-11-30",
       "name": {
@@ -28,7 +46,8 @@
           "en": "Make both hero titles accessible links while preserving their typography.",
           "zh": "中英文首页标题均可点击，并保留原有字体与排版。"
         }
-      ]
+      ],
+      "through": "68a5e8a454ec0bb5112755ffbd4dac2730f76d03"
     },
     {
       "version": "0.1.11",
