@@ -49,8 +49,7 @@ for (const version of catalog.versions.slice().reverse()) {
   const message = name + " " + (version.name && version.name.en ? version.name.en : "");
   const existing = tagAt(name);
   if (existing) {
-    if (existing === sha) continue;
-    if (!version.through && isAncestor(existing, head)) continue;
+    if (existing === sha || isAncestor(existing, sha)) continue;
     console.error("tag-versions: " + name + " already points at " + existing + ", not " + sha + ".");
     process.exit(1);
   }
