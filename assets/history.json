@@ -32,9 +32,16 @@
           "zh": "每个拉取请求都把修订号加一，并写上中英说明。若没有，检查不会让它通过。次版本号和主版本号只有主人明确要求时才动。合并时打上 vX.Y.Z 标签，并按 git 重建这一页。"
         }
       ],
-      "through": "21b87c96c70fcd75ed615751b3061554f1628a46",
+      "through": "f5d742571024e66c061b43628e9fe4e7457ed685",
       "pr": null,
-      "commits": [],
+      "commits": [
+        {
+          "sha": "f5d742571024e66c061b43628e9fe4e7457ed685",
+          "short": "f5d7425",
+          "date": "2026-11-30",
+          "subject": "Add a public version history and require a patch bump."
+        }
+      ],
       "prCommits": []
     },
     {

@@ -24,7 +24,7 @@ The site names the version you are reading, and keeps a history of every publish
 
 ### On main
 
-_No commit on main is newer than the previous version yet._
+- 2026-11-30 [`f5d7425`](https://github.com/cove9988/maieutic/commit/f5d742571024e66c061b43628e9fe4e7457ed685) Add a public version history and require a patch bump.
 
 ## [3.0.4] — 2026-11-30 — The Chinese title is 众声 / 中文书名为众声 ([#3](https://github.com/cove9988/maieutic/pull/3))
 
