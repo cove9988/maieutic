@@ -177,7 +177,11 @@ function resolve(catalog) {
       fail(version.version + " does not descend from the previous version.");
     }
     const commits = logRange(previous, through);
-    resolved.push({ ...version, resolvedThrough: through, commits });
+    // Record the last real commit, not HEAD. A later "Refresh version history"
+    // commit is omitted from the tree, and pinning it here would change the
+    // generated file on every refresh.
+    const recorded = version.through || (commits[0] ? commits[0].sha : previous) || through;
+    resolved.push({ ...version, resolvedThrough: recorded, commits });
     previous = through;
   }
   resolved.reverse();
