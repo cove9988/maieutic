@@ -4,6 +4,19 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.6] — 2026-11-30 — Icons with reading labels / 阅读入口配上图标
+
+Pair each homepage reading link with a small icon while keeping its text label.
+
+首页的每个阅读入口都配上小图标，同时保留文字。
+
+- Add matching book, glossary, document and history icons to both English and Chinese navigation; links and accessible names remain unchanged.
+  中英文经文、术语表、PDF、版本历史入口分别配上对应图标，保留链接与可读名称。
+
+### On main
+
+- 2026-11-30 [`3b87f31`](https://github.com/cove9988/maieutic/commit/3b87f317bf350954ac43cb29a68ce46e0c43a596) v0.1.6: Pair reading links with icons and text
+
 ## [0.1.5] — 2026-11-30 — Paths into the scripture / 从首页走进经文
 
 Every timeline entry and illustration now leads to related scripture in the reader’s language.

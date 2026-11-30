@@ -245,8 +245,8 @@ function homePage(lang, languages, version) {
   const reading = scriptureLinks(lang);
   const sprites = fs.readFileSync(path.join(root, "templates/sprites.svg"), "utf8");
   const icons = '<nav class="reading-links" aria-label="' + esc(copy.navLabel) + '">'
-    + [[prefix + lang.scripture, copy.scripture], [prefix + lang.glossary, copy.glossary], [prefix + lang.pdf, copy.pdf], ["history.html", copy.history]]
-      .map(([href, label]) => '<a href="' + esc(href) + '">' + esc(label) + '</a>').join("") + '</nav>';
+    + [[prefix + lang.scripture, copy.scripture, ICONS.book], [prefix + lang.glossary, copy.glossary, ICONS.list], [prefix + lang.pdf, copy.pdf, ICONS.page], ["history.html", copy.history, ICONS.history]]
+      .map(([href, label, glyph]) => '<a href="' + esc(href) + '">' + glyph + '<span>' + esc(label) + '</span></a>').join("") + '</nav>';
   return `<!-- Generated from languages.json and content/home/${lang.id}.json. Do not edit by hand. -->
 <!doctype html>
 <html lang="${esc(lang.htmlLang)}" dir="${esc(lang.dir)}">

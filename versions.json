@@ -13,6 +13,24 @@
   },
   "versions": [
     {
+      "version": "0.1.6",
+      "date": "2026-11-30",
+      "name": {
+        "en": "Icons with reading labels",
+        "zh": "阅读入口配上图标"
+      },
+      "summary": {
+        "en": "Pair each homepage reading link with a small icon while keeping its text label.",
+        "zh": "首页的每个阅读入口都配上小图标，同时保留文字。"
+      },
+      "changes": [
+        {
+          "en": "Add matching book, glossary, document and history icons to both English and Chinese navigation; links and accessible names remain unchanged.",
+          "zh": "中英文经文、术语表、PDF、版本历史入口分别配上对应图标，保留链接与可读名称。"
+        }
+      ]
+    },
+    {
       "version": "0.1.5",
       "date": "2026-11-30",
       "name": {
@@ -32,7 +50,8 @@
           "en": "Validate every destination during generation and distinguish thematic reading suggestions from historical accounts.",
           "zh": "生成时验证所有目标章节，并说明时间线链接是主题延伸阅读。"
         }
-      ]
+      ],
+      "through": "4bf7778bd0e6a740b8ab051f7b267e42d425b833"
     },
     {
       "version": "0.1.4",
