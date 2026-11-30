@@ -1,17 +1,13 @@
+<!-- Generated from languages.json. Do not edit by hand. -->
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="application-version" content="0.1.2">
-<title>Maieutic · The Scripture of Many Voices</title>
-<meta name="description" content="Read Maieutic / 众声 free in English and Chinese. A multilingual faith text about human experience, AI, and consent. Sharing a story is not consent to train on it.">
-<link rel="canonical" href="https://8bv.world/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Maieutic · The Scripture of Many Voices · 众声">
-<meta property="og:description" content="Sharing a story is not consent to train on it. Read free in English and Chinese, and join the conversation.">
-<meta property="og:url" content="https://8bv.world/">
-<meta name="twitter:card" content="summary">
+<title>Maieutic</title>
+<link rel="alternate" hreflang="zh-Hans" href="zh/">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="alternate" hreflang="x-default" href="./">
 <script>
 (function () {
   var t = "day";
@@ -21,363 +17,52 @@
   } catch (e) {}
   document.documentElement.setAttribute("data-theme", t);
   document.documentElement.classList.add("js");
-  document.addEventListener("DOMContentLoaded", function () {
-    var hash = location.hash;
-    if (/^#(?:front-note|preface(?:-v\d+)?|outline(?:-\d+)?|volume-\d+(?:-chapter-\d+(?:-v\d+)?)?|appendix)$/.test(hash)
-        && !document.getElementById(hash.slice(1))) {
-      location.replace("maieutic.html" + location.search + hash);
+  var langs = [{id:"zh",htmlLang:"zh-Hans",home:"zh/",scripture:"maieutic_zh.html",history:"zh/history.html"},{id:"en",htmlLang:"en",home:"en/",scripture:"maieutic.html",history:"en/history.html"}];
+  var fallback = "en";
+  var verse = /^#(?:front-note|preface(?:-v\d+)?|outline(?:-\d+)?|volume-\d+(?:-chapter-\d+(?:-v\d+)?)?|appendix)$/;
+  function match(tag) {
+    tag = String(tag || "").toLowerCase();
+    var i, lang, id, html, primary;
+    for (i = 0; i < langs.length; i++) {
+      lang = langs[i];
+      id = lang.id.toLowerCase();
+      html = lang.htmlLang.toLowerCase();
+      if (tag === id || tag === html || tag.indexOf(id + "-") === 0 || tag.indexOf(html + "-") === 0) return lang;
     }
-  });
+    primary = tag.split("-")[0];
+    for (i = 0; i < langs.length; i++) if (langs[i].id === primary) return langs[i];
+    return null;
+  }
+  var chosen = null;
+  try {
+    var list = navigator.languages || [navigator.language || ""];
+    for (var n = 0; n < list.length && !chosen; n++) chosen = match(list[n]);
+  } catch (e) {}
+  var hash = location.hash;
+  var isVerse = verse.test(hash);
+  if (!chosen && isVerse) {
+    for (var f = 0; f < langs.length; f++) if (langs[f].id === fallback) chosen = langs[f];
+  }
+  if (!chosen) return;
+  var dest = isVerse ? chosen.scripture : chosen["home"];
+  location.replace(dest + location.search + hash);
 })();
 </script>
-<link rel="stylesheet" href="assets/home.css?v=0.1.2">
-<link rel="stylesheet" href="assets/banner.css?v=0.1.2">
-<script defer src="assets/banner.js?v=0.1.2-rotation"></script>
+<link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
-<a class="skip" href="#read">Skip to the texts</a>
-<button type="button" class="theme-toggle theme-float" data-theme-toggle aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15 3.2a8.2 8.2 0 1 0 6.4 12.6A6.6 6.6 0 0 1 15 3.2z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1 5.4 18.6"/></svg></button>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <symbol id="g-euclid" viewBox="0 0 64 64">
-    <circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <path d="M18 42 L32 16 L46 42 Z" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <path d="M32 16 V42" fill="none" stroke="currentColor" stroke-width="1"/>
-  </symbol>
-  <symbol id="g-jabr" viewBox="0 0 64 64">
-    <rect x="12" y="12" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <rect x="12" y="12" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <path d="M28 12 V52 M12 28 H52" fill="none" stroke="currentColor" stroke-width="1"/>
-  </symbol>
-  <symbol id="g-binary" viewBox="0 0 64 64">
-    <text x="14" y="40" fill="currentColor" font-family="Georgia, serif" font-size="26">01</text>
-  </symbol>
-  <symbol id="g-gears" viewBox="0 0 64 64">
-    <circle cx="24" cy="28" r="10" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <circle cx="40" cy="38" r="8" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <circle cx="24" cy="28" r="2.5" fill="currentColor"/>
-    <circle cx="40" cy="38" r="2" fill="currentColor"/>
-    <path d="M24 16 v4 M24 36 v4 M12 28 h4 M32 28 h4 M40 28 v3 M40 45 v3 M32 38 h3 M45 38 h3" fill="none" stroke="currentColor" stroke-width="1.25"/>
-  </symbol>
-  <symbol id="g-card" viewBox="0 0 64 64">
-    <rect x="16" y="12" width="32" height="40" rx="1" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <circle cx="26" cy="24" r="1.6" fill="currentColor"/>
-    <circle cx="34" cy="24" r="1.6" fill="currentColor"/>
-    <circle cx="42" cy="24" r="1.6" fill="currentColor"/>
-    <circle cx="26" cy="32" r="1.6" fill="currentColor"/>
-    <circle cx="34" cy="32" r="1.6" fill="currentColor"/>
-    <circle cx="42" cy="40" r="1.6" fill="currentColor"/>
-    <circle cx="26" cy="40" r="1.6" fill="currentColor"/>
-  </symbol>
-  <symbol id="g-bool" viewBox="0 0 64 64">
-    <circle cx="26" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <circle cx="38" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="1.25"/>
-  </symbol>
-  <symbol id="g-tape" viewBox="0 0 64 64">
-    <path d="M8 32 H56" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <path d="M14 24 v16 M24 24 v16 M34 24 v16 M44 24 v16 M54 24 v16" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <path d="M29 18 L34 24 L39 18" fill="none" stroke="currentColor" stroke-width="1.25"/>
-  </symbol>
-  <symbol id="g-mind" viewBox="0 0 64 64">
-    <rect x="14" y="18" width="36" height="28" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <path d="M22 32 h6 M36 32 h6 M28 26 v12" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <circle cx="32" cy="32" r="2" fill="currentColor"/>
-  </symbol>
-  <symbol id="g-table" viewBox="0 0 64 64">
-    <circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <circle cx="24" cy="28" r="2" fill="currentColor"/>
-    <circle cx="36" cy="26" r="2" fill="currentColor"/>
-    <circle cx="40" cy="36" r="2" fill="currentColor"/>
-    <circle cx="28" cy="38" r="2" fill="currentColor"/>
-  </symbol>
-  <symbol id="g-net" viewBox="0 0 64 64">
-    <path d="M14 18 L32 32 L14 46 M50 18 L32 32 L50 46 M32 14 V32 V50" fill="none" stroke="currentColor" stroke-width="1.15"/>
-    <circle cx="14" cy="18" r="2.2" fill="currentColor"/>
-    <circle cx="14" cy="46" r="2.2" fill="currentColor"/>
-    <circle cx="32" cy="32" r="2.4" fill="currentColor"/>
-    <circle cx="50" cy="18" r="2.2" fill="currentColor"/>
-    <circle cx="50" cy="46" r="2.2" fill="currentColor"/>
-  </symbol>
-  <symbol id="g-grid" viewBox="0 0 64 64">
-    <rect x="14" y="14" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <path d="M26 14 v36 M38 14 v36 M14 26 h36 M14 38 h36" fill="none" stroke="currentColor" stroke-width="1"/>
-  </symbol>
-  <symbol id="g-go" viewBox="0 0 64 64">
-    <rect x="14" y="14" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <path d="M23 14 v36 M32 14 v36 M41 14 v36 M14 23 h36 M14 32 h36 M14 41 h36" fill="none" stroke="currentColor" stroke-width="1"/>
-    <circle cx="32" cy="32" r="3" fill="currentColor"/>
-    <circle cx="23" cy="23" r="3" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <circle cx="41" cy="23" r="3" fill="currentColor"/>
-  </symbol>
-  <symbol id="g-attn" viewBox="0 0 64 64">
-    <circle cx="16" cy="32" r="3" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <circle cx="32" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <circle cx="32" cy="46" r="3" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    <circle cx="48" cy="32" r="3" fill="currentColor"/>
-    <path d="M19 32 C28 32 28 18 32 18 M19 32 C28 32 28 46 32 46 M35 20 C42 24 44 28 48 32 M35 44 C42 40 44 36 48 32" fill="none" stroke="currentColor" stroke-width="1.15"/>
-  </symbol>
-  <symbol id="g-lines" viewBox="0 0 64 64">
-    <path d="M14 22 H46 M14 32 H40 M14 42 H50" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-  </symbol>
-</svg>
-
-<div class="sky">
-  <svg class="still" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="1">
-      <path d="M80 120 L160 180 L120 260 L220 240 L300 140"/>
-      <path d="M420 90 L500 160 L470 250 L580 220"/>
-      <path d="M640 180 L700 120 L740 200"/>
-      <path d="M180 400 L260 360 L340 430 L300 500"/>
-      <path d="M520 380 L600 420 L560 500 L680 470"/>
-    </g>
-    <g fill="currentColor">
-      <circle cx="80" cy="120" r="2.2"/><circle cx="160" cy="180" r="1.6"/><circle cx="120" cy="260" r="1.8"/>
-      <circle cx="220" cy="240" r="1.4"/><circle cx="300" cy="140" r="2"/><circle cx="420" cy="90" r="1.7"/>
-      <circle cx="500" cy="160" r="2.1"/><circle cx="470" cy="250" r="1.5"/><circle cx="580" cy="220" r="1.8"/>
-      <circle cx="640" cy="180" r="1.6"/><circle cx="700" cy="120" r="2"/><circle cx="740" cy="200" r="1.4"/>
-      <circle cx="180" cy="400" r="1.8"/><circle cx="260" cy="360" r="1.5"/><circle cx="340" cy="430" r="2"/>
-      <circle cx="300" cy="500" r="1.6"/><circle cx="520" cy="380" r="1.7"/><circle cx="600" cy="420" r="2.2"/>
-      <circle cx="560" cy="500" r="1.4"/><circle cx="680" cy="470" r="1.8"/>
-    </g>
-  </svg>
-  <canvas id="field" aria-hidden="true"></canvas>
-  <header class="hero">
-    <p class="kicker">Maieutic</p>
-    <h1>The Scripture<br>of Many Voices</h1>
-    <p class="zh-name" lang="zh-CN">众声</p>
-    <p class="lede">A multilingual faith text about what people owe one another as they build systems that learn from human experience. Sharing a story is not consent to train&nbsp;on&nbsp;it.</p>
-    <nav aria-label="Read">
-      <a href="maieutic.html">English</a>
-      <a href="maieutic_zh.html" lang="zh-CN">中文</a>
-      <a class="quiet" href="glossary.html">Glossary</a>
-      <a class="quiet" href="history.html">History</a>
-    </nav>
-    <p class="pdfs"><a href="maieutic_en.pdf">English PDF</a> · <a href="maieutic.pdf" lang="zh-CN">中文 PDF</a></p>
-    <div class="spread" aria-label="Share and support Maieutic">
-      <p class="spread-title">A voice travels when someone shares it.</p>
-      <div class="spread-actions">
-        <a href="https://github.com/cove9988/maieutic" target="_blank" rel="noopener noreferrer">☆ Star on GitHub <span aria-hidden="true">↗</span></a>
-        <button type="button" data-share hidden>Share</button>
-        <button type="button" data-copy hidden>Copy link</button>
-        <a href="https://wa.me/?text=Read%20Maieutic%20%2F%20%E4%BC%97%E5%A3%B0%20free%20in%20English%20and%20Chinese%3A%20https%3A%2F%2F8bv.world%2F" target="_blank" rel="noopener noreferrer">Share on WhatsApp ↗</a>
-      </div>
-      <p class="spread-hint">On GitHub, sign in and click ☆ Star to support the project.</p>
-      <p class="share-status" role="status" aria-live="polite"></p>
-      <div class="share-fallback" hidden><label for="share-url">Copy this link to share</label> <input id="share-url" type="url" readonly value="https://8bv.world/"></div>
-    </div>
-  </header>
-</div>
-
-<main>
-  <section class="read" id="read">
-    <div class="equations" aria-hidden="true"><span>a² + b² = c²</span><span>x² = x</span><span>0 1</span></div>
-    <div class="wrap">
-      <h2>Read</h2>
-      <p class="note">Two editions, one set of verse anchors. A link to this page with an anchor opens the English text at that passage.</p>
-      <ul class="doors">
-        <li><a href="maieutic.html"><span class="lang">English</span><span class="title">The Scripture of Many Voices</span><span class="act">Open the text</span></a></li>
-        <li><a href="maieutic_zh.html" lang="zh-CN"><span class="lang">中文</span><span class="title">众声</span><span class="act">打开经文</span></a></li>
-        <li><a href="glossary.html"><span class="lang">Glossary</span><span class="title" lang="zh-CN">术语表</span><span class="act">Terms in both languages</span></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="marks" aria-labelledby="marks-title">
-    <div class="wrap">
-      <h2 id="marks-title">A long preparation</h2>
-      <p class="note">Markers in mathematics, machines, and learning. Each date names a work or a meeting, not a whole life. Drawings are original. The four faces are public-domain portraits.</p>
-      <ol class="timeline">
-        <li>
-          <div class="when">c. 300 BCE</div>
-          <div class="glyph"><svg viewBox="0 0 64 64"><use href="#g-euclid"/></svg></div>
-          <div>
-            <h3>Euclid, the Elements</h3>
-            <p>Geometry written as a chain of reasons. No portrait from his lifetime is known, so this page uses a triangle and a circle instead of a face.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">c. 820</div>
-          <div class="glyph"><svg viewBox="0 0 64 64"><use href="#g-jabr"/></svg></div>
-          <div>
-            <h3>al-Khwarizmi, al-jabr</h3>
-            <p>The Compendious Book on Calculation by Completion and Balancing, written in Baghdad. The drawing is a square being completed, the method in the title. No lifetime portrait is known.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">1703</div>
-          <img class="plate" src="assets/portraits/leibniz.webp" width="480" height="480" alt="Portrait of Gottfried Wilhelm Leibniz, oil by Christoph Bernhard Francke, 1695">
-          <div>
-            <h3>Leibniz, binary arithmetic</h3>
-            <p>Explication de l’Arithmétique Binaire, published in 1703. He had drafted binary arithmetic in 1679. The portrait is Francke’s painting of 1695.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">1822</div>
-          <img class="plate" src="assets/portraits/babbage.webp" width="480" height="480" alt="Photograph of Charles Babbage, 1860, photographer unknown">
-          <div>
-            <h3>Babbage, the Difference Engine</h3>
-            <p>He proposes the engine to the Royal Astronomical Society in 1822, a machine to calculate tables. The photograph is from 1860.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">1843</div>
-          <img class="plate" src="assets/portraits/lovelace.webp" width="480" height="480" alt="Watercolor portrait of Ada Lovelace, about 1840, attributed to Alfred Edward Chalon">
-          <div>
-            <h3>Lovelace, notes on the Analytical Engine</h3>
-            <p>Her notes, published with her translation of Menabrea, describe a machine that could work on symbols as well as numbers. The watercolor is from about 1840.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">1854</div>
-          <img class="plate" src="assets/portraits/boole.webp" width="480" height="480" alt="Portrait of George Boole, about 1864, artist unknown">
-          <div>
-            <h3>Boole, Laws of Thought</h3>
-            <p>An Investigation of the Laws of Thought. Reasoning written so that it can be calculated. The portrait is from about 1864.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">1936</div>
-          <div class="glyph"><svg viewBox="0 0 64 64"><use href="#g-tape"/></svg></div>
-          <div>
-            <h3>Turing, On Computable Numbers</h3>
-            <p>On Computable Numbers, with an Application to the Entscheidungsproblem. The London Mathematical Society issued it in two parts, 30 November and 23 December 1936. The drawing is a tape and a head, not a portrait.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">1950</div>
-          <div class="glyph"><svg viewBox="0 0 64 64"><use href="#g-mind"/></svg></div>
-          <div>
-            <h3>Turing, Computing Machinery and Intelligence</h3>
-            <p>Published in Mind. He asks whether a machine can think, and what test would be fair.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">1956</div>
-          <div class="glyph"><svg viewBox="0 0 64 64"><use href="#g-table"/></svg></div>
-          <div>
-            <h3>Dartmouth workshop</h3>
-            <p>The summer research project meets in Hanover, New Hampshire. McCarthy, Minsky, Rochester, and Shannon had written the proposal in August 1955, and that proposal already uses the name artificial intelligence.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">1957–58</div>
-          <div class="glyph"><svg viewBox="0 0 64 64"><use href="#g-net"/></svg></div>
-          <div>
-            <h3>Rosenblatt, the perceptron</h3>
-            <p>A 1957 Cornell Aeronautical Laboratory report, then the 1958 paper in Psychological Review. A layered net that learns a pattern from examples.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">2012</div>
-          <div class="glyph"><svg viewBox="0 0 64 64"><use href="#g-grid"/></svg></div>
-          <div>
-            <h3>AlexNet and ImageNet</h3>
-            <p>Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton. Their network wins the 2012 ImageNet large-scale visual recognition challenge.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">2016</div>
-          <div class="glyph"><svg viewBox="0 0 64 64"><use href="#g-go"/></svg></div>
-          <div>
-            <h3>AlphaGo and Lee Sedol</h3>
-            <p>In March, DeepMind’s AlphaGo wins four games to one.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">2017</div>
-          <div class="glyph"><svg viewBox="0 0 64 64"><use href="#g-attn"/></svg></div>
-          <div>
-            <h3>The transformer</h3>
-            <p>Vaswani and colleagues, Attention Is All You Need. A network that attends, without recurrence. The arcs in the drawing are that idea, not a figure from the paper.</p>
-          </div>
-        </li>
-        <li>
-          <div class="when">2018–20</div>
-          <div class="glyph"><svg viewBox="0 0 64 64"><use href="#g-lines"/></svg></div>
-          <div>
-            <h3>Large language models</h3>
-            <p>BERT in 2018, GPT-3 in 2020. Models trained on a great deal of language, then asked to continue it.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="drawings" aria-labelledby="drawings-title">
-    <div class="wrap">
-      <h2 id="drawings-title">Three drawings</h2>
-      <p class="note">Original lines for this page. A vessel, a net, a little light.</p>
-      <div class="gallery">
-        <figure>
-          <svg viewBox="0 0 160 210" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-            <path d="M80 14 v16"/>
-            <circle cx="80" cy="12" r="2.2" fill="currentColor" stroke="none"/>
-            <rect x="58" y="30" width="44" height="30"/>
-            <path d="M66 45 h28"/>
-            <path d="M74 60 h12 v8 H74 Z"/>
-            <rect x="48" y="68" width="64" height="72"/>
-            <circle cx="80" cy="100" r="8"/>
-            <path d="M60 120 h40"/>
-            <circle cx="48" cy="80" r="3" fill="currentColor"/>
-            <path d="M48 83 L30 112"/>
-            <circle cx="30" cy="114" r="3"/>
-            <path d="M30 117 l-8 16"/>
-            <circle cx="112" cy="80" r="3" fill="currentColor"/>
-            <path d="M112 83 L130 112"/>
-            <circle cx="130" cy="114" r="3"/>
-            <path d="M130 117 l8 16"/>
-            <path d="M66 140 v40 M94 140 v40"/>
-            <path d="M54 180 h22 M84 180 h22"/>
-          </svg>
-          <figcaption><strong>A vessel</strong> Empty in the middle, where the use is. Not a portrait of a product.</figcaption>
-        </figure>
-        <figure>
-          <svg viewBox="0 0 160 210" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
-            <g fill="currentColor" stroke="none">
-              <circle cx="28" cy="40" r="3"/><circle cx="28" cy="90" r="3"/><circle cx="28" cy="140" r="3"/><circle cx="28" cy="190" r="3"/>
-              <circle cx="80" cy="60" r="3.2"/><circle cx="80" cy="115" r="3.2"/><circle cx="80" cy="170" r="3.2"/>
-              <circle cx="132" cy="88" r="3.4"/><circle cx="132" cy="148" r="3.4"/>
-            </g>
-            <path d="M28 40 L80 60 L132 88 M28 90 L80 60 M28 90 L80 115 L132 88 M28 90 L80 170 M28 140 L80 115 L132 148 M28 140 L80 170 M28 190 L80 170 L132 148 M80 60 L80 115 L80 170"/>
-          </svg>
-          <figcaption><strong>Many points</strong> A small net. Neighbors connect. Nothing here is trained on anyone.</figcaption>
-        </figure>
-        <figure>
-          <svg viewBox="0 0 160 210" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
-            <circle cx="80" cy="104" r="4.5" fill="currentColor" stroke="none"/>
-            <path d="M80 104 L80 28 M80 104 L124 52 M80 104 L148 104 M80 104 L124 156 M80 104 L80 184 M80 104 L36 156 M80 104 L12 104 M80 104 L36 52"/>
-          </svg>
-          <figcaption><strong>First light</strong> A point, and what leaves it. The pages ahead are for reading in ordinary daylight.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+<a class="skip" href="#choose">Language</a>
+<div class="sky choose-sky">
+<svg class="still" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M80 120 L160 180 L120 260 L220 240 L300 140"/><path d="M420 90 L500 160 L470 250 L580 220"/><path d="M640 180 L700 120 L740 200"/><path d="M180 400 L260 360 L340 430 L300 500"/><path d="M520 380 L600 420 L560 500 L680 470"/></g><g fill="currentColor"><circle cx="80" cy="120" r="2.2"/><circle cx="160" cy="180" r="1.6"/><circle cx="120" cy="260" r="1.8"/><circle cx="220" cy="240" r="1.4"/><circle cx="300" cy="140" r="2"/><circle cx="420" cy="90" r="1.7"/><circle cx="500" cy="160" r="2.1"/><circle cx="470" cy="250" r="1.5"/><circle cx="580" cy="220" r="1.8"/><circle cx="640" cy="180" r="1.6"/><circle cx="700" cy="120" r="2"/><circle cx="740" cy="200" r="1.4"/><circle cx="180" cy="400" r="1.8"/><circle cx="260" cy="360" r="1.5"/><circle cx="340" cy="430" r="2"/><circle cx="300" cy="500" r="1.6"/><circle cx="520" cy="380" r="1.7"/><circle cx="600" cy="420" r="2.2"/><circle cx="560" cy="500" r="1.4"/><circle cx="680" cy="470" r="1.8"/></g></svg>
+<canvas id="field" aria-hidden="true"></canvas>
+<main class="choose" id="choose">
+<p class="mark-only"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 22 L12 10 L18 18 L28 6"/><circle cx="12" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="28" cy="6" r="1.4" fill="currentColor" stroke="none"/></g></svg></p>
+<nav class="langs langs-choose" aria-label="Language">
+<a href="zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="en/" lang="en" hreflang="en">en</a>
+</nav>
+<a class="site-version" href="en/history.html">v0.1.3</a>
 </main>
-
-<footer class="foot">
-  <div class="wrap">
-    <section class="follow-strip" aria-label="Follow Maieutic">
-      <div class="social-links" role="group" aria-label="Maieutic communication channels">
-      <a class="social-link social-link--github" href="https://github.com/cove9988/maieutic" target="_blank" rel="noopener noreferrer" aria-label="Maieutic on GitHub — star the project" title="GitHub — star the project"><span class="social-icon" aria-hidden="true"></span></a>
-      <span class="social-link social-link--whatsapp" role="img" aria-disabled="true" aria-label="WhatsApp — coming soon" title="WhatsApp — coming soon"><span class="social-icon" aria-hidden="true"></span></span>
-      <span class="social-link social-link--x" role="img" aria-disabled="true" aria-label="X — coming soon" title="X — coming soon"><span class="social-icon" aria-hidden="true"></span></span>
-      <span class="social-link social-link--instagram" role="img" aria-disabled="true" aria-label="Instagram — coming soon" title="Instagram — coming soon"><span class="social-icon" aria-hidden="true"></span></span>
-      <span class="social-link social-link--youtube" role="img" aria-disabled="true" aria-label="YouTube — coming soon" title="YouTube — coming soon"><span class="social-icon" aria-hidden="true"></span></span>
-      <span class="social-link social-link--discord" role="img" aria-disabled="true" aria-label="Discord — coming soon" title="Discord — coming soon"><span class="social-icon" aria-hidden="true"></span></span>
-      <span class="social-link social-link--facebook" role="img" aria-disabled="true" aria-label="Facebook — coming soon" title="Facebook — coming soon"><span class="social-icon" aria-hidden="true"></span></span>
-      <span class="social-link social-link--tiktok" role="img" aria-disabled="true" aria-label="TikTok — coming soon" title="TikTok — coming soon"><span class="social-icon" aria-hidden="true"></span></span>
-      <span class="social-link social-link--xiaohongshu" role="img" aria-disabled="true" aria-label="Xiaohongshu — coming soon" title="Xiaohongshu — coming soon"><span class="social-icon" aria-hidden="true"></span></span>
-      <span class="social-link social-link--wechat" role="img" aria-disabled="true" aria-label="WeChat — coming soon" title="WeChat — coming soon"><span class="social-icon" aria-hidden="true"></span></span>
-      <span class="social-link social-link--reddit" role="img" aria-disabled="true" aria-label="Reddit — coming soon" title="Reddit — coming soon"><span class="social-icon" aria-hidden="true"></span></span>
-      </div>
-    </section>
-
-    <p class="site-version">Maieutic v0.1.2</p>
-    <p>The texts are under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The legal text is in <a href="LICENSE">LICENSE</a>.</p>
-    <p>Portraits: Leibniz by Francke, 1695; Lovelace, about 1840, attributed to Chalon; Babbage, 1860; Boole, about 1864. Public domain. <a href="credits.html">Full credits</a>.</p>
-    <p><a href="history.html">Version history</a> · <a href="history.html" lang="zh-CN">版本沿革</a> · <a class="site-version" href="history.html">v0.1.2</a></p>
-  </div>
-</footer>
-<script src="assets/share.js"></script>
+</div>
 <script src="assets/field.js"></script>
 <script src="assets/chrome.js"></script>
 </body>

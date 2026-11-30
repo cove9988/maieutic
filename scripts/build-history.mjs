@@ -22,13 +22,13 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { allLanguages, buildHomes, historyChrome } from "./build-pages.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 process.chdir(root);
 
 const REFRESH = "Refresh version history";
 const STAMP_FILES = [
-  "index.html",
   "maieutic.html",
   "maieutic_zh.html",
   "glossary.html",
@@ -206,52 +206,46 @@ function commitItem(commit, catalog) {
   return "        <li><time datetime=\"" + when + "\">" + when + "</time> " + body + "</li>";
 }
 
-function commitGroup(labelEn, labelZh, commits, catalog) {
+function commitGroup(label, commits, catalog) {
   if (!commits.length) return "";
   return [
-    "    <p class=\"tree-label\">" + labelEn + " <span lang=\"zh-CN\">" + labelZh + "</span></p>",
+    "    <p class=\"tree-label\">" + label + "</p>",
     "    <ul class=\"tree\">",
     commits.map((commit) => commitItem(commit, catalog)).join("\n"),
     "    </ul>",
   ].join("\n");
 }
 
-function versionArticle(version, catalog, isCurrent) {
+function say(lang, en, zh) {
+  return lang === "zh" ? zh : en;
+}
+
+function versionArticle(version, catalog, isCurrent, lang) {
   const slug = "v" + version.version.replace(/\./g, "-");
   const mainlineShas = new Set(version.commits.map((commit) => commit.sha));
   const prOnly = (version.prCommits || []).filter((commit) => !mainlineShas.has(commit.sha));
-  const prLink = version.pr && catalog.repositoryPublic
-    ? " · <a href=\"" + esc(catalog.repository + "/pull/" + version.pr) + "\">Pull request #" + version.pr + "</a> · <a href=\"" + esc(catalog.repository + "/pull/" + version.pr) + "\" lang=\"zh-CN\">拉取请求 #" + version.pr + "</a>"
-    : version.pr
-      ? " · Pull request #" + version.pr + " · <span lang=\"zh-CN\">拉取请求 #" + version.pr + "</span>"
-      : "";
-  const tree = version.commits.length
-    ? commitGroup("On main", "在 main 上", version.commits, catalog)
-    : "    <p class=\"empty\">No commit on main is newer than the previous version yet. <span lang=\"zh-CN\">main 上还没有比上一版更新的提交。</span></p>";
-  const prTree = prOnly.length
-    ? "\n" + commitGroup(
-      version.pr ? "On pull request #" + version.pr + ", before the squash" : "On the pull request, before the squash",
-      version.pr ? "拉取请求 #" + version.pr + " 里，压缩合并之前" : "拉取请求里，压缩合并之前",
-      prOnly,
-      catalog
-    )
+  const prWord = say(lang, "Pull request #", "拉取请求 #");
+  const prLink = version.pr
+    ? " · " + (catalog.repositoryPublic
+      ? "<a href=\"" + esc(catalog.repository + "/pull/" + version.pr) + "\">" + prWord + version.pr + "</a>"
+      : prWord + version.pr)
     : "";
+  const tree = version.commits.length
+    ? commitGroup(say(lang, "On main", "在 main 上"), version.commits, catalog)
+    : "    <p class=\"empty\">" + esc(say(lang, "No commit on main is newer than the previous version yet.", "main 上还没有比上一版更新的提交。")) + "</p>";
+  const prLabel = version.pr
+    ? say(lang, "On pull request #" + version.pr + ", before the squash", "拉取请求 #" + version.pr + " 里，压缩合并之前")
+    : say(lang, "On the pull request, before the squash", "拉取请求里，压缩合并之前");
+  const prTree = prOnly.length ? "\n" + commitGroup(prLabel, prOnly, catalog) : "";
+  const htmlLang = lang === "zh" ? "zh-Hans" : "en";
   return [
     "  <section class=\"version" + (isCurrent ? " is-current" : "") + "\" id=\"" + slug + "\">",
-    isCurrent ? "    <p class=\"current-mark\">Current · <span lang=\"zh-CN\">当前</span></p>" : "",
+    isCurrent ? "    <p class=\"current-mark\">" + esc(say(lang, "Current", "当前")) + "</p>" : "",
     "    <h2>v" + esc(version.version) + "</h2>",
-    "    <p class=\"ver-meta\"><time datetime=\"" + esc(version.date) + "\">" + esc(version.date) + "</time> · " + esc(version.name.en) + " · <span lang=\"zh-CN\">" + esc(version.name.zh) + "</span>" + prLink + "</p>",
-    "    <div class=\"cols\">",
-    "      <div lang=\"en\">",
-    "        <p class=\"lang-label\">English</p>",
-    "        <p>" + esc(version.summary.en) + "</p>",
-    changeList(version.changes, "en"),
-    "      </div>",
-    "      <div lang=\"zh-CN\">",
-    "        <p class=\"lang-label\">中文</p>",
-    "        <p>" + esc(version.summary.zh) + "</p>",
-    changeList(version.changes, "zh"),
-    "      </div>",
+    "    <p class=\"ver-meta\"><time datetime=\"" + esc(version.date) + "\">" + esc(version.date) + "</time> · " + esc(version.name[lang] || version.name.en) + prLink + "</p>",
+    "    <div lang=\"" + htmlLang + "\">",
+    "      <p>" + esc(version.summary[lang] || version.summary.en) + "</p>",
+    changeList(version.changes, lang),
     "    </div>",
     tree,
     prTree,
@@ -272,83 +266,59 @@ const themeHead = `<script>
 
 const themeButton = `<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15 3.2a8.2 8.2 0 1 0 6.4 12.6A6.6 6.6 0 0 1 15 3.2z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1 5.4 18.6"/></svg></button>`;
 
-const mark = `<a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 22 L12 10 L18 18 L28 6"/><circle cx="12" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="28" cy="6" r="1.4" fill="currentColor" stroke="none"/></g></svg>Maieutic</a>`;
-
-function page(catalog, versions) {
+function page(catalog, versions, lang) {
   const current = versions[0];
+  const copy = lang.copy;
+  const chrome = historyChrome(lang, allLanguages().languages, current.version);
   const linkNote = catalog.repositoryPublic
-    ? {
-      en: "The repository is public, so each commit links to its page on GitHub.",
-      zh: "仓库是公开的，所以每条提交都链到 GitHub 上的那一页。",
-    }
-    : {
-      en: "The repository is private, so commits are named here as text, without links.",
-      zh: "仓库是私有的，所以这里的提交只写文字，不加链接。",
-    };
-  const articles = versions.map((version, index) => versionArticle(version, catalog, index === 0)).join("\n\n");
+    ? say(lang.id, "The repository is public, so each commit links to its page on GitHub.", "仓库是公开的，所以每条提交都链到 GitHub 上的那一页。")
+    : say(lang.id, "The repository is private, so commits are named here as text, without links.", "仓库是私有的，所以这里的提交只写文字，不加链接。");
+  const articles = versions.map((version, index) => versionArticle(version, catalog, index === 0, lang.id)).join("\n\n");
+  const intro = (catalog.intro[lang.id] || catalog.intro.en).map((text) => "    <p>" + esc(text) + "</p>").join("\n");
+  const closing = lang.id === "zh"
+    ? "每个拉取请求都把 <a href=\"../versions.json\">versions.json</a> 和 <a href=\"../VERSION\">VERSION</a> 里的修订号加一，并写上中英说明，然后运行 <code>node scripts/build-history.mjs</code>。次版本号和主版本号只有主人明确要求时才动。规则写在 <a href=\"../CONTRIBUTING.md\">CONTRIBUTING</a>。"
+    : "Every pull request raises the patch number by one in <a href=\"../versions.json\">versions.json</a> and <a href=\"../VERSION\">VERSION</a>, with notes in both languages, then runs <code>node scripts/build-history.mjs</code>. Minor and major move only when the owner asks. The rules are in <a href=\"../CONTRIBUTING.md\">CONTRIBUTING</a>.";
+  const h1 = lang.id === "zh" ? "版本沿革" : "Version history";
   return `<!-- Generated by scripts/build-history.mjs from versions.json. Do not edit by hand. -->
 <!doctype html>
-<html lang="en">
+<html lang="${esc(lang.htmlLang)}" dir="${esc(lang.dir)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>v${esc(current.version)} · Version history · 版本沿革 · Maieutic</title>
+<title>v${esc(current.version)} · ${esc(h1)}</title>
+${chrome.alternates}
 ${themeHead}
-<link rel="stylesheet" href="assets/read.css">
+<link rel="stylesheet" href="../assets/read.css">
 </head>
 <body class="scripture history">
-<a class="skip" href="#history">Skip to the history</a>
+<a class="skip" href="#history">${esc(copy.skip)}</a>
 <div class="mast">
-${mark}
+${chrome.switcher}
 <div class="mast-end">
-<nav aria-label="Editions">
-<a href="maieutic.html">English</a>
-<a href="maieutic_zh.html" lang="zh-CN">中文</a>
-<a href="glossary.html">Glossary</a>
-<a href="history.html" aria-current="page">History</a>
-</nav>
+${chrome.icons}
 <a class="site-version" href="#v${esc(current.version.replace(/\./g, "-"))}">v${esc(current.version)}</a>
-${themeButton}
+${chrome.theme}
 </div>
 </div>
-<nav class="sidetoc" aria-label="Versions" data-label="Versions"></nav>
+<nav class="sidetoc" aria-label="${esc(h1)}" data-label="${esc(h1)}"></nav>
 <main id="history">
 <header>
-<p class="kicker">Maieutic</p>
-<h1>Version history</h1>
-<p class="subtitle" lang="zh-CN">版本沿革</p>
+<h1>${esc(h1)}</h1>
 </header>
-<div class="cols intro-cols">
-  <div lang="en">
-    <p class="lang-label">English</p>
-${paragraphs(catalog.intro.en)}
-    <p>${esc(linkNote.en)}</p>
-  </div>
-  <div lang="zh-CN">
-    <p class="lang-label">中文</p>
-${paragraphs(catalog.intro.zh)}
-    <p>${esc(linkNote.zh)}</p>
-  </div>
+<div lang="${esc(lang.htmlLang)}">
+${intro}
+    <p>${esc(linkNote)}</p>
 </div>
 
 ${articles}
 
 <section class="closing" id="cutting-a-version">
-  <h2>Cutting a version</h2>
-  <div class="cols">
-    <div lang="en">
-      <p class="lang-label">English</p>
-      <p>Every pull request raises the patch number by one in <a href="versions.json">versions.json</a> and <a href="VERSION">VERSION</a>, with notes in both languages, then runs <code>node scripts/build-history.mjs</code>. Minor and major move only when the owner asks. The rules are in <a href="CONTRIBUTING.md">CONTRIBUTING</a> and the <a href="readme.md">readme</a>. Merging tags <code>vX.Y.Z</code> and rebuilds this page.</p>
-    </div>
-    <div lang="zh-CN">
-      <p class="lang-label">中文</p>
-      <p>每个拉取请求都把 <a href="versions.json">versions.json</a> 和 <a href="VERSION">VERSION</a> 里的修订号加一，并写上中英说明，然后运行 <code>node scripts/build-history.mjs</code>。次版本号和主版本号只有主人明确要求时才动。规则写在 <a href="CONTRIBUTING.md">CONTRIBUTING</a> 和 <a href="readme.md">readme</a>。合并时会打上 <code>vX.Y.Z</code> 标签，并重建这一页。</p>
-    </div>
-  </div>
+  <h2>${esc(say(lang.id, "Cutting a version", "发布一版"))}</h2>
+  <p>${closing}</p>
 </section>
 </main>
-<footer class="colophon"><a href="index.html">Maieutic</a> · <a href="maieutic.html">English</a> · <a href="maieutic_zh.html" lang="zh-CN">中文</a> · <a href="glossary.html">Glossary</a> · <a href="history.html" aria-current="page">History</a> · <a class="site-version" href="#v${esc(current.version.replace(/\./g, "-"))}">v${esc(current.version)}</a></footer>
-<script src="assets/chrome.js"></script>
+<footer class="colophon foot-icons">${chrome.icons}<a class="site-version" href="#v${esc(current.version.replace(/\./g, "-"))}">v${esc(current.version)}</a></footer>
+<script src="../assets/chrome.js"></script>
 </body>
 </html>
 `;
@@ -474,7 +444,14 @@ const catalog = readCatalog();
 const versions = resolve(catalog);
 const current = versions[0].version;
 let drifted = false;
-drifted = writeOrCheck("history.html", page(catalog, versions)) || drifted;
+const site = allLanguages();
+for (const lang of site.languages) {
+  drifted = writeOrCheck(lang.id + "/history.html", page(catalog, versions, lang)) || drifted;
+}
+const homes = buildHomes(current);
+for (const file of Object.keys(homes)) {
+  drifted = writeOrCheck(file, homes[file]) || drifted;
+}
 drifted = writeOrCheck("CHANGELOG.md", changelog(catalog, versions)) || drifted;
 drifted = writeOrCheck("assets/history.json", historyJson(catalog, versions)) || drifted;
 drifted = writeOrCheck("VERSION", current + "\n") || drifted;

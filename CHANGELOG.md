@@ -4,6 +4,25 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.3] — 2026-11-30 — Two homepages / 中英两个首页
+
+The root opens in the browser’s language. Chinese and English each have a homepage of their own. This is the next patch after 0.1.2.
+
+根目录按浏览器的语言打开。中文和英文各有自己的首页。这是 0.1.2 之后的下一个修订。
+
+- A full Chinese homepage and a full English homepage. The words are short. Scripture, glossary, PDF, and version history are icons. The language switch is the short label from the language list: en, 中文. The social icons, sharing, and announcements stay.
+  中文首页和英文首页各自完整。文字很短。经文、术语表、PDF 和版本沿革是图标。语言切换用语言表里的短标签：en、中文。社交图标、分享和公告都还在。
+
+- Another language is a content file and one line in languages.json. The line includes dir, so a later right-to-left language does not need a new layout.
+  再加一种语言，就是一份正文文件，加上 languages.json 里的一行。这一行写着书写方向，以后从右向左的语言不必重做版面。
+
+- Each language has its own version history page, with the same icon bar.
+  每种语言有自己的版本沿革页，图标栏相同。
+
+### On main
+
+- 2026-11-30 [`489d8fb`](https://github.com/cove9988/maieutic/commit/489d8fb586ad0881745a4532687564d02a79632d) Give Chinese and English each a homepage.
+
 ## [0.1.2] — 2026-11-30 — Version history / 版本沿革 ([#6](https://github.com/cove9988/maieutic/pull/6))
 
 The site names the version you are reading, and keeps a history of every published version. This is the next patch after 0.1.1.
