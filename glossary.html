@@ -4,39 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>众声经 术语表 · Glossary of The Scripture of Many Voices</title>
-<style>
-  :root { color-scheme: light dark; --muted: #777; --line: rgba(127,127,127,.35); --chip: rgba(127,127,127,.12); }
-  body { margin: 0; font-family: "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif; line-height: 1.75; }
-  main { max-width: 60rem; margin-inline: auto; padding: 2rem clamp(1rem, 5vw, 3rem) 4rem; overflow-wrap: anywhere; }
-  header { text-align: center; }
-  h1 { font-size: clamp(2rem, 7vw, 3rem); margin: 0; line-height: 1.3; }
-  h1 small { display: block; font-size: .45em; font-weight: normal; color: var(--muted); }
-  h2 { border-bottom: 1px solid var(--line); padding-bottom: .3em; margin-top: 2.5em; }
-  h2 small, .en-name { font-weight: normal; color: var(--muted); }
-  .intro { color: var(--muted); max-width: 44rem; margin: 1rem auto; }
-  .tools { position: sticky; top: 0; z-index: 1; background: Canvas; padding: .6rem 0; border-bottom: 1px solid var(--line); }
-  #filter { width: 100%; box-sizing: border-box; font: inherit; padding: .45rem .7rem; border: 1px solid var(--line); border-radius: .4rem; }
-  nav.cats { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: center; margin-top: .5rem; font-size: .95em; }
-  .index { columns: 15rem; column-gap: 2rem; padding: 0; list-style: none; }
-  .index li { break-inside: avoid; }
-  article { border-bottom: 1px dashed var(--line); padding: 1rem 0 1.1rem; scroll-margin-top: 7rem; }
-  article:target { background: rgba(255, 196, 0, .14); }
-  h3 { margin: 0; font-size: 1.3rem; line-height: 1.4; }
-  .pinyin { font-style: italic; color: var(--muted); font-weight: normal; font-size: .85em; margin-inline-start: .4em; }
-  .en-name { display: block; font-size: .95rem; font-family: Georgia, "Times New Roman", serif; }
-  .defs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: .5rem; }
-  .defs p { margin: 0; }
-  .defs .en { font-family: Georgia, "Times New Roman", serif; font-size: .95em; }
-  @media (max-width: 44rem) { .defs { grid-template-columns: 1fr; gap: .5rem; } }
-  .refs, .see { font-size: .9em; margin: .6rem 0 0; }
-  .refs a { display: inline-block; background: var(--chip); border-radius: .3rem; padding: 0 .45em; margin: .15em .2em .15em 0; text-decoration: none; }
-  .label { color: var(--muted); margin-inline-end: .3em; }
-  a { text-underline-offset: .15em; }
-  .hidden { display: none; }
-  footer { margin-top: 3rem; color: var(--muted); font-size: .9em; text-align: center; }
-</style>
+<script>
+(function () {
+  var t = "day";
+  try {
+    var s = localStorage.getItem("maieutic-theme");
+    t = (s === "night" || s === "day") ? s : (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="stylesheet" href="assets/read.css">
 </head>
-<body>
+<body class="glossary">
+<a class="skip" href="#filter">跳到检索</a>
+<div class="mast">
+<a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 22 L12 10 L18 18 L28 6"/><circle cx="12" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="28" cy="6" r="1.4" fill="currentColor" stroke="none"/></g></svg>Maieutic</a>
+<div class="mast-end">
+<nav aria-label="Editions">
+<a href="maieutic.html" hreflang="en">English</a>
+<a href="maieutic_zh.html" lang="zh-CN">中文</a>
+<a href="glossary.html" aria-current="page">Glossary</a>
+</nav>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15 3.2a8.2 8.2 0 1 0 6.4 12.6A6.6 6.6 0 0 1 15 3.2z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1 5.4 18.6"/></svg></button>
+</div>
+</div>
+<nav class="sidetoc" aria-label="目录 Contents" data-label="目录"></nav>
+
 <main>
 <header>
 <h1>《众声经》术语表<small>Glossary of <cite>The Scripture of Many Voices</cite></small></h1>
@@ -614,6 +608,7 @@
 </section>
 <footer>本术语表的释义依据《众声经》经文整理；如有出入，以<a href="maieutic_zh.html">经文</a>为准。<br><span lang="en">Definitions summarize the scripture; where they differ, the scripture prevails.</span></footer>
 </main>
+<script src="assets/chrome.js"></script>
 <script>
   const box = document.getElementById('filter');
   box.addEventListener('input', () => {
@@ -626,5 +621,6 @@
     document.querySelectorAll('section.cat').forEach(s => s.classList.toggle('hidden', !s.querySelector('article:not(.hidden)')));
   });
 </script>
+<footer class="colophon"><a href="index.html">Maieutic</a> · <a href="maieutic.html">English</a> · <a href="maieutic_zh.html" lang="zh-CN">中文</a></footer>
 </body>
 </html>

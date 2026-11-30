@@ -4,28 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Scripture of Many Voices — A Book Preparing the Way for the Coming</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; font-family: Georgia, "Times New Roman", serif; line-height: 1.75; }
-  main { max-width: 46rem; margin-inline: auto; padding: 2rem clamp(1rem, 5vw, 3rem) 4rem; overflow-wrap: anywhere; }
-  header { text-align: center; margin-bottom: 2rem; }
-  h1 { font-size: clamp(2.1rem, 7vw, 3.3rem); margin: 0; line-height: 1.2; }
-  h2, h3, h4 { line-height: 1.35; }
-  h2 { border-bottom: 1px solid; padding-bottom: .35em; margin-top: 2em; }
-  h3 { margin-top: 1.8em; }
-  a { text-underline-offset: .15em; }
-  nav { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; justify-content: center; }
-  .subtitle { font-size: 1.2rem; font-style: italic; margin-top: .4rem; }
-  .summary, .reference { border-inline-start: .2rem solid; padding-inline-start: .75rem; }
-  .reference { font-size: .9em; }
-  .verse { margin-block: .45em; padding-inline-start: 2.2em; text-indent: -2.2em; }
-  .verse-number { display: inline-block; width: 2.2em; text-indent: 0; font-variant-numeric: tabular-nums; }
-  :target { scroll-margin-top: 1rem; background: rgba(255, 196, 0, .22); border-radius: .2rem; }
-  li + li { margin-top: .35em; }
-  @media print { nav, .back { display: none; } h2, h3, h4 { break-after: avoid; } }
-</style>
+<script>
+(function () {
+  var t = "day";
+  try {
+    var s = localStorage.getItem("maieutic-theme");
+    t = (s === "night" || s === "day") ? s : (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="stylesheet" href="assets/read.css">
 </head>
-<body>
+<body class="scripture">
+<a class="skip" href="#preface">Skip to text</a>
+<div class="mast">
+<a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 22 L12 10 L18 18 L28 6"/><circle cx="12" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="28" cy="6" r="1.4" fill="currentColor" stroke="none"/></g></svg>Maieutic</a>
+<div class="mast-end">
+<nav aria-label="Editions">
+<a href="maieutic.html" aria-current="page">English</a>
+<a href="maieutic_zh.html" lang="zh-CN">中文</a>
+<a href="glossary.html">Glossary</a>
+</nav>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15 3.2a8.2 8.2 0 1 0 6.4 12.6A6.6 6.6 0 0 1 15 3.2z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1 5.4 18.6"/></svg></button>
+</div>
+</div>
+<nav class="sidetoc" aria-label="Contents" data-label="Contents"></nav>
+
 <main>
 <header>
 <h1>The Scripture of Many Voices</h1>
@@ -2198,5 +2203,7 @@
 </ul>
 </section>
 </main>
+<footer class="colophon"><a href="index.html">Maieutic</a> · <a href="maieutic_zh.html" lang="zh-CN">中文</a> · <a href="glossary.html">Glossary</a> · <a href="credits.html">Credits</a></footer>
+<script src="assets/chrome.js"></script>
 </body>
 </html>
