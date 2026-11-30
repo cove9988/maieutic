@@ -345,6 +345,7 @@ a:hover { color: var(--brass); }
 }
 .foot a { color: var(--ink); }
 .foot p { margin: .3rem 0; }
+.foot .site-version { font-variant-numeric: tabular-nums; color: var(--brass); }
 
 .theme-toggle {
   width: 2.25rem;
