@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>v0.1.13 · Version history</title>
+<title>v0.1.14 · Version history</title>
 <link rel="alternate" hreflang="zh-Hans" href="../zh/history.html">
 <link rel="alternate" hreflang="en" href="../en/history.html">
 <link rel="alternate" hreflang="x-default" href="../">
@@ -26,7 +26,7 @@
 <nav class="langs" aria-label="Language"><a href="../zh/history.html" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="../en/history.html" lang="en" hreflang="en" aria-current="page">en</a></nav>
 <div class="mast-end">
 <nav class="icons" aria-label="Read"><a href="../en/" aria-label="Home" title="Home"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 22 L12 10 L18 18 L28 6"/><circle cx="12" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="28" cy="6" r="1.4" fill="currentColor" stroke="none"/></g></svg></a><a href="../maieutic.html" aria-label="Scripture" title="Scripture"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4.5 5.2c2-.7 3.8-.3 5.5.7 1.7-1 3.5-1.4 5.5-.7V18c-2-.7-3.8-.3-5.5.7-1.7-1-3.5-1.4-5.5-.7z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M10 6.1V18.6"/></svg></a><a href="../en/glossary.html" aria-label="Glossary" title="Glossary"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M6 8h12M6 12h9M6 16h11"/></svg></a><a href="../maieutic_en.pdf" aria-label="PDF" title="PDF"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M7 4.5h7.2L18 8.2V19.5H7z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M14 4.6V8.2H17.8"/></svg></a><a href="history.html" aria-current="page" aria-label="Version history" title="Version history"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 5.5v13"/><circle cx="12" cy="7.2" r="1.35" fill="currentColor"/><circle cx="12" cy="12" r="1.35" fill="currentColor"/><circle cx="12" cy="16.8" r="1.35" fill="currentColor"/></svg></a></nav>
-<a class="site-version" href="#v0-1-13">v0.1.13</a>
+<a class="site-version" href="#v0-1-14">v0.1.14</a>
 <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to night" data-label-day="Switch to day" data-label-night="Switch to night"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15 3.2a8.2 8.2 0 1 0 6.4 12.6A6.6 6.6 0 0 1 15 3.2z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1 5.4 18.6"/></svg></button>
 </div>
 </div>
@@ -41,8 +41,20 @@
     <p>The repository is public, so each commit links to its page on GitHub.</p>
 </div>
 
-  <section class="version is-current" id="v0-1-13">
+  <section class="version is-current" id="v0-1-14">
     <p class="current-mark">Current</p>
+    <h2>v0.1.14</h2>
+    <p class="ver-meta"><time datetime="2026-12-01">2026-12-01</time> · Scripture reader progress, collapsible contents, and chapter navigation</p>
+    <div lang="en">
+      <p>Add reading progress, collapsible volume contents, chapter-to-chapter navigation, and verse permalink copy to both English and Chinese scripture editions.</p>
+      <ul>
+        <li>Add a hairline reading progress indicator, collapsible volume rail (plus mobile contents drawer), previous/outline/next chapter navigation, and § verse permalink copy across both maieutic.html and maieutic_zh.html.</li>
+      </ul>
+    </div>
+    <p class="empty">No commit on main is newer than the previous version yet.</p>
+  </section>
+
+  <section class="version" id="v0-1-13">
     <h2>v0.1.13</h2>
     <p class="ver-meta"><time datetime="2026-11-30">2026-11-30</time> · Complete English glossary</p>
     <div lang="en">
@@ -273,7 +285,7 @@
   <p>Every pull request raises the patch number by one in <a href="../versions.json">versions.json</a> and <a href="../VERSION">VERSION</a>, with notes in both languages, then runs <code>node scripts/build-history.mjs</code>. Minor and major move only when the owner asks. The rules are in <a href="../CONTRIBUTING.md">CONTRIBUTING</a>.</p>
 </section>
 </main>
-<footer class="colophon foot-icons"><nav class="icons" aria-label="Read"><a href="../en/" aria-label="Home" title="Home"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 22 L12 10 L18 18 L28 6"/><circle cx="12" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="28" cy="6" r="1.4" fill="currentColor" stroke="none"/></g></svg></a><a href="../maieutic.html" aria-label="Scripture" title="Scripture"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4.5 5.2c2-.7 3.8-.3 5.5.7 1.7-1 3.5-1.4 5.5-.7V18c-2-.7-3.8-.3-5.5.7-1.7-1-3.5-1.4-5.5-.7z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M10 6.1V18.6"/></svg></a><a href="../en/glossary.html" aria-label="Glossary" title="Glossary"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M6 8h12M6 12h9M6 16h11"/></svg></a><a href="../maieutic_en.pdf" aria-label="PDF" title="PDF"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M7 4.5h7.2L18 8.2V19.5H7z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M14 4.6V8.2H17.8"/></svg></a><a href="history.html" aria-current="page" aria-label="Version history" title="Version history"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 5.5v13"/><circle cx="12" cy="7.2" r="1.35" fill="currentColor"/><circle cx="12" cy="12" r="1.35" fill="currentColor"/><circle cx="12" cy="16.8" r="1.35" fill="currentColor"/></svg></a></nav><a class="site-version" href="#v0-1-13">v0.1.13</a></footer>
+<footer class="colophon foot-icons"><nav class="icons" aria-label="Read"><a href="../en/" aria-label="Home" title="Home"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 22 L12 10 L18 18 L28 6"/><circle cx="12" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="28" cy="6" r="1.4" fill="currentColor" stroke="none"/></g></svg></a><a href="../maieutic.html" aria-label="Scripture" title="Scripture"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4.5 5.2c2-.7 3.8-.3 5.5.7 1.7-1 3.5-1.4 5.5-.7V18c-2-.7-3.8-.3-5.5.7-1.7-1-3.5-1.4-5.5-.7z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M10 6.1V18.6"/></svg></a><a href="../en/glossary.html" aria-label="Glossary" title="Glossary"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M6 8h12M6 12h9M6 16h11"/></svg></a><a href="../maieutic_en.pdf" aria-label="PDF" title="PDF"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M7 4.5h7.2L18 8.2V19.5H7z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M14 4.6V8.2H17.8"/></svg></a><a href="history.html" aria-current="page" aria-label="Version history" title="Version history"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 5.5v13"/><circle cx="12" cy="7.2" r="1.35" fill="currentColor"/><circle cx="12" cy="12" r="1.35" fill="currentColor"/><circle cx="12" cy="16.8" r="1.35" fill="currentColor"/></svg></a></nav><a class="site-version" href="#v0-1-14">v0.1.14</a></footer>
 <script src="../assets/chrome.js"></script>
 </body>
 </html>

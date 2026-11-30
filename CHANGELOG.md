@@ -4,6 +4,19 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.14] — 2026-12-01 — Scripture reader progress, collapsible contents, and chapter navigation / 经文阅读器进度条、可折叠目录与章节导航
+
+Add reading progress, collapsible volume contents, chapter-to-chapter navigation, and verse permalink copy to both English and Chinese scripture editions.
+
+为中英文经文版共享阅读框架加入阅读进度条、可折叠分卷目录、章节前后导航与经节锚点复制。
+
+- Add a hairline reading progress indicator, collapsible volume rail (plus mobile contents drawer), previous/outline/next chapter navigation, and § verse permalink copy across both maieutic.html and maieutic_zh.html.
+  在共享的阅读脚本与样式中为英文与中文经文页添加顶部细线阅读进度条、可折叠分卷目录及移动端抽屉、章末上一章/纲目/下一章导航，以及 § 经节锚点链接复制。
+
+### On main
+
+_No commit on main is newer than the previous version yet._
+
 ## [0.1.13] — 2026-11-30 — Complete English glossary / 完整英文术语表
 
 Provide an English glossary with all 78 terms and English scripture references.
