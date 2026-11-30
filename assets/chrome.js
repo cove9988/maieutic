@@ -19,8 +19,10 @@
     }
     var night = theme === "night";
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      var toDay = btn.getAttribute("data-label-day") || "Switch to day";
+      var toNight = btn.getAttribute("data-label-night") || "Switch to night";
       btn.setAttribute("aria-pressed", night ? "true" : "false");
-      btn.setAttribute("aria-label", night ? "Switch to day" : "Switch to night");
+      btn.setAttribute("aria-label", night ? toDay : toNight);
     });
     document.dispatchEvent(new CustomEvent("themechange", { detail: theme }));
   }

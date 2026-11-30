@@ -1,0 +1,29 @@
+{
+  "fallback": "en",
+  "languages": [
+    {
+      "id": "zh",
+      "htmlLang": "zh-Hans",
+      "hrefLang": "zh-Hans",
+      "dir": "ltr",
+      "label": "中文",
+      "scripture": "maieutic_zh.html",
+      "glossary": "glossary.html",
+      "pdf": "maieutic.pdf",
+      "history": "zh/history.html",
+      "home": "zh/"
+    },
+    {
+      "id": "en",
+      "htmlLang": "en",
+      "hrefLang": "en",
+      "dir": "ltr",
+      "label": "en",
+      "scripture": "maieutic.html",
+      "glossary": "glossary.html",
+      "pdf": "maieutic_en.pdf",
+      "history": "en/history.html",
+      "home": "en/"
+    }
+  ]
+}

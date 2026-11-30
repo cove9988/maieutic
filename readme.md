@@ -2,9 +2,9 @@
 
 If machines learn from our words, our voices, what we see, what we know, and what we notice, who gets to say yes, say no, or change their mind? Maieutic is a multilingual faith text that asks what people owe one another as they build systems that learn from human experience. One distinction runs throughout: sharing a story is not consent to train on it.
 
-**Read:** [English](./maieutic.html) · [中文](./maieutic_zh.html) · [Multilingual glossary](./glossary.html) · [Version history](./history.html) · [English PDF](./maieutic_en.pdf) · [Chinese PDF](./maieutic.pdf)
+**Read:** [English](./en/) · [中文](./zh/) · [Glossary](./glossary.html) · [Version history](./history.html)
 
-To read offline, clone or download the repository and open either HTML edition in a browser. No build or dependencies. Both editions use the same verse anchors, so `#volume-5-chapter-2-v8` points to the same passage in each. A verse anchor on the site root opens the English edition at that passage.
+To read offline, clone or download the repository and open `index.html` in a browser. No build or dependencies. The root follows the browser’s language list and opens that homepage. If none of the published languages match, or scripts are off, the root stays a chooser. A verse anchor on the root opens that language’s scripture; if the browser language is not published yet, it opens the English scripture. Both editions use the same verse anchors, so `#volume-5-chapter-2-v8` is the same passage in each.
 
 **On the web:** Two hosts serve the files on `main`. There is no build.
 
@@ -56,6 +56,25 @@ Tag `v0.1.2` on the merge commit of this history.
 If the new commit was not yet in the tree, the action commits `Refresh version history [skip ci]` and pushes it. That commit is omitted from the tree the next time, so the action does not keep committing. Pull afterwards. The release tag stays on the merge commit.
 
 The tree links to GitHub because `repositoryPublic` is `true`. If the repository is made private, set that to `false` and run the script again. Commits then render as text, with no links.
+
+## Languages
+
+The homepages are one layout and a file of words per language. Published now: `en` and `zh`. [`languages.json`](./languages.json) is the list. Each entry has `id`, `htmlLang`, `hrefLang`, `dir` (`ltr` or `rtl`), `label`, and the paths of that language’s scripture, glossary, PDF, and history.
+
+`label` is the whole language switch. Latin-script languages use a short lowercase code (`en`, and later `fr`, `de`). Languages written in another script use a short name in that script (`中文`, and later `日本語`, `한국어`, `العربية`, `Русский`). Cyrillic is not Latin, so Russian keeps `Русский` rather than `ru`.
+
+`dir` is set on the `<html>` element. The homepage and the history chrome use logical properties (`padding-inline`, `inset-inline`), so an `rtl` language does not need a new design.
+
+The font stack names Latin, Cyrillic (`Noto Serif`, `Liberation Serif`, `Times New Roman`), Chinese (`Songti SC`, `Noto Serif CJK SC`, `Source Han Serif SC`), and Arabic (`Noto Naskh Arabic`). The `lang` attribute lets the browser pick a face it has. No font is downloaded.
+
+### Add a language
+
+1. Add `content/home/<id>.json` with the same keys as `content/home/en.json`. Keep the words short. The pictures stay; the names are for screen readers and the little dates.
+2. Add one object to `languages` in `languages.json`. Point `scripture`, `glossary`, `pdf`, `history`, and `home` at the files for that language. Set `dir`.
+3. Run `node scripts/build-history.mjs`. It writes `<id>/index.html`, `<id>/history.html`, and the root chooser. The switcher picks up the new label by itself.
+4. The scripture file is a separate piece of work. Until it exists, the homepage icon will point at a missing page.
+
+The same steps are in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 

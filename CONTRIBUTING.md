@@ -48,6 +48,21 @@ On merge, the history action tags `vX.Y.Z` on that commit and rebuilds the publi
 
 A commit whose subject starts with `Refresh version history` is the action’s own follow-up. It is left out of the tree so the action does not commit forever.
 
+## Add a language
+
+The homepages share one layout. A new language does not need a redesign.
+
+1. Copy `content/home/en.json` to `content/home/<id>.json` and translate the short strings. Leave the pictures. The names are for screen readers; the dates stay visible and short.
+2. Add one object to `languages` in `languages.json`.
+   - `id`: a short code, `ja`, `ko`, `fr`, `de`, `ru`, `ar`.
+   - `label`: what the switcher shows. Latin-script languages use a lowercase code (`en`, `fr`, `de`). Any other script uses a short name in that script (`中文`, `日本語`, `한국어`, `العربية`, `Русский`). Russian is Cyrillic, so the label is `Русский`, not `ru`.
+   - `dir`: `ltr`, or `rtl` for Arabic and other right-to-left languages. The homepage and the history chrome already use logical CSS properties.
+   - `htmlLang`, `hrefLang`, and the paths `scripture`, `glossary`, `pdf`, `history`, `home`.
+3. Run `node scripts/build-history.mjs`. It writes `<id>/index.html`, `<id>/history.html`, and rebuilds the root chooser. The switcher lists the new label on its own.
+4. The scripture itself is separate. Until that file exists, its icon points nowhere useful.
+
+The font stack already names faces for Latin, Cyrillic, Chinese, and Arabic. Nothing is downloaded; `lang` lets the browser choose a face it has.
+
 ## 参与
 
 用经节锚点开一个问题，或用拉取请求提议措辞和翻译。技术上的事，先看 [公账提案](./TODO.md)。
@@ -97,3 +112,18 @@ Owner-Bump: major
 合并之后，history 这个动作会在那次提交上打 `vX.Y.Z` 标签，并重建公开的页面，让合并提交出现在树里。不用自己打标签。若动作推不上去，标签命令写在 [readme](./readme.md#versions)。
 
 主题以 `Refresh version history` 开头的提交，是这个动作自己补上的。它不写入树里，动作就不会一直提交下去。
+
+## 加一种语言
+
+首页共用一套版面。新的语言不必重做设计。
+
+1. 把 `content/home/en.json` 复制为 `content/home/<id>.json`，译那些短句。图画不动。名字给读屏用；日期仍显示，并且很短。
+2. 在 `languages.json` 的 `languages` 里加一个对象。
+   - `id`：短代码，如 `ja`、`ko`、`fr`、`de`、`ru`、`ar`。
+   - `label`：切换器上的字。拉丁字母的语言用小写代码（`en`、`fr`、`de`）。别的文字用自己的短名字（`中文`、`日本語`、`한국어`、`العربية`、`Русский`）。俄文是西里尔字母，所以写 `Русский`，不写 `ru`。
+   - `dir`：`ltr`；阿拉伯文等从右向左的语言写 `rtl`。首页和版本沿革的栏已经用了逻辑方向的 CSS。
+   - `htmlLang`、`hrefLang`，以及 `scripture`、`glossary`、`pdf`、`history`、`home` 的路径。
+3. 运行 `node scripts/build-history.mjs`。它写出 `<id>/index.html`、`<id>/history.html`，并重建根目录的选择页。切换器自己带上新标签。
+4. 经文本身是另一件事。在那份文件还没有的时候，图标会指向一个还不存在的页面。
+
+字体栈里已经写了拉丁、西里尔、中文和阿拉伯文的字体名。不下载字体；`lang` 让浏览器选用它已有的字形。

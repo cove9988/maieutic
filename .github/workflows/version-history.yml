@@ -43,10 +43,11 @@ jobs:
 
       - name: Commit the tree log when a new commit landed
         run: |
-          if git diff --quiet -- CHANGELOG.md history.html assets/history.json VERSION index.html maieutic.html maieutic_zh.html glossary.html credits.html; then
+          files=$(node -e 'const ids=require("./languages.json").languages.map(function(lang){return lang.id}); console.log(["CHANGELOG.md","history.html","assets/history.json","VERSION","index.html"].concat(ids).concat(["maieutic.html","maieutic_zh.html","glossary.html","credits.html"]).join(" "))')
+          git add -- $files
+          if git diff --cached --quiet; then
             echo "Version history is already current."
             exit 0
           fi
-          git add -- CHANGELOG.md history.html assets/history.json VERSION index.html maieutic.html maieutic_zh.html glossary.html credits.html
           git commit -m "Refresh version history [skip ci]"
           git push

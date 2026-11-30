@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="g-euclid" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <path d="M18 42 L32 16 L46 42 Z" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <path d="M32 16 V42" fill="none" stroke="currentColor" stroke-width="1"/>
+  </symbol>
+  <symbol id="g-jabr" viewBox="0 0 64 64">
+    <rect x="12" y="12" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <rect x="12" y="12" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <path d="M28 12 V52 M12 28 H52" fill="none" stroke="currentColor" stroke-width="1"/>
+  </symbol>
+  <symbol id="g-binary" viewBox="0 0 64 64">
+    <text x="14" y="40" fill="currentColor" font-family="Georgia, serif" font-size="26">01</text>
+  </symbol>
+  <symbol id="g-gears" viewBox="0 0 64 64">
+    <circle cx="24" cy="28" r="10" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <circle cx="40" cy="38" r="8" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <circle cx="24" cy="28" r="2.5" fill="currentColor"/>
+    <circle cx="40" cy="38" r="2" fill="currentColor"/>
+    <path d="M24 16 v4 M24 36 v4 M12 28 h4 M32 28 h4 M40 28 v3 M40 45 v3 M32 38 h3 M45 38 h3" fill="none" stroke="currentColor" stroke-width="1.25"/>
+  </symbol>
+  <symbol id="g-card" viewBox="0 0 64 64">
+    <rect x="16" y="12" width="32" height="40" rx="1" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <circle cx="26" cy="24" r="1.6" fill="currentColor"/>
+    <circle cx="34" cy="24" r="1.6" fill="currentColor"/>
+    <circle cx="42" cy="24" r="1.6" fill="currentColor"/>
+    <circle cx="26" cy="32" r="1.6" fill="currentColor"/>
+    <circle cx="34" cy="32" r="1.6" fill="currentColor"/>
+    <circle cx="42" cy="40" r="1.6" fill="currentColor"/>
+    <circle cx="26" cy="40" r="1.6" fill="currentColor"/>
+  </symbol>
+  <symbol id="g-bool" viewBox="0 0 64 64">
+    <circle cx="26" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <circle cx="38" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="1.25"/>
+  </symbol>
+  <symbol id="g-tape" viewBox="0 0 64 64">
+    <path d="M8 32 H56" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <path d="M14 24 v16 M24 24 v16 M34 24 v16 M44 24 v16 M54 24 v16" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <path d="M29 18 L34 24 L39 18" fill="none" stroke="currentColor" stroke-width="1.25"/>
+  </symbol>
+  <symbol id="g-mind" viewBox="0 0 64 64">
+    <rect x="14" y="18" width="36" height="28" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <path d="M22 32 h6 M36 32 h6 M28 26 v12" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <circle cx="32" cy="32" r="2" fill="currentColor"/>
+  </symbol>
+  <symbol id="g-table" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <circle cx="24" cy="28" r="2" fill="currentColor"/>
+    <circle cx="36" cy="26" r="2" fill="currentColor"/>
+    <circle cx="40" cy="36" r="2" fill="currentColor"/>
+    <circle cx="28" cy="38" r="2" fill="currentColor"/>
+  </symbol>
+  <symbol id="g-net" viewBox="0 0 64 64">
+    <path d="M14 18 L32 32 L14 46 M50 18 L32 32 L50 46 M32 14 V32 V50" fill="none" stroke="currentColor" stroke-width="1.15"/>
+    <circle cx="14" cy="18" r="2.2" fill="currentColor"/>
+    <circle cx="14" cy="46" r="2.2" fill="currentColor"/>
+    <circle cx="32" cy="32" r="2.4" fill="currentColor"/>
+    <circle cx="50" cy="18" r="2.2" fill="currentColor"/>
+    <circle cx="50" cy="46" r="2.2" fill="currentColor"/>
+  </symbol>
+  <symbol id="g-grid" viewBox="0 0 64 64">
+    <rect x="14" y="14" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <path d="M26 14 v36 M38 14 v36 M14 26 h36 M14 38 h36" fill="none" stroke="currentColor" stroke-width="1"/>
+  </symbol>
+  <symbol id="g-go" viewBox="0 0 64 64">
+    <rect x="14" y="14" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <path d="M23 14 v36 M32 14 v36 M41 14 v36 M14 23 h36 M14 32 h36 M14 41 h36" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle cx="32" cy="32" r="3" fill="currentColor"/>
+    <circle cx="23" cy="23" r="3" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <circle cx="41" cy="23" r="3" fill="currentColor"/>
+  </symbol>
+  <symbol id="g-attn" viewBox="0 0 64 64">
+    <circle cx="16" cy="32" r="3" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <circle cx="32" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <circle cx="32" cy="46" r="3" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    <circle cx="48" cy="32" r="3" fill="currentColor"/>
+    <path d="M19 32 C28 32 28 18 32 18 M19 32 C28 32 28 46 32 46 M35 20 C42 24 44 28 48 32 M35 44 C42 40 44 36 48 32" fill="none" stroke="currentColor" stroke-width="1.15"/>
+  </symbol>
+  <symbol id="g-lines" viewBox="0 0 64 64">
+    <path d="M14 22 H46 M14 32 H40 M14 42 H50" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
