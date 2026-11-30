@@ -15,7 +15,7 @@ Group the language dropdown and theme control at the top right of both homepages
 
 ### On main
 
-_No commit on main is newer than the previous version yet._
+- 2026-11-30 [`017ed26`](https://github.com/cove9988/maieutic/commit/017ed266f32f76b19c7bb3725e7126c1b3a711d6) v0.1.8: Move language menu to the top right
 
 ## [0.1.7] — 2026-11-30 — Chinese license and credits / 中文许可与署名页面
 
