@@ -4,6 +4,19 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.9] — 2026-11-30 — Sharing beside reading links / 分享按钮与阅读入口同行
+
+Move sharing and copy controls to the right of the reading navigation.
+
+将分享与复制按钮移至阅读导航同一行的右侧。
+
+- Align both controls to the right in English and Chinese, with wrapping on narrow screens.
+  中英文页面的两个按钮均靠右排列，窄屏可自动换行。
+
+### On main
+
+- 2026-11-30 [`446fd03`](https://github.com/cove9988/maieutic/commit/446fd03258abd96f5918b491dc4380a853b08d99) v0.1.9: Align sharing controls beside reading navigation
+
 ## [0.1.8] — 2026-11-30 — Language menu at the top right / 语言菜单移至右上角
 
 Group the language dropdown and theme control at the top right of both homepages.

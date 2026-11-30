@@ -273,8 +273,10 @@ ${STILL}
 <div class="hero" id="read">
 <h1>${esc(copy.title)}</h1>
 <p class="lede">${esc(copy.lede).replace(/\n/g, "<br>")}</p>
+<div class="reading-toolbar">
 ${icons}
 <div class="spread-actions">${shareControls(copy)}</div>
+</div>
 </div>
 </div>
 ${sprites}
