@@ -20,14 +20,14 @@
           "zh": "中英文页面的两个按钮均靠右排列，窄屏可自动换行。"
         }
       ],
-      "through": "446fd03258abd96f5918b491dc4380a853b08d99",
+      "through": "8823d64551916d8ca0cb562a1b24aa5da388dce1",
       "pr": null,
       "commits": [
         {
-          "sha": "446fd03258abd96f5918b491dc4380a853b08d99",
-          "short": "446fd03",
+          "sha": "8823d64551916d8ca0cb562a1b24aa5da388dce1",
+          "short": "8823d64",
           "date": "2026-11-30",
-          "subject": "v0.1.9: Align sharing controls beside reading navigation"
+          "subject": "v0.1.9: Right-align sharing beside reading navigation (#15)"
         }
       ],
       "prCommits": []

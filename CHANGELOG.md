@@ -15,7 +15,7 @@ Move sharing and copy controls to the right of the reading navigation.
 
 ### On main
 
-- 2026-11-30 [`446fd03`](https://github.com/cove9988/maieutic/commit/446fd03258abd96f5918b491dc4380a853b08d99) v0.1.9: Align sharing controls beside reading navigation
+- 2026-11-30 [`8823d64`](https://github.com/cove9988/maieutic/commit/8823d64551916d8ca0cb562a1b24aa5da388dce1) v0.1.9: Right-align sharing beside reading navigation (#15)
 
 ## [0.1.8] — 2026-11-30 — Language menu at the top right / 语言菜单移至右上角
 
