@@ -15,7 +15,7 @@ Place language and theme controls at the right of the announcement banner.
 
 ### On main
 
-_No commit on main is newer than the previous version yet._
+- 2026-11-30 [`012c276`](https://github.com/cove9988/maieutic/commit/012c2760db11eaedd326458348b526a444761d67) v0.1.10: Place language controls beside the announcement banner
 
 ## [0.1.9] — 2026-11-30 — Sharing beside reading links / 分享按钮与阅读入口同行
 

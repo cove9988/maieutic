@@ -20,9 +20,16 @@
           "zh": "首页使用共用顶栏；公告关闭或不可用时，语言和日夜按钮仍可使用。"
         }
       ],
-      "through": "0e6524c7d40d9d41ebea7658200f0be5bb1549fc",
+      "through": "012c2760db11eaedd326458348b526a444761d67",
       "pr": null,
-      "commits": [],
+      "commits": [
+        {
+          "sha": "012c2760db11eaedd326458348b526a444761d67",
+          "short": "012c276",
+          "date": "2026-11-30",
+          "subject": "v0.1.10: Place language controls beside the announcement banner"
+        }
+      ],
       "prCommits": []
     },
     {
