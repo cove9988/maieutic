@@ -24,14 +24,14 @@
           "zh": "保留英文入口，新页面版本号随发布同步。"
         }
       ],
-      "through": "cce56d622b72e66e375a538b631c33acad8970bb",
+      "through": "f4b1bff215e8355ddd30ab91063757f020f10275",
       "pr": null,
       "commits": [
         {
-          "sha": "cce56d622b72e66e375a538b631c33acad8970bb",
-          "short": "cce56d6",
+          "sha": "f4b1bff215e8355ddd30ab91063757f020f10275",
+          "short": "f4b1bff",
           "date": "2026-11-30",
-          "subject": "v0.1.7: Localize Chinese license and credits destinations"
+          "subject": "v0.1.7: Add Chinese license and credits pages (#12)"
         }
       ],
       "prCommits": []

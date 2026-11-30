@@ -18,7 +18,7 @@ Chinese footer links now open localized license and credits pages.
 
 ### On main
 
-- 2026-11-30 [`cce56d6`](https://github.com/cove9988/maieutic/commit/cce56d622b72e66e375a538b631c33acad8970bb) v0.1.7: Localize Chinese license and credits destinations
+- 2026-11-30 [`f4b1bff`](https://github.com/cove9988/maieutic/commit/f4b1bff215e8355ddd30ab91063757f020f10275) v0.1.7: Add Chinese license and credits pages (#12)
 
 ## [0.1.6] — 2026-11-30 — Icons with reading labels / 阅读入口配上图标
 
