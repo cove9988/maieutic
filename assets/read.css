@@ -625,62 +625,44 @@ html[lang="zh-CN"] .verse { font-size: 1.155rem; line-height: 1.95; }
 }
 
 .chapter-nav {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: start;
-  gap: .8rem 1rem;
-  margin: 2rem 0 .4rem;
-  padding: 1rem 0 .2rem;
-  border-top: 1px solid var(--line);
-  font-family: var(--sans);
-  font-size: .88rem;
-  line-height: 1.4;
+  grid-template-columns: auto 1fr auto 1fr auto;
+  align-items: center;
+  margin: 2.2rem 0 .6rem;
 }
+.chapter-nav::before,
+.chapter-nav::after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+}
+.chapter-nav::before { grid-column: 2; grid-row: 1; }
+.chapter-nav::after { grid-column: 4; grid-row: 1; }
 .chapter-nav a {
-  text-decoration: none;
-  color: var(--ink-soft);
-}
-.chapter-nav a:hover { color: var(--brass); }
-.ch-prev,
-.ch-next {
-  display: flex;
-  flex-direction: column;
-  gap: .15rem;
-  min-width: 0;
-}
-.ch-next {
-  text-align: end;
-  align-items: flex-end;
-}
-.ch-dir {
-  font-size: .76rem;
-  letter-spacing: .04em;
-  color: var(--brass);
-}
-.ch-title {
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
-.ch-prev:hover .ch-title,
-.ch-next:hover .ch-title { color: var(--brass); }
-.ch-outline {
-  align-self: center;
-  white-space: nowrap;
-  font-size: .82rem;
-  padding: .25rem .55rem;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--brass);
+  text-decoration: none;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+.chapter-nav .ch-prev { grid-column: 1; }
+.chapter-nav .ch-outline { grid-column: 3; }
+.chapter-nav .ch-next { grid-column: 5; }
+.chapter-nav a:hover,
+.chapter-nav a:focus-visible {
+  color: var(--ink);
+  border-color: var(--brass);
+  background: var(--paper-2);
 }
 @media (max-width: 44rem) {
   .toc-drawer-btn { width: 2rem; height: 2rem; }
-  .chapter-nav {
-    grid-template-columns: 1fr 1fr;
-  }
-  .ch-outline {
-    grid-column: 1 / -1;
-    justify-self: center;
-    order: 3;
-  }
 }
 
 [data-theme="night"] body {

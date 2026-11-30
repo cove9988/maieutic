@@ -257,10 +257,16 @@
     var preface = document.getElementById("preface");
     var appendix = document.getElementById("appendix");
 
-    function navEntry(target, currentVol, dirLabel) {
+    var navIcons = {
+      prev: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+      outline: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="5.5" cy="7" r="1" fill="currentColor"/><circle cx="5.5" cy="12" r="1" fill="currentColor"/><circle cx="5.5" cy="17" r="1" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M9.5 7h9.5M9.5 12h9.5M9.5 17h9.5"/></svg>',
+      next: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    };
+
+    function navEntry(target, currentVol, dir) {
       if (!target) return null;
-      if (target === preface) return { href: "#preface", dir: dirLabel, vol: "", title: ui.preface };
-      if (target === appendix) return { href: "#appendix", dir: dirLabel, vol: "", title: ui.appendix };
+      if (target === preface) return { href: "#preface", dir: dir, vol: "", title: ui.preface };
+      if (target === appendix) return { href: "#appendix", dir: dir, vol: "", title: ui.appendix };
       var h3 = target.querySelector("h3");
       var targetVol = target.parentElement;
       var volText = "";
@@ -270,7 +276,7 @@
       }
       return {
         href: "#" + target.id,
-        dir: dirLabel,
+        dir: dir,
         vol: volText,
         title: h3 ? h3.textContent.replace(/\s+/g, " ").trim() : target.id
       };
@@ -280,14 +286,10 @@
       var a = document.createElement("a");
       a.className = cls;
       a.href = info.href;
-      var dir = document.createElement("span");
-      dir.className = "ch-dir";
-      dir.textContent = info.dir;
-      var title = document.createElement("span");
-      title.className = "ch-title";
-      title.textContent = (info.vol ? info.vol + " · " : "") + info.title;
-      a.appendChild(dir);
-      a.appendChild(title);
+      var label = (info.dir === "prev" ? ui.prev : ui.next) + (isZh ? "：" : ": ") + (info.vol ? info.vol + " · " : "") + info.title;
+      a.setAttribute("aria-label", label);
+      a.title = label;
+      a.innerHTML = navIcons[info.dir];
       return a;
     }
 
@@ -298,8 +300,8 @@
       nav.className = "chapter-nav";
       nav.setAttribute("aria-label", ui.chapterNav);
 
-      var prevInfo = navEntry(idx > 0 ? chapters[idx - 1] : preface, vol, "← " + ui.prev);
-      var nextInfo = navEntry(idx < chapters.length - 1 ? chapters[idx + 1] : appendix, vol, ui.next + " →");
+      var prevInfo = navEntry(idx > 0 ? chapters[idx - 1] : preface, vol, "prev");
+      var nextInfo = navEntry(idx < chapters.length - 1 ? chapters[idx + 1] : appendix, vol, "next");
 
       if (prevInfo) nav.appendChild(buildNavLink("ch-prev", prevInfo));
       else nav.appendChild(document.createElement("span"));
@@ -308,8 +310,12 @@
         var outlineLink = document.createElement("a");
         outlineLink.className = "ch-outline";
         outlineLink.href = "#outline-" + volNum;
-        outlineLink.textContent = ui.outline;
+        outlineLink.setAttribute("aria-label", ui.outline);
+        outlineLink.title = ui.outline;
+        outlineLink.innerHTML = navIcons.outline;
         nav.appendChild(outlineLink);
+      } else {
+        nav.appendChild(document.createElement("span"));
       }
 
       if (nextInfo) nav.appendChild(buildNavLink("ch-next", nextInfo));
