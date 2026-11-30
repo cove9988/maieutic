@@ -20,20 +20,14 @@
           "zh": "在共享的阅读脚本与样式中为英文与中文经文页添加顶部细线阅读进度条、可折叠分卷目录及移动端抽屉、章末上一章/纲目/下一章导航，以及 § 经节锚点链接复制。"
         }
       ],
-      "through": "6100bea621762b35e067184dc5ae7a29d47fcd97",
+      "through": "5b3a52940b13c66a061e86935b86f2989f91dedd",
       "pr": null,
       "commits": [
         {
-          "sha": "6100bea621762b35e067184dc5ae7a29d47fcd97",
-          "short": "6100bea",
+          "sha": "5b3a52940b13c66a061e86935b86f2989f91dedd",
+          "short": "5b3a529",
           "date": "2026-12-01",
-          "subject": "Use icon-only chapter nav on split line"
-        },
-        {
-          "sha": "266b7fce6fdd0924d03c6657afcdbed9fd0ac6f0",
-          "short": "266b7fc",
-          "date": "2026-12-01",
-          "subject": "v0.1.14: Enhance scripture reader navigation for English and Chinese"
+          "subject": "v0.1.14: Enhance scripture reader navigation for English and Chinese (#20)"
         }
       ],
       "prCommits": []
