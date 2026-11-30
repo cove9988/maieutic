@@ -1,0 +1,23 @@
+.announcement {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: .35rem 1rem; padding: .65rem 1rem; border-bottom: 1px solid var(--line);
+  background: var(--paper-2); color: var(--ink); font-family: var(--sans); font-size: .85rem;
+}
+body:not(.scripture) .announcement { padding-right: 4.5rem; }
+.announcement-message { margin: 0; max-width: 40rem; font-weight: 600; }
+.announcement-actions, .announcement-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.announcement a, .announcement button { color: inherit; font: inherit; }
+.announcement-actions a { font-weight: 700; text-underline-offset: 3px; }
+.announcement button { background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: .4rem .65rem; cursor: pointer; min-height: 36px; }
+.announcement-controls button { min-width: 36px; font-size: 1.15rem; }
+.announcement-count { white-space: nowrap; color: var(--ink-soft); font-size: .75rem; }
+.announcement :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.announcement-status { width: 100%; margin: 0; text-align: center; }
+.announcement-status:empty, .announcement [hidden] { display: none; }
+.announcement input { font: inherit; max-width: 100%; padding: .4rem; }
+@media (max-width: 640px) {
+  .announcement { justify-content: flex-start; }
+  .announcement-message { flex-basis: 100%; }
+  .announcement-actions { gap: .5rem; }
+}
+@media print { .announcement { display: none !important; } }
