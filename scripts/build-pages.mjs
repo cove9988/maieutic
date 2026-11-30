@@ -35,7 +35,7 @@ export function loadLanguages() {
     const copyPath = path.join(root, "content/home", lang.id + ".json");
     if (!fs.existsSync(copyPath)) throw new Error("missing content/home/" + lang.id + ".json");
     lang.copy = JSON.parse(fs.readFileSync(copyPath, "utf8"));
-    for (const key of ["title", "lede", "skip", "navLabel", "langsLabel", "themeDay", "themeNight", "home", "scripture", "glossary", "pdf", "history", "credits", "license", "share", "copyLink", "copyPrompt", "marksLabel", "drawingsLabel", "marksNote", "drawingsNote"]) {
+    for (const key of ["title", "lede", "skip", "navLabel", "langsLabel", "themeDay", "themeNight", "home", "scripture", "glossary", "pdf", "history", "credits", "license", "share", "copyLink", "copyPrompt", "marksLabel", "drawingsLabel", "marksNote", "drawingsNote", "relatedReading"]) {
       if (typeof lang.copy[key] !== "string" || !lang.copy[key].trim()) throw new Error(lang.id + " copy needs " + key);
     }
     if (!Array.isArray(lang.copy.marks) || lang.copy.marks.length === 0) throw new Error(lang.id + " copy needs marks");
@@ -168,24 +168,47 @@ function themeHead(copy, scripture) {
 
 const STILL = `<svg class="still" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M80 120 L160 180 L120 260 L220 240 L300 140"/><path d="M420 90 L500 160 L470 250 L580 220"/><path d="M640 180 L700 120 L740 200"/><path d="M180 400 L260 360 L340 430 L300 500"/><path d="M520 380 L600 420 L560 500 L680 470"/></g><g fill="currentColor"><circle cx="80" cy="120" r="2.2"/><circle cx="160" cy="180" r="1.6"/><circle cx="120" cy="260" r="1.8"/><circle cx="220" cy="240" r="1.4"/><circle cx="300" cy="140" r="2"/><circle cx="420" cy="90" r="1.7"/><circle cx="500" cy="160" r="2.1"/><circle cx="470" cy="250" r="1.5"/><circle cx="580" cy="220" r="1.8"/><circle cx="640" cy="180" r="1.6"/><circle cx="700" cy="120" r="2"/><circle cx="740" cy="200" r="1.4"/><circle cx="180" cy="400" r="1.8"/><circle cx="260" cy="360" r="1.5"/><circle cx="340" cy="430" r="2"/><circle cx="300" cy="500" r="1.6"/><circle cx="520" cy="380" r="1.7"/><circle cx="600" cy="420" r="2.2"/><circle cx="560" cy="500" r="1.4"/><circle cx="680" cy="470" r="1.8"/></g></svg>`;
 
-function marksHtml(copy, prefix) {
-  const items = copy.marks.map((mark) => {
+// One mapping for both editions. Chapter names come from the destination text.
+function scriptureLinks(lang) {
+  const mapping = JSON.parse(fs.readFileSync(path.join(root, "content/home/scripture-links.json"), "utf8"));
+  const scripture = fs.readFileSync(path.join(root, lang.scripture), "utf8");
+  function resolve(id) {
+    if (!/^volume-\d+-chapter-\d+$/.test(id)) throw new Error("Invalid scripture chapter: " + id);
+    const chapter = scripture.match(new RegExp('<section id="' + id + '"><h3>([^<]+)</h3>'));
+    const volumeId = id.split("-chapter-")[0];
+    const volume = scripture.match(new RegExp('<section id="' + volumeId + '"><h2>([^<]+)</h2>'));
+    if (!chapter || !volume) throw new Error(lang.id + " missing scripture destination " + id);
+    // Headings already contain HTML-escaped text from the scripture edition.
+    return { href: "../" + lang.scripture + "#" + id, title: volume[1] + " · " + chapter[1] };
+  }
+  if (mapping.marks.length !== lang.copy.marks.length || mapping.drawings.length !== lang.copy.drawings.length) {
+    throw new Error("Every timeline entry and drawing needs a scripture destination");
+  }
+  return { marks: mapping.marks.map(resolve), drawings: mapping.drawings.map(resolve) };
+}
+
+function relatedLink(copy, link) {
+  return '<a class="related-reading" href="' + esc(link.href) + '">' + esc(copy.relatedReading) + ': ' + link.title + ' <span aria-hidden="true">→</span></a>';
+}
+
+function marksHtml(copy, prefix, links) {
+  const items = copy.marks.map((mark, index) => {
     const name = esc(mark.name);
     const when = esc(mark.when);
     const visual = mark.plate
       ? '<img class="plate" src="' + esc(prefix + mark.plate) + '" width="480" height="480" alt="' + name + '">'
       : '<span class="glyph" role="img" aria-label="' + name + '" title="' + name + '"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#g-' + esc(mark.glyph) + '"/></svg></span>';
-    return '<li><div class="when">' + when + "</div>" + visual + "<div><h3>" + name + "</h3><p>" + esc(mark.description) + "</p></div></li>";
+    return '<li><div class="when">' + when + '</div><a class="timeline-image-link" href="' + esc(links[index].href) + '">' + visual + "</a><div><h3>" + name + "</h3><p>" + esc(mark.description) + "</p>" + relatedLink(copy, links[index]) + "</div></li>";
   }).join("\n");
   return '<section class="marks" aria-labelledby="marks-title"><h2 id="marks-title">' + esc(copy.marksLabel) + '</h2><p class="note">' + esc(copy.marksNote) + '</p><ol class="timeline">' + items + "</ol></section>";
 }
 
-function drawingsHtml(copy) {
+function drawingsHtml(copy, links) {
   const raw = fs.readFileSync(path.join(root, "templates/gallery.html"), "utf8");
   const figures = raw.split("<figure>").slice(1);
   const body = figures.map((figure, index) => {
     const svg = figure.slice(0, figure.indexOf("</svg>") + 6).replace('aria-hidden="true"', 'role="img" aria-label="' + esc(copy.drawings[index]) + '"');
-    return "<figure>" + svg + "<figcaption><strong>" + esc(copy.drawings[index]) + "</strong>" + esc(copy.drawingCaptions[index]) + "</figcaption></figure>";
+    return '<figure><a class="drawing-image-link" href="' + esc(links[index].href) + '">' + svg + '</a><figcaption><strong>' + esc(copy.drawings[index]) + "</strong>" + esc(copy.drawingCaptions[index]) + relatedLink(copy, links[index]) + "</figcaption></figure>";
   }).join("\n");
   return '<section class="drawings" aria-labelledby="drawings-title"><h2 id="drawings-title">' + esc(copy.drawingsLabel) + '</h2><p class="note">' + esc(copy.drawingsNote) + '</p><div class="gallery">' + body + "</div></section>";
 }
@@ -219,7 +242,7 @@ function shareControls(copy) {
 function homePage(lang, languages, version) {
   const copy = lang.copy;
   const prefix = "../";
-  copy._scripture = lang.scripture;
+  const reading = scriptureLinks(lang);
   const sprites = fs.readFileSync(path.join(root, "templates/sprites.svg"), "utf8");
   const icons = '<nav class="reading-links" aria-label="' + esc(copy.navLabel) + '">'
     + [[prefix + lang.scripture, copy.scripture], [prefix + lang.glossary, copy.glossary], [prefix + lang.pdf, copy.pdf], ["history.html", copy.history]]
@@ -256,8 +279,8 @@ ${icons}
 </div>
 ${sprites}
 <main>
-${marksHtml(copy, prefix)}
-${drawingsHtml(copy)}
+${marksHtml(copy, prefix, reading.marks)}
+${drawingsHtml(copy, reading.drawings)}
 </main>
 <footer class="foot">
 ${socialStrip()}

@@ -13,6 +13,28 @@
   },
   "versions": [
     {
+      "version": "0.1.5",
+      "date": "2026-11-30",
+      "name": {
+        "en": "Paths into the scripture",
+        "zh": "从首页走进经文"
+      },
+      "summary": {
+        "en": "Every timeline entry and illustration now leads to related scripture in the reader’s language.",
+        "zh": "每个时间线条目和插画都可连接到当前语言的相关经文章节。"
+      },
+      "changes": [
+        {
+          "en": "Add named chapter links to all 14 timeline entries and three drawings, with shared destinations and generated bilingual chapter names.",
+          "zh": "为 14 个时间线条目及三幅插画添加具名章节链接，两种语言共用映射，章节名称取自各自经文。"
+        },
+        {
+          "en": "Validate every destination during generation and distinguish thematic reading suggestions from historical accounts.",
+          "zh": "生成时验证所有目标章节，并说明时间线链接是主题延伸阅读。"
+        }
+      ]
+    },
+    {
       "version": "0.1.4",
       "date": "2026-11-30",
       "name": {
@@ -32,7 +54,8 @@
           "en": "Use a language dropdown and compact pause, play and copy icons in the five-second announcement banner.",
           "zh": "语言改用下拉切换；五秒轮播公告使用暂停、播放和复制图标。"
         }
-      ]
+      ],
+      "through": "da64712f17d3a5a58002f2c0cdb98a8a8a19dd88"
     },
     {
       "version": "0.1.3",

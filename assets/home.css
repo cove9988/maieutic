@@ -446,3 +446,10 @@ a.social-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px
 .language-menu summary { cursor: pointer; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 6px; }
 .language-menu .langs { position: absolute; z-index: 5; top: 100%; min-width: 9rem; padding: .5rem .75rem; background: var(--paper-2); border: 1px solid var(--line); border-radius: 6px; flex-direction: column; }
 @media (min-width: 800px) { .gallery { grid-template-columns: 1.1fr .9fr .9fr; align-items: stretch; } }
+
+.related-reading { display: block; width: fit-content; margin-top: .65rem; font-family: var(--sans); font-size: .85rem; color: var(--brass); text-underline-offset: .2em; }
+.drawing-image-link { display: block; border-radius: 2px; }
+.drawing-image-link:hover { background: color-mix(in srgb, var(--brass) 8%, transparent); }
+
+.timeline-image-link { display: block; position: relative; z-index: 1; width: fit-content; }
+.timeline-image-link:hover { outline: 1px solid var(--brass); outline-offset: 3px; }
