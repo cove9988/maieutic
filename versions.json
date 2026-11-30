@@ -13,6 +13,24 @@
   },
   "versions": [
     {
+      "version": "0.1.8",
+      "date": "2026-11-30",
+      "name": {
+        "en": "Language menu at the top right",
+        "zh": "语言菜单移至右上角"
+      },
+      "summary": {
+        "en": "Group the language dropdown and theme control at the top right of both homepages.",
+        "zh": "中英文首页的语言下拉菜单与日夜切换按钮在右上角并排显示。"
+      },
+      "changes": [
+        {
+          "en": "Right-align the header controls and anchor the language menu to its right edge.",
+          "zh": "页头控件靠右排列，下拉菜单沿右侧展开。"
+        }
+      ]
+    },
+    {
       "version": "0.1.7",
       "date": "2026-11-30",
       "name": {
@@ -32,7 +50,8 @@
           "en": "Keep English destinations and synchronize the new pages with the release version.",
           "zh": "保留英文入口，新页面版本号随发布同步。"
         }
-      ]
+      ],
+      "through": "a02c97be1a29b46d89df7f702e15e4796b7fcf6c"
     },
     {
       "version": "0.1.6",

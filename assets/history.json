@@ -1,8 +1,37 @@
 {
   "repository": "https://github.com/cove9988/maieutic",
   "repositoryPublic": true,
-  "current": "0.1.7",
+  "current": "0.1.8",
   "versions": [
+    {
+      "version": "0.1.8",
+      "date": "2026-11-30",
+      "name": {
+        "en": "Language menu at the top right",
+        "zh": "语言菜单移至右上角"
+      },
+      "summary": {
+        "en": "Group the language dropdown and theme control at the top right of both homepages.",
+        "zh": "中英文首页的语言下拉菜单与日夜切换按钮在右上角并排显示。"
+      },
+      "changes": [
+        {
+          "en": "Right-align the header controls and anchor the language menu to its right edge.",
+          "zh": "页头控件靠右排列，下拉菜单沿右侧展开。"
+        }
+      ],
+      "through": "017ed266f32f76b19c7bb3725e7126c1b3a711d6",
+      "pr": null,
+      "commits": [
+        {
+          "sha": "017ed266f32f76b19c7bb3725e7126c1b3a711d6",
+          "short": "017ed26",
+          "date": "2026-11-30",
+          "subject": "v0.1.8: Move language menu to the top right"
+        }
+      ],
+      "prCommits": []
+    },
     {
       "version": "0.1.7",
       "date": "2026-11-30",
@@ -24,7 +53,7 @@
           "zh": "保留英文入口，新页面版本号随发布同步。"
         }
       ],
-      "through": "f4b1bff215e8355ddd30ab91063757f020f10275",
+      "through": "a02c97be1a29b46d89df7f702e15e4796b7fcf6c",
       "pr": null,
       "commits": [
         {

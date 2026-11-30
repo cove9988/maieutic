@@ -110,7 +110,7 @@ a:hover { color: var(--brass); }
   top: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 1rem;
   padding: .85rem clamp(1rem, 4vw, 2rem);
 }
@@ -456,3 +456,5 @@ a.social-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px
 
 .reading-links a { display: inline-flex; align-items: center; gap: .35rem; }
 .reading-links svg { flex: none; width: 1.1em; height: 1.1em; }
+
+.language-menu .langs { inset-inline-end: 0; }
