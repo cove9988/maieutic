@@ -4,22 +4,18 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
-## [0.1.14] — 2026-11-30 — Social icons under the name / 站名下的社交图标
+## [0.1.14] — 2026-12-01 — Scripture reader progress, collapsible contents, and chapter navigation / 经文阅读器进度条、可折叠目录与章节导航
 
-A single row of monochrome social icons sits under the site name on every homepage.
+Add reading progress, collapsible volume contents, chapter-to-chapter navigation, and verse permalink copy to both English and Chinese scripture editions.
 
-每种语言的首页，站名下面都有一排单色社交图标。
+为中英文经文版共享阅读框架加入阅读进度条、可折叠分卷目录、章节前后导航与经节锚点复制。
 
-- Link X, YouTube, Instagram, Threads, Medium, Reddit, and Discord from content/social.json. The icons have no visible labels, follow day and night, and open in a new tab.
-  从 content/social.json 链接到 X、YouTube、Instagram、Threads、Medium、Reddit 和 Discord。图标没有可见文字，随昼夜变色，并在新标签页打开。
-
-- Add a media publishing playbook at docs/PUBLISHING.md, and an empty post log at docs/publishing-log.md. English leads, Chinese is a subtitle or a second line, and every post comes from a real passage.
-  增加媒体发布手册 docs/PUBLISHING.md，以及空白发布记录 docs/publishing-log.md。英文为主，中文只作副标题或第二行，内容都来自经文原文。
+- Add a hairline reading progress indicator, collapsible volume rail (plus mobile contents drawer), previous/outline/next chapter navigation, and § verse permalink copy across both maieutic.html and maieutic_zh.html.
+  在共享的阅读脚本与样式中为英文与中文经文页添加顶部细线阅读进度条、可折叠分卷目录及移动端抽屉、章末上一章/纲目/下一章导航，以及 § 经节锚点链接复制。
 
 ### On main
 
-- 2026-11-30 [`479f6e9`](https://github.com/cove9988/maieutic/commit/479f6e956d9bd639c90d00fee430ab4ec284a8d1) Record the scripture-only, English-first publishing rule.
-- 2026-11-30 [`ee9e108`](https://github.com/cove9988/maieutic/commit/ee9e10844b0a612bab93898f16e7247e4f70aa4d) Add a social icon row and a publishing playbook.
+- 2026-12-01 [`5b3a529`](https://github.com/cove9988/maieutic/commit/5b3a52940b13c66a061e86935b86f2989f91dedd) v0.1.14: Enhance scripture reader navigation for English and Chinese (#20)
 
 ## [0.1.13] — 2026-11-30 — Complete English glossary / 完整英文术语表
 
