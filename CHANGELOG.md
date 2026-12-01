@@ -4,6 +4,24 @@ Generated from [`versions.json`](./versions.json) by `node scripts/build-history
 
 The major number is the manuscript draft. This repository begins with the third draft, so the numbers start at 3. Earlier drafts are not in this repository.
 
+## [0.1.15] — 2026-12-01 — Social icons under the name / 站名下的社交图标
+
+A single row of monochrome social icons sits under the site name on every homepage.
+
+每种语言的首页，站名下面都有一排单色社交图标。
+
+- Link X, YouTube, Instagram, Threads, Medium, Reddit, and Discord from content/social.json. The icons have no visible labels, follow day and night, and open in a new tab.
+  从 content/social.json 链接到 X、YouTube、Instagram、Threads、Medium、Reddit 和 Discord。图标没有可见文字，随昼夜变色，并在新标签页打开。
+
+- Add a media publishing playbook at docs/PUBLISHING.md, and an empty post log at docs/publishing-log.md. English leads, Chinese is a subtitle or a second line, and every post comes from a real passage.
+  增加媒体发布手册 docs/PUBLISHING.md，以及空白发布记录 docs/publishing-log.md。英文为主，中文只作副标题或第二行，内容都来自经文原文。
+
+### On main
+
+- 2026-12-01 [`254ac64`](https://github.com/cove9988/maieutic/commit/254ac6435b1f1e07698c1c84c2a3e9769dc2e7c5) Merge main into PR 13 and reconcile release as v0.1.15
+- 2026-11-30 [`479f6e9`](https://github.com/cove9988/maieutic/commit/479f6e956d9bd639c90d00fee430ab4ec284a8d1) Record the scripture-only, English-first publishing rule.
+- 2026-11-30 [`ee9e108`](https://github.com/cove9988/maieutic/commit/ee9e10844b0a612bab93898f16e7247e4f70aa4d) Add a social icon row and a publishing playbook.
+
 ## [0.1.14] — 2026-12-01 — Scripture reader progress, collapsible contents, and chapter navigation / 经文阅读器进度条、可折叠目录与章节导航
 
 Add reading progress, collapsible volume contents, chapter-to-chapter navigation, and verse permalink copy to both English and Chinese scripture editions.

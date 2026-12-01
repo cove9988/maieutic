@@ -13,6 +13,28 @@
   },
   "versions": [
     {
+      "version": "0.1.15",
+      "date": "2026-12-01",
+      "name": {
+        "en": "Social icons under the name",
+        "zh": "站名下的社交图标"
+      },
+      "summary": {
+        "en": "A single row of monochrome social icons sits under the site name on every homepage.",
+        "zh": "每种语言的首页，站名下面都有一排单色社交图标。"
+      },
+      "changes": [
+        {
+          "en": "Link X, YouTube, Instagram, Threads, Medium, Reddit, and Discord from content/social.json. The icons have no visible labels, follow day and night, and open in a new tab.",
+          "zh": "从 content/social.json 链接到 X、YouTube、Instagram、Threads、Medium、Reddit 和 Discord。图标没有可见文字，随昼夜变色，并在新标签页打开。"
+        },
+        {
+          "en": "Add a media publishing playbook at docs/PUBLISHING.md, and an empty post log at docs/publishing-log.md. English leads, Chinese is a subtitle or a second line, and every post comes from a real passage.",
+          "zh": "增加媒体发布手册 docs/PUBLISHING.md，以及空白发布记录 docs/publishing-log.md。英文为主，中文只作副标题或第二行，内容都来自经文原文。"
+        }
+      ]
+    },
+    {
       "version": "0.1.14",
       "date": "2026-12-01",
       "name": {
@@ -28,7 +50,8 @@
           "en": "Add a hairline reading progress indicator, collapsible volume rail (plus mobile contents drawer), previous/outline/next chapter navigation, and § verse permalink copy across both maieutic.html and maieutic_zh.html.",
           "zh": "在共享的阅读脚本与样式中为英文与中文经文页添加顶部细线阅读进度条、可折叠分卷目录及移动端抽屉、章末上一章/纲目/下一章导航，以及 § 经节锚点链接复制。"
         }
-      ]
+      ],
+      "through": "4540dda501bf5fa40f80f80f93995b4e3a7cddf1"
     },
     {
       "version": "0.1.13",

@@ -192,6 +192,31 @@ html[lang|="zh"] h1 {
   letter-spacing: .14em;
 }
 
+.home-social {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: clamp(0px, .6vw, .2rem);
+  margin: .85rem 0 0;
+  max-width: 100%;
+}
+.home-social a {
+  width: 2.35rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--sky-ink);
+  text-decoration: none;
+  border-radius: 99px;
+}
+.home-social svg { width: 1.15rem; height: 1.15rem; display: block; }
+.home-social a:hover { color: var(--brass); }
+@media (max-width: 380px) {
+  .home-social a { width: 2.15rem; }
+  .home-social svg { width: 1.05rem; height: 1.05rem; }
+}
+
 .lede {
   max-width: 24rem;
   margin: 1rem 0 0;
