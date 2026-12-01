@@ -18,9 +18,7 @@ A single row of monochrome social icons sits under the site name on every homepa
 
 ### On main
 
-- 2026-12-01 [`254ac64`](https://github.com/cove9988/maieutic/commit/254ac6435b1f1e07698c1c84c2a3e9769dc2e7c5) Merge main into PR 13 and reconcile release as v0.1.15
-- 2026-11-30 [`479f6e9`](https://github.com/cove9988/maieutic/commit/479f6e956d9bd639c90d00fee430ab4ec284a8d1) Record the scripture-only, English-first publishing rule.
-- 2026-11-30 [`ee9e108`](https://github.com/cove9988/maieutic/commit/ee9e10844b0a612bab93898f16e7247e4f70aa4d) Add a social icon row and a publishing playbook.
+- 2026-12-01 [`0d57048`](https://github.com/cove9988/maieutic/commit/0d570485e354f48225be21ae7fa0366f1d06fcba) Merge pull request #13 from cove9988/cursor/home-social-icons-6883
 
 ## [0.1.14] — 2026-12-01 — Scripture reader progress, collapsible contents, and chapter navigation / 经文阅读器进度条、可折叠目录与章节导航
 
